@@ -2,8 +2,7 @@
 #define SteamUser fnv_Import_SteamUtils_00fdf49c
 
 
-// src/staging/blk_006e0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_006e0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/BGSTerrainManager.h"
 #include "../../include/NavMeshTriangleReference.h"
@@ -158,12 +157,12 @@ struct FUN_006ec0d0_Class
 bool __thiscall FUN_006ec0d0_Class::BSTCommonMessageQueue_TryPush(int aMessage)
 {
     bool result;
-    if (BSAtomicCompareExchange((long volatile*)this + 1, 0, 1) == 0)
+    if (BSAtomicCompareExchange((long*)this + 1, 0, 1) == 0)
     {
         reinterpret_cast<void(__cdecl*)()>(&BlkInterfaceView::PrintDebugMessage)();
         result = (bool)((bool(__thiscall*)(void*, int)) * (*(void***)this + 5))(this, aMessage);
         reinterpret_cast<void(__cdecl*)()>(&BlkInterfaceView::PrintDebugMessage)();
-        BSAtomicCompareExchange((long volatile*)this + 1, 1, 0);
+        BSAtomicCompareExchange((long*)this + 1, 1, 0);
     }
     else
     {
@@ -1720,12 +1719,12 @@ struct FUN_006ec390_Class
 bool FUN_006ec390_Class::BSTCommonMessageQueue_MobileObjectMessage_TryPop(int aMessage)
 {
     bool result;
-    if (BSAtomicCompareExchange((long volatile*)this + 1, 0, 1) == 0)
+    if (BSAtomicCompareExchange((long*)this + 1, 0, 1) == 0)
     {
         BlkInterfaceView::PrintDebugMessage();
         result = ((bool(__thiscall*)(void*, int))(*(void***)this)[6])(this, aMessage);
         BlkInterfaceView::PrintDebugMessage();
-        BSAtomicCompareExchange((long volatile*)this + 1, 1, 0);
+        BSAtomicCompareExchange((long*)this + 1, 1, 0);
     }
     else
     {
@@ -2981,14 +2980,14 @@ void __thiscall FUN_006ecc70_Class::PushFront(int* p)
 {
     while (true)
     {
-        if (BSAtomicCompareExchange((long volatile*)((char*)this + 4), 0, 1) == 0)
+        if (BSAtomicCompareExchange((long*)((char*)this + 4), 0, 1) == 0)
         {
             BlkInterfaceView::PrintDebugMessage();
             *(int*)((char*)p[0] + 8) = *(int*)((char*)this + 8);
             *(int*)((char*)this + 8) = p[0];
             p[0] = 0;
             BlkInterfaceView::PrintDebugMessage();
-            BSAtomicCompareExchange((long volatile*)((char*)this + 4), 1, 0);
+            BSAtomicCompareExchange((long*)((char*)this + 4), 1, 0);
             break;
         }
     }

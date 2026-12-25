@@ -1229,7 +1229,7 @@ template <> void NiTLargeArray<NiFixedString, NiTNewInterface<NiFixedString> >::
 // @fnv 0x00a63730
 // pdb: NiTLargeArray<NiFixedString,NiTNewInterface<NiFixedString> >::RemoveAll | NiStream.obj | retail, object-file run extension, low
 // pdb locals: i
-template <> __declspec(noinline) void NiTLargeArray<NiFixedString, NiTNewInterface<NiFixedString> >::SetAt(unsigned int uiIndex, const NiFixedString& element) throw()
+template <> void NiTLargeArray<NiFixedString, NiTNewInterface<NiFixedString> >::SetAt(unsigned int uiIndex, const NiFixedString& element) throw()
 {
     if (uiIndex >= m_uiSize)
     {
@@ -2372,7 +2372,7 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Find(c
     }
     return 0;
 }
-template <class T, class TAlloc> __declspec(noinline) void NiTArray<T, TAlloc>::SetAt(unsigned int pos, const T& value)
+template <class T, class TAlloc> void NiTArray<T, TAlloc>::SetAt(unsigned int pos, const T& value)
 {
     if (pos >= m_usSize)
     {
@@ -2676,7 +2676,7 @@ void NiStream::ReadCString(char*& pcString)
 // pdb: NiStream::LoadRTTIString | NiStream.obj | retail, upstream name already matches, high
 // pdb params: pcString
 // pdb locals: uiLength
-__declspec(noinline) void NiStream::LoadRTTIString(unsigned int pcString)
+void NiStream::LoadRTTIString(unsigned int pcString)
 {
     unsigned int count;
     NiBinaryStream* s = m_pkIstr;
@@ -2770,7 +2770,7 @@ void Cls_a64ea0::NiStream_LoadCStringAsFixedString(char** kString)
         {
             *kString = FUN_00a5b690(tmp);
             if (old != NiGlobalStringTable::ms_pcEmptyString)
-                InterlockedDecrement((long volatile*)(old - 8));
+                InterlockedDecrement((long*)(old - 8));
         }
         _NiFree_00aa10f0(tmp);
     }
@@ -2783,7 +2783,7 @@ void Cls_a64ea0::NiStream_LoadCStringAsFixedString(char** kString)
         {
             *kString = FUN_00a5b690(buf);
             if (old != NiGlobalStringTable::ms_pcEmptyString)
-                InterlockedDecrement((long volatile*)(old - 8));
+                InterlockedDecrement((long*)(old - 8));
         }
     }
     else
@@ -2793,7 +2793,7 @@ void Cls_a64ea0::NiStream_LoadCStringAsFixedString(char** kString)
         {
             *kString = FUN_00a5b690(0);
             if (old != NiGlobalStringTable::ms_pcEmptyString)
-                InterlockedDecrement((long volatile*)(old - 8));
+                InterlockedDecrement((long*)(old - 8));
         }
     }
 }
@@ -3157,7 +3157,7 @@ bool NiStream::LoadRTTIAndObjects()
 namespace fnv_00a65b00 {
 void* __cdecl _NiMalloc_00aa1070(unsigned int size) throw();
 void __cdecl _NiFree_00aa10f0(void* apMemory) throw();
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*) throw();
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*) throw();
 
 template <class T> __forceinline void NiStreamLoad(NiBinaryStream& kStream, T& value)
 {
@@ -4460,7 +4460,7 @@ struct FNV_bhkBaseCinfo
     int unk0c;                     // +0x0c
     __m128 m_vec;                  // +0x10
     int unk20;                     // +0x20
-    volatile float m_f24;          // +0x24
+    float m_f24;          // +0x24
     unsigned char m_b28;           // +0x28
     unsigned char m_b29;           // +0x29
     unsigned short unk2a;          // +0x2a
@@ -4688,7 +4688,7 @@ struct S_00ca76b0_Elem
 // This element carries both a reference and a second dword; its original
 // SetAt updates the extent without treating either field as an empty slot.
 template <> void NiTLargeArray<S_00ca76b0_Elem, NiTNewInterface<S_00ca76b0_Elem> >::SetSize(unsigned int);
-template <> __declspec(noinline) void NiTLargeArray<S_00ca76b0_Elem, NiTNewInterface<S_00ca76b0_Elem> >::SetAt(unsigned int uiIndex, const S_00ca76b0_Elem& element)
+template <> void NiTLargeArray<S_00ca76b0_Elem, NiTNewInterface<S_00ca76b0_Elem> >::SetAt(unsigned int uiIndex, const S_00ca76b0_Elem& element)
 {
     if (uiIndex >= m_uiSize)
         m_uiSize = uiIndex + 1;

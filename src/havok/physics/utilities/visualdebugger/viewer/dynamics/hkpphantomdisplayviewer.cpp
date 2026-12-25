@@ -14,8 +14,7 @@
 #include "../../../../../../../include/Transform.h"
 
 
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp
 
 extern int DAT_01269cd0;
 extern int DAT_01268ff0;
@@ -551,7 +550,6 @@ struct MonitorCommand
     }
     void setTime(volatile unsigned int& slot)
     {
-        _ReadWriteBarrier();
         slot = (unsigned int)__rdtsc();
         time0 = slot;
     }

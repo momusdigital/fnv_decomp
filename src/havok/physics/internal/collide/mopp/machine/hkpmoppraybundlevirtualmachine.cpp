@@ -1,8 +1,7 @@
 // havok/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp: RayBundleCopy (2 functions)
 
 #include "fnv_asm_helpers.h"
-// src/havok/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp
 
 #include <xmmintrin.h>
 __declspec(align(16)) struct FUN_00dd4a50_cls

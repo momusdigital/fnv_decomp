@@ -1,7 +1,5 @@
 
-// src/fallout_shared/medialocationcontroller_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00595310: the skeleton of src/fallout_shared/medialocationcontroller.cpp
-// with declarations corrected to what the original code does (medialocationcontroller_update_decls.h: class MediaLocationController : public TESForm, pu -> class MediaLocationController : public TESForm, pu). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/medialocationcontroller_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/Actor.h"
 #include "../../include/BGSDefaultObjectManager.h"

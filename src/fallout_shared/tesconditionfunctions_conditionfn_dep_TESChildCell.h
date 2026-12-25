@@ -1,4 +1,4 @@
-// Source layout: TESChildCell. PC corrections are in generate_headers.py.
+// Source layout: TESChildCell.
 #ifndef TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_TESCHILDCELL_H
 #define TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_TESCHILDCELL_H
 

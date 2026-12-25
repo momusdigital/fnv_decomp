@@ -17,23 +17,23 @@ extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
 
 inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 
 inline void NiSourceTexture::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 
 inline void NiSourceTexture::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 
@@ -63,8 +63,7 @@ inline bool CreateCubeRendererData(NiRenderer* renderer, void* cube)
 }
 
 
-// src/gamebryo2.2/corelibs/nimain/nisourcecubemap.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nisourcecubemap.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nisourcecubemap.cpp
 
 extern "C"
 {
@@ -257,11 +256,11 @@ NiSourceCubeMap* __cdecl CreateSpawnedCubeShell(char** ppName, NiRenderer* pOwne
     {
         if (s != DAT_0109b220)
         {
-            InterlockedIncrement((long volatile*)(s - 8));
+            InterlockedIncrement((long*)(s - 8));
         }
         if (*ppStoredName != DAT_0109b220)
         {
-            InterlockedDecrement((long volatile*)(*ppStoredName - 8));
+            InterlockedDecrement((long*)(*ppStoredName - 8));
         }
         *ppStoredName = s;
     }
@@ -300,12 +299,12 @@ NiSourceCubeMap* __cdecl NiSourceCubeMap_Create(char** ppName, int aValue, NiRen
     {
         if (name != DAT_0109b220)
         {
-            InterlockedIncrement((long volatile*)(name - 8));
+            InterlockedIncrement((long*)(name - 8));
         }
         char* old = *ppNameSlot;
         if (old != DAT_0109b220)
         {
-            InterlockedDecrement((long volatile*)(old - 8));
+            InterlockedDecrement((long*)(old - 8));
         }
         *ppNameSlot = name;
     }
@@ -537,7 +536,7 @@ static __forceinline void S00a60cc0_ReleaseAll(NiRefObject** res)
         NiRefObject* p = *--pp;
         if (p)
         {
-            if (InterlockedDecrement((long volatile*)&p->m_uiRefCount) == 0)
+            if (InterlockedDecrement((long*)&p->m_uiRefCount) == 0)
                 p->DeleteThis();
         }
     } while (--n >= 0);
@@ -576,11 +575,11 @@ void NiSourceCubeMap::LoadResources(char* apName0, char* apName1, char* apName2,
             NiRefObject* old = res[idx];
             if (old != pNew)
             {
-                if (old && InterlockedDecrement((long volatile*)&old->m_uiRefCount) == 0)
+                if (old && InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
                     old->DeleteThis();
                 res[idx] = pNew;
                 if (pNew)
-                    InterlockedIncrement((long volatile*)&pNew->m_uiRefCount);
+                    InterlockedIncrement((long*)&pNew->m_uiRefCount);
             }
             NiFree(tmp);
             NiFree(copy);
@@ -609,7 +608,7 @@ void* NiSourceCubeMap::FUN_00a61250(unsigned int flags)
     NiRefObject* old = (NiRefObject*)m_spSrcPixelData.m_pObject;
     if (old)
     {
-        if (!InterlockedDecrement((long volatile*)&old->m_uiRefCount))
+        if (!InterlockedDecrement((long*)&old->m_uiRefCount))
             old->DeleteThis();
         m_spSrcPixelData.m_pObject = 0;
     }
@@ -645,7 +644,7 @@ struct Pixels
 {
     virtual void slot0();
     virtual void Destroy() throw();
-    volatile long refs;
+    long refs;
     PixelFormat format;
     unsigned char* data;
     unsigned int* widths;

@@ -1,7 +1,5 @@
 
-// src/bsshader/bsshadermanager_nogf_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/bsshader/bsshadermanager.cpp lists /MT /O2 /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/bsshader/bsshadermanager_nogf_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "bsshadermanager_decls.h"
 #include <stddef.h>
@@ -55,10 +53,7 @@ extern float DAT_011adcc8;
 extern unsigned int DAT_011f91b8;
 extern void (*DAT_011f9f38)(), (*DAT_011f9f3c)();
 extern void (*DAT_011f9f40[16])(), (*DAT_011f9f80[16])();
-#pragma intrinsic(sin, cos)
 // The shipped setter was built without optimization.
-#pragma optimize("", off)
-#pragma optimize("", on)
 extern "C" NiTexture* DAT_011f95ec;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __cdecl BSShaderManager_SetAccumulator(NiTexture* apAccum);

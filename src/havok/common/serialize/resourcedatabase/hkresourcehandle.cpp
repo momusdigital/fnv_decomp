@@ -1,6 +1,5 @@
 
-// src/havok/common/serialize/resourcedatabase/hkresourcehandle.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/resourcedatabase/hkresourcehandle.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/resourcedatabase/hkresourcehandle.cpp
 
 #include "../../../../../include/MemoryManager.h"
 #include "../../../../../include/hkMemoryRouter.h"
@@ -904,7 +903,7 @@ struct FUN_00e2e9e0_class
 {
     void* m_class;
     unsigned short unk04;
-    volatile unsigned short m_handle;
+    unsigned short m_handle;
     volatile int m_iObjectReferenceCount;
     hkStringPtr m_target;
     int m_uiStandInValue;

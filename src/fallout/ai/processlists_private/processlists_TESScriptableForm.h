@@ -1,4 +1,4 @@
-// Source layout: TESScriptableForm. PC corrections are in generate_headers.py.
+// Source layout: TESScriptableForm.
 #ifndef FNV_TESSCRIPTABLEFORM_H
 #define FNV_TESSCRIPTABLEFORM_H
 

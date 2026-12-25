@@ -1,4 +1,4 @@
-// Source layout: NiPoint3. PC corrections are in generate_headers.py.
+// Source layout: NiPoint3.
 #ifndef TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_NIPOINT3_H
 #define TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_NIPOINT3_H
 #include "tesconditionfunctions_conditionfn_dep_layout_support.h"

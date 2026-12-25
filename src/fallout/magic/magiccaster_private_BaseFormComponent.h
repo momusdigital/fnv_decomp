@@ -1,4 +1,4 @@
-// Source layout: BaseFormComponent. PC corrections are in generate_headers.py.
+// Source layout: BaseFormComponent.
 #ifndef FNV_MAGICCASTER_PRIVATE_BASEFORMCOMPONENT_H
 #define FNV_MAGICCASTER_PRIVATE_BASEFORMCOMPONENT_H
 #include "magiccaster_private_layout_support.h"

@@ -1,7 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nianimation/nigeommorphercontroller_noehsc_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/gamebryo2.2/corelibs/nianimation/nigeommorphercontroller.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/gamebryo2.2/corelibs/nianimation/nigeommorphercontroller_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // gamebryo2.2/corelibs/nianimation/nigeommorphercontroller.cpp
 // NiGeomMorpherController: morph-target interpolator management.
@@ -202,7 +200,7 @@ struct LoadItem
 {
     NiPointer<NiInterpolator> interpolator;
     float weight;
-    __declspec(noinline) LoadItem() throw() : weight(0.0f)
+    LoadItem() throw() : weight(0.0f)
     {}
     ~LoadItem() throw()
     {}

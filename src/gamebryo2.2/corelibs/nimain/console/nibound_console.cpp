@@ -2,7 +2,6 @@
 #include "../../../../../include/NiAdditionalGeometryData.h"
 #include "../../../../../include/NiRenderer.h"
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct P03MM
 {

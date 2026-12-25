@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // Maps an HRESULT or D3D error code to its string name, returning "UNKNOWN!" for unrecognized codes.
 // @fnv 0x00e89d50

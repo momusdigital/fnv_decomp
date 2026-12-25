@@ -5,8 +5,7 @@
 #include "../../../../include/StrArr.h"
 #include "../../../../include/NiTPointerMap.h"
 
-// src/gamebryo2.2/corelibs/nianimation/nilookatcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatcontroller.cpp
 
 extern "C" void* NiLookAtController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3f98 (old: CtrlRTTI_B_a42b70/g_011f3f98)
 
@@ -18,7 +17,7 @@ void* __cdecl NiLookAtController_GetRTTI()
 }
 
 void __cdecl FUN_00a6d290();
-extern "C" __declspec(noinline) void __cdecl _delete(void* p, unsigned int flags);
+extern "C" void __cdecl _delete(void* p, unsigned int flags);
 
 // Calls FUN_00a6d290, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a4cd40

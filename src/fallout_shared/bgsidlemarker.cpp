@@ -41,7 +41,6 @@ void* __cdecl operator new[](unsigned int size);
 void __cdecl operator delete[](void* pointer);
 extern "C" void* __cdecl memset(void* destination, int value, size_t size);
 extern "C" void* __cdecl _alloca(size_t size);
-#pragma intrinsic(_alloca)
 
 // @fnv 0x005e9800
 // pdb: BGSQuestPerkEntry::BGSQuestPerkEntry | BGSPerk.obj | debug, upstream name already matches, high

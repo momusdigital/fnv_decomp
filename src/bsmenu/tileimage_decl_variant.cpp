@@ -1,7 +1,5 @@
 
-// src/bsmenu/tileimage_decl_variant.cpp - declaration variant unit created 2026-10-24 by decl_variants.py for paused function 0x00a06dd0: the skeleton of src/bsmenu/tileimage.cpp
-// with declarations corrected to what the original code does (tileimage_private.h: int strcat_s(char*, unsigned int, const char*); -> extern "C" int __cdecl strcat_s(char*, unsigned in). Move the function to its real unit once
-// that unit declares it this way.
+// src/bsmenu/tileimage_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/MemoryManager.h"
 #include "../../include/NiFixedString.h"

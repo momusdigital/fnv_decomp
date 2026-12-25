@@ -76,7 +76,7 @@ struct RefObj
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (!InterlockedDecrement(&m_uiRefCount))

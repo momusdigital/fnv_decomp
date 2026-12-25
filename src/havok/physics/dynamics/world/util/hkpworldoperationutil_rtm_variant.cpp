@@ -5,12 +5,10 @@
 #include "../../../../../../include/hkpEntity.h"
 #include "../../../../../../include/hkpWorld.h"
 #include "../../../../../../include/hkpSimulationIsland.h"
-// src/havok/physics/dynamics/world/util/hkpworldoperationutil_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/dynamics/world/util/hkpworldoperationutil_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp
 struct FUN_00cb7460_class
 {
     int __thiscall hkpAgentNnTrack_getSectorSize(int value);
@@ -3072,7 +3070,7 @@ struct S00cb5100_World
     };
 };
 void ProcessSceneCallbacks(S00cb5100_World* w, hkpSimulationIsland* b);
-static __declspec(noinline) hkpSimulationIsland* FindItemForThreshold(S00cb5100_World* w, S00cb5100_Arr* arr, int n,
+static hkpSimulationIsland* FindItemForThreshold(S00cb5100_World* w, S00cb5100_Arr* arr, int n,
                                                                  hkpSimulationIsland* b)
 {
     if (w->size38 == 0 || arr->m_iElementCount == 0)
@@ -3789,7 +3787,7 @@ struct ModeBool
     {}
     void set(bool b)
     {
-        static_cast<volatile bool&>(value) = b;
+        static_cast<bool&>(value) = b;
     }
     bool test() const
     {

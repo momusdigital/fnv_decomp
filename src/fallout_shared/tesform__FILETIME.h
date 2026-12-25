@@ -1,4 +1,4 @@
-// Source layout: _FILETIME. PC corrections are in generate_headers.py.
+// Source layout: _FILETIME.
 #ifndef FNV_UNIT_TESFORM__FILETIME_H
 #define FNV_UNIT_TESFORM__FILETIME_H
 #include "tesform_layout_support.h"

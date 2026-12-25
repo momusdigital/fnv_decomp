@@ -124,13 +124,10 @@ inline hkContactPointMaterial::hkContactPointMaterial() {}
 template <typename TYPE>
 inline void hkMemoryAllocator::_bufFree(void* p, int numElem) { bufFree(p, numElem * sizeof(TYPE)); }
 inline void* hkpCollidable::getOwner() const { return const_cast<char*>(reinterpret_cast<const char*>(this) + m_ownerOffset); }
-// src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp
 struct S_00d0c6d0_Body {
     int unk0;
     int unk4;
@@ -424,7 +421,7 @@ public:
     unsigned int unk28;
     unsigned int unk2C;
     ScopeEntry* m_30;
-    volatile int m_34;
+    int m_34;
 
     void RemoveMatchingEntries(ScopeQuery* q);
 };
@@ -1161,7 +1158,6 @@ void __cdecl hkpWorldCallbackUtil_fireContactImpulseLimitBreached(void*, Collisi
 void __cdecl hkLs_doSimpleCollisionResponse(void* context, CollisionEvent* event, float rotateNormal, CollisionQueue* toBeActivated);
 // expanded integer AABB into thread-stack local arrays, add them to the 3-axis sweep, then remove duplicate pairs.
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern "C" void _mm_prefetch(char const* p, int hint);
 extern unsigned long DAT_0126835c;
 extern char DAT_010cc624[];
@@ -1253,8 +1249,7 @@ static inline void TimerBeginListD0(const char* name, const char* firstSub)
         hkMonitorStream::TimerBeginListCommand* h = reinterpret_cast<hkMonitorStream::TimerBeginListCommand*>(s->m_end.val());
         h->m_commandAndMonitor = name;
         h->m_nameOfFirstSplit = firstSub;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         h->m_time0 = t;
         s->m_end.m_storage = (char*)(h + 1);
     }
@@ -1265,8 +1260,7 @@ static inline void TimerCommandD0Write(const char* name)
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage) {
         TimerCommand_ctsim* h = reinterpret_cast<TimerCommand_ctsim*>(s->m_end.val());
         h->m_commandAndMonitor = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         h->m_time0 = t;
         s->m_end.m_storage = (char*)(h + 1);
     }
@@ -1661,10 +1655,9 @@ template<int Mode> static inline void TickWrite(const char* name, volatile unsig
     if (s->m_kRayEnd < s->m_pCurrentCommand) {
         TimerCommand_ctsim* h = reinterpret_cast<TimerCommand_ctsim*>(s->m_kRayEnd.val());
         h->m_pCommandName = name;
-        _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
-        if (Mode == 1) _ReadBarrier();
-        if (Mode == 2) _WriteBarrier();
+        if (Mode == 1) ;
+        if (Mode == 2) ;
         h->m_uiStartTicks = t;
         s->m_kRayEnd = (char*)(h + 1);
     }
@@ -1692,7 +1685,7 @@ struct ThisFull {
     void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(void*, int, hkpWorld*, int);
     void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(BodyL*, void*);
 };
-union StepArg { hkStepInfo* step; volatile unsigned int tick; };
+union StepArg { hkStepInfo* step; unsigned int tick; };
 void __fastcall hkpContinuousSimulation_collideInternal(ThisFull* th, void* edx_unused, StepArg arg);
 struct Tmp {
     int unk00;
@@ -1878,7 +1871,6 @@ struct __declspec(align(16)) S00d0c9c0_Ctx {
 void __stdcall hkpContinuousSimulation_processAgentNnEntries(ThingX** entries, int numEntries, ThingP* collisionInput, int island, bool forceManifoldQualityType);
 typedef unsigned long DWORD;
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern DWORD DAT_0126835c;
 // hkMonitorStream TLS slot
 
@@ -1889,9 +1881,8 @@ static inline void S_00d0e210_Timer(const char* name)
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage) {
         TimerCommand_ctsim* h = reinterpret_cast<TimerCommand_ctsim*>(s->m_end.val());
         h->m_commandAndMonitor = name;
-        _ReadWriteBarrier();
         unsigned int t = (unsigned int)__rdtsc();
-        h->m_time0 = *(volatile unsigned int*)&t;
+        h->m_time0 = *(unsigned int*)&t;
         s->m_end.m_storage = (char*)(h + 1);
     }
 }
@@ -2135,8 +2126,7 @@ struct S_00d0e210_Sim {
 
 __forceinline void TimerCommand_ctsim::setTime()
 {
-    _ReadWriteBarrier();
-    volatile unsigned int ticks = (unsigned int)__rdtsc();
+    unsigned int ticks = (unsigned int)__rdtsc();
     m_time0 = ticks;
 }
 extern DWORD g_D0FE00TlsIndex;
@@ -2638,7 +2628,6 @@ static __forceinline void WriteClock(const char* name) {
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage) {
         TimerCommand_ctsim* h = reinterpret_cast<TimerCommand_ctsim*>(s->m_end.val());
         h->m_commandAndMonitor = name;
-        _ReadWriteBarrier();
         unsigned int ticks;
         __asm {
             rdtsc
@@ -2720,8 +2709,8 @@ public:
     __forceinline T* expandByUnchecked(int n) {int old=size;size=old+n;return data+old;}
     __forceinline void removeAt(int i) {--size;if(size!=i)copyOne(data+i,data+size);}
     __declspec(nothrow) void splice(Heap&,int,int,const T*,int);
-    __declspec(noinline) __declspec(nothrow) void Search(Heap&,int,const T*,int) throw();
-    __declspec(noinline) __declspec(nothrow) void CallWithFlag(Heap&,int,const T&) throw();
+    __declspec(nothrow) void Search(Heap&,int,const T*,int) throw();
+    __declspec(nothrow) void CallWithFlag(Heap&,int,const T&) throw();
 
 };
 template<class T> __declspec(nothrow) void ListBase<T>::splice(Heap& a,int at,int erased,const T* source,int n) {
@@ -2733,8 +2722,8 @@ template<class T> __declspec(nothrow) void ListBase<T>::splice(Heap& a,int at,in
         assignRange(data+at,n,source);
         size=result;
     }
-template<class T> __declspec(noinline) __declspec(nothrow) void ListBase<T>::Search(Heap& a,int at,const T* source,int n) throw() {splice(a,at,0,source,n);}
-template<class T> __declspec(noinline) __declspec(nothrow) void ListBase<T>::CallWithFlag(Heap& a,int at,const T& value) throw() {Search(a,at,&value,1);}
+template<class T> __declspec(nothrow) void ListBase<T>::Search(Heap& a,int at,const T* source,int n) throw() {splice(a,at,0,source,n);}
+template<class T> __declspec(nothrow) void ListBase<T>::CallWithFlag(Heap& a,int at,const T& value) throw() {Search(a,at,&value,1);}
 template<class T> class List : public ListBase<T> {
 public:
     __forceinline __declspec(nothrow) List() throw() {}
@@ -2923,7 +2912,7 @@ __forceinline void restoreState(hkMotionState* m) {
     LocalM128 z=_mm_mul_ps(_mm_shuffle_ps(center,center,0xaa),m->m_transform.m_row2);
     m->m_transform.m_row3=_mm_sub_ps(m->m_kSweptTransform.m_vCenterOfMass1.m_vComponents,_mm_add_ps(_mm_add_ps(y,x),z));
 }
-__declspec(noinline) __declspec(nothrow) void PartitionMotionPairs(List<SchemaRecord>& a,int& cursor,int n) throw() {
+__declspec(nothrow) void PartitionMotionPairs(List<SchemaRecord>& a,int& cursor,int n) throw() {
     for(int i=a.GetLogicalSize()-n;i<a.GetLogicalSize();++i) {
         Constraint* c=a[i].m_pHavokConstraint;
         if(c->getEntityA()->isFixedOrKeyframed() || c->getEntityB()->isFixedOrKeyframed()) {
@@ -2933,7 +2922,7 @@ __declspec(noinline) __declspec(nothrow) void PartitionMotionPairs(List<SchemaRe
     }
 }
 // src: HAVOK_LIB 0x00d0c6d0
-__declspec(noinline) __declspec(nothrow) void hkLs_toiActivateConstraintsLinkingActivatedEntities(List<SchemaRecord>& constraintStatus,int& firstNonActiveConstraintStatus,StateTable& entityState) throw() {
+__declspec(nothrow) void hkLs_toiActivateConstraintsLinkingActivatedEntities(List<SchemaRecord>& constraintStatus,int& firstNonActiveConstraintStatus,StateTable& entityState) throw() {
     for(int i=firstNonActiveConstraintStatus;i<constraintStatus.GetLogicalSize();++i) {
         Constraint* c=constraintStatus[i].m_pHavokConstraint;
         if(entityState[c->getEntityA()->m_usStorageIndex]==16 && entityState[c->getEntityB()->m_usStorageIndex]==16) {
@@ -2969,7 +2958,7 @@ struct SolveRecord { SolveConstraint* constraint; void* schema; float depth; };
 struct SolveViolation { SolveConstraint* constraint; const SolvePoint* point; const void* properties; };
 extern "C" __declspec(nothrow) int __cdecl hkVector4_ProcessEntries_00d9f6f0(void*,void*,void*,int,float*) throw();
 extern "C" __declspec(nothrow) int __cdecl hkLs_areVelocitiesOk(float,SolveRecord*,float*,int,void*) throw();
-__declspec(noinline) __declspec(nothrow) BoolFlag hkLs_toiCheckFinalValidityOfCriticalConstraints(Resources& originalResources,const List<SchemaRecord>& originalRecords,ProcessInput& scene,List<Violation>* originalViolations) // src: XBOX_RETAIL_PDB 0x00d0ceb0
+__declspec(nothrow) BoolFlag hkLs_toiCheckFinalValidityOfCriticalConstraints(Resources& originalResources,const List<SchemaRecord>& originalRecords,ProcessInput& scene,List<Violation>* originalViolations) // src: XBOX_RETAIL_PDB 0x00d0ceb0
 {
     void* world=&originalResources;
     void* matrices=const_cast<List<SchemaRecord>*>(&originalRecords);

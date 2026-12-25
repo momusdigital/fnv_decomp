@@ -61,12 +61,10 @@ inline NiPoint3 operator*(float scalar, const NiPoint3& point)
 #include "../../include/TESObjectREFR.h"
 #include "../../include/TESRaceForm.h"
 #include "../../include/NiPoint3.h"
-// tesland_od_variant_ctx_variant.cpp: context variant of src/fallout_shared/tesland_od_variant.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/fallout_shared/tesland_od_variant.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
-// src/fallout_shared/tesland_od_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/tesland.cpp functions whose prologue its flags cannot
-// produce (ebp frame in an /O2 unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/tesland_od_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "tesland_decls.h"
-#pragma optimize("",off)
 int TruncateFloatToInt(float value);
 void __cdecl Deallocate(void*);
 struct FUN_00533260_holder {

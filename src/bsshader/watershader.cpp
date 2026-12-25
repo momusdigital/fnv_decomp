@@ -20,7 +20,6 @@ inline void NiShaderConstantMapEntry::IncRefCount() { NiRefObject::IncRefCount()
 inline void NiShaderConstantMapEntry::DecRefCount() { NiRefObject::DecRefCount(); }
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
 
 // VC9 reverses the shared GetEntry overloads within their vtable group. The
 // game's name lookup is slot 0x70; preserve its pointer signature without a

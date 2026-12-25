@@ -1,10 +1,7 @@
 
-// src/staging/blk_00d60000_od_o2_gs_nood_nogs_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/staging/blk_00d60000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00d60000_od_o2_gs_nood_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00d60000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d60000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 #include <xmmintrin.h>
@@ -60,7 +57,7 @@ extern void __cdecl hk1dAngularBilateralConstraintBuildJacobian(ThreeVectors*, i
 
 // @fnv 0x00d6c470
 // src: GUESS 0x00d6c470 (confidence: low)
-static __declspec(noinline) void Runtime_UpdateState_00d6c470(const FaceCode* face, const __m128* normals, const unsigned char* points,
+static void Runtime_UpdateState_00d6c470(const FaceCode* face, const __m128* normals, const unsigned char* points,
                                               int a, int b)
 {
     unsigned int index = face->index;
@@ -116,7 +113,7 @@ struct Triple
 
 // @fnv 0x00d6c500
 // src: GUESS 0x00d6c500 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d6c500(Span* span, int a1, Box base, Box p10, int a2)
+static void Object_ProcessEntries_00d6c500(Span* span, int a1, Box base, Box p10, int a2)
 {
     char* b = base.p;
     for (int i = span->start; i < span->start + span->count; ++i)

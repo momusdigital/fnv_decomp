@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/world/commandqueue/hkpphysicscommandmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/commandqueue/hkpphysicscommandmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/commandqueue/hkpphysicscommandmachine.cpp
 
 struct CommandFlags
 {
@@ -58,7 +57,7 @@ void hkPhysicsCommandMachineProcess(int world, CommandRecord* begin, int size)
     CommandRecord* pEnd = (CommandRecord*)((char*)begin + size);
     if (begin < pEnd)
     {
-        int ctx = *(volatile int*)&world;
+        int ctx = *(int*)&world;
         do
         {
             switch (begin->tag)

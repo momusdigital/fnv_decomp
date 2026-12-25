@@ -2023,7 +2023,7 @@ void __stdcall ShadowLightShader_SetupGeometryOpt_LightDir(unsigned int aInvworl
     void** ownerVt = *(void***)owner;
     Vec3f* pSrcTranslate = &((GeomStub*)ownerVt[0x3e])->kTranslate;
 
-    volatile float scaledY = (float)(pSrcTranslate->y * -1.0);
+    float scaledY = (float)(pSrcTranslate->y * -1.0);
     float scaledZ = (float)(pSrcTranslate->z * -1.0);
 
     Vec3f v1;

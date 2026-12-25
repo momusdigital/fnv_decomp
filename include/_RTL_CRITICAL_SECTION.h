@@ -1,4 +1,4 @@
-// Source layout: _RTL_CRITICAL_SECTION. PC corrections are in generate_headers.py.
+// Source layout: _RTL_CRITICAL_SECTION.
 #ifndef FNV__RTL_CRITICAL_SECTION_H
 #define FNV__RTL_CRITICAL_SECTION_H
 #include "layout_support.h"

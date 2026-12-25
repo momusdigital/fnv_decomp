@@ -4,8 +4,7 @@
 #include "../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../include/hkMemoryRouter.h"
 
-// src/havok/animation/animation/animation/util/hkatrackanalysis.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/util/hkatrackanalysis.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/util/hkatrackanalysis.cpp
 
 struct TrackAnalysis
 {
@@ -292,7 +291,7 @@ struct StatsB0
     unsigned int m_iWordAt00, m_iWordAt04, m_8, m_iThirdValue, m_10, m_14, m_18, m_1c, m_20, m_24, m_28, m_2c, m_30;
     float m_34;
 };
-__declspec(noinline) void __cdecl Analyze(const unsigned short* p, unsigned int count, StatsB0* s)
+void __cdecl Analyze(const unsigned short* p, unsigned int count, StatsB0* s)
 {
     for (unsigned int i = 0; i < count; i++)
         s->m_1c += p[i] & 3;
@@ -610,7 +609,7 @@ struct StatisticsResult
     float rate;
     void LogStatistics();
 };
-__declspec(noinline) void hkaTrackAnalysis_calcDynamicStatsQsTransform(const unsigned short* mask, unsigned int numTracks, StatisticsResult* out) // src: XBOX_RETAIL_PDB 0x00e4e570
+void hkaTrackAnalysis_calcDynamicStatsQsTransform(const unsigned short* mask, unsigned int numTracks, StatisticsResult* out) // src: XBOX_RETAIL_PDB 0x00e4e570
 {
     out->field7 = 0;
     out->field8 = 0;

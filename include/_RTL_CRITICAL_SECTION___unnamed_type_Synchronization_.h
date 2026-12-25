@@ -1,4 +1,4 @@
-// Source layout: _RTL_CRITICAL_SECTION::<unnamed-type-Synchronization>. PC corrections are in generate_headers.py.
+// Source layout: _RTL_CRITICAL_SECTION::<unnamed-type-Synchronization>.
 #ifndef FNV__RTL_CRITICAL_SECTION___UNNAMED_TYPE_SYNCHRONIZATION__H
 #define FNV__RTL_CRITICAL_SECTION___UNNAMED_TYPE_SYNCHRONIZATION__H
 #include "layout_support.h"

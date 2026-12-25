@@ -99,8 +99,8 @@ struct LegacyController : RefObj
     unsigned short unk0a;
     float frequency;
     float phase;
-    volatile float begin;
-    volatile float end;
+    float begin;
+    float end;
 };
 struct LegacyItem
 {

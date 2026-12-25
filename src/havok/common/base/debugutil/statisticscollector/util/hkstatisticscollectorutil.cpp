@@ -1,6 +1,5 @@
 
-// src/havok/common/base/debugutil/statisticscollector/util/hkstatisticscollectorutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/util/hkstatisticscollectorutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/util/hkstatisticscollectorutil.cpp
 
 #include "../../../../../../../include/hkBool.h"
 #include "../../../../../../../include/hkClass.h"
@@ -167,7 +166,7 @@ TypeInfo* __cdecl hkClassMember_getClassMemberTypeProperties(int aiType);
 // src: XBOX_RETAIL_PDB 0x00cf61c0
 // pdb: hkStatisticsCollectorUtil::_getArrayElementSize | hkStatisticsCollectorUtil.obj | retail, call graph, high
 // pdb params: mem
-__declspec(noinline) int __cdecl hkStatisticsCollectorUtil__getArrayElementSize(const hkClassMember* mem)
+int __cdecl hkStatisticsCollectorUtil__getArrayElementSize(const hkClassMember* mem)
 {
     unsigned char ucType = mem->m_subtype;
     if (ucType == 0)
@@ -658,7 +657,7 @@ int __cdecl hkString_strCmp(const char* a, const char* b);
 // pdb: _findObjectName | hkStatisticsCollectorUtil.obj | retail, upstream name already matches, high
 // pdb params: object, klass
 // pdb locals: accessor
-static __declspec(noinline) const char* _findObjectName(const void* object, const hkClass& klass)
+static const char* _findObjectName(const void* object, const hkClass& klass)
 {
     const int n = klass.GetNumDeclaredMembers();
     for (int i = 0; i < n; i++)
@@ -701,7 +700,7 @@ struct TaggedString64
     unsigned int bits;
 };
 // src: HAVOK_LIB 0x00cf6210
-static __declspec(noinline) const char* _findObjectName(const hkClass* pClassInfo, void* klass)
+static const char* _findObjectName(const hkClass* pClassInfo, void* klass)
 {
     if (!pClassInfo)
         return 0;

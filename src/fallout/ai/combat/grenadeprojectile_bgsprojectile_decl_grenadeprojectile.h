@@ -8,7 +8,7 @@ class BGSProjectile
 {
   public:
     float GetFloatAtOffset68();
-    float GetFloatAtOffsetB0();  // declared for the original code (decl_variants.py)
+    float GetFloatAtOffsetB0();  // declared for the original code
 
   public:
     bool GetHasExplosionDetonates() const;

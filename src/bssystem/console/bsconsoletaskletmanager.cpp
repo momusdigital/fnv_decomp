@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include "../../../include/BSTaskletManager.h"
 #include "../../../include/MemoryManager.h"

@@ -1,4 +1,4 @@
-// Source layout: TESChildCell. PC corrections are in generate_headers.py.
+// Source layout: TESChildCell.
 #ifndef FNV_MAGICCASTER_PRIVATE_TESCHILDCELL_H
 #define FNV_MAGICCASTER_PRIVATE_TESCHILDCELL_H
 

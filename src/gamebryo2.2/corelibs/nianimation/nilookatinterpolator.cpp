@@ -9,8 +9,7 @@
 #include "../../../../include/NiStream.h"
 #include "../../../../include/NiTPointerMap.h"
 
-// src/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp
 
 extern "C" void* g_011f3f90;
 
@@ -246,11 +245,11 @@ bool __fastcall ResolveLookAtName(NiLookAtInterpolator* self)
             if (pNewHandle != g_0109b220)
                 (void)InterlockedIncrement((volatile long*)((char*)pNewHandle - 8));
             if (self->m_kLookAtName.m_kHandle != g_0109b220)
-                (void)pfnDecrement((volatile long*)((char*)self->m_kLookAtName.m_kHandle - 8));
+                (void)pfnDecrement((long*)((char*)self->m_kLookAtName.m_kHandle - 8));
             self->m_kLookAtName.m_kHandle = pNewHandle;
         }
         if (pNewHandle != g_0109b220)
-            (void)pfnDecrement((volatile long*)((char*)pNewHandle - 8));
+            (void)pfnDecrement((long*)((char*)pNewHandle - 8));
         self->m_pkLookAt = 0;
         return true;
     }

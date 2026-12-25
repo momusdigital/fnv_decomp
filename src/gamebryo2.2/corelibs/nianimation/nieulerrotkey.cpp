@@ -1,12 +1,11 @@
 
-// src/gamebryo2.2/corelibs/nianimation/nieulerrotkey.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nieulerrotkey.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nieulerrotkey.cpp
 
 extern unsigned char DAT_011f3758[];
 class ChannelState
 {
   public:
-    __declspec(noinline) void ClearFloatKeys();
+    void ClearFloatKeys();
     int unk00, unk04, unk08, unk0c, unk10;
     // Three presence/count values, followed by the three channel type codes.
     // A single property block keeps every cursor access within its array.

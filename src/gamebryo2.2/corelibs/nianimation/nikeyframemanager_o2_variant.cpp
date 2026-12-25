@@ -1,7 +1,6 @@
 #include "../../../../include/NiTArray.h"
 
-// src/gamebryo2.2/corelibs/nianimation/nikeyframemanager_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/gamebryo2.2/corelibs/nianimation/nikeyframemanager.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/gamebryo2.2/corelibs/nianimation/nikeyframemanager_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../../include/NiTimeController.h"
 #include "../../../../include/MemoryManager.h"
@@ -275,7 +274,7 @@ struct RefD810
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     int id;
 };
 struct SmartD810
@@ -406,7 +405,7 @@ struct S_00a4dac0_Obj
 {
     virtual void unk_dtor() throw();
     virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     const char* m_name;
     void __thiscall SetString(const char* name) throw();
     void IncRefCount() throw()

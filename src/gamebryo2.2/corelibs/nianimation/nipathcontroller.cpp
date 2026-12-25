@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp
 
 #include "../../../../include/NiObject.h"
 #include "../../../../include/NiBinaryStream.h"
@@ -607,8 +606,8 @@ void NiPathController::SetSpawnedArgs(SpawnedArg* apSpawnedArg)
     }
 }
 
-__declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-__declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+__declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+__declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void* NiMalloc(unsigned int);
 
 inline void NiRefObject::IncRefCount()
@@ -691,7 +690,7 @@ void NiPathController::CopyMembers_00a4b0b0(NiPathController* pDest, void* kClon
 
 #include <math.h>
 inline NiPoint3::NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-__declspec(noinline) NiPoint3 NiPoint3::FUN_0053d1a0(const NiPoint3& pt) const
+NiPoint3 NiPoint3::FUN_0053d1a0(const NiPoint3& pt) const
 {
     NiPoint3 r(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
     float len = (float)sqrt(r.x * r.x + r.y * r.y + r.z * r.z);

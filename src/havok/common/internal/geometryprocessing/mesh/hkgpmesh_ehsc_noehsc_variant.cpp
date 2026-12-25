@@ -12,12 +12,9 @@
 #include "../../../../../../include/BSAudio.h"
 
 
-// src/havok/common/internal/geometryprocessing/mesh/hkgpmesh_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/internal/geometryprocessing/mesh/hkgpmesh_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/mesh/hkgpmesh.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/mesh/hkgpmesh.cpp
 struct FUN_00e12140_cls
 {
     void hkgpMesh_setPartIdsAsPlaneIndices();
@@ -880,7 +877,7 @@ struct FUN_00e1b750
 {
     int* vtable;
     short unk04;
-    volatile short active06;
+    short active06;
     volatile int f08, f0c, f10, f14, f18;
     int unk1c;
     volatile int f20, f24, f28, f2c, f30;
@@ -897,7 +894,7 @@ struct FUN_00e1b750
     int unkf8;
     int unkfc;
     int unk100;
-    volatile float f104;
+    float f104;
     float f108, f10c;
     FUN_00e1b750();
     void ResetState();
@@ -1871,7 +1868,7 @@ class CC0280Stream
     virtual void Unk_00();
     virtual int Write(const void* pvData, int iSize);
 };
-static __declspec(noinline) void CC0280WriteString(CC0280Stream* sb, const char* s)
+static void CC0280WriteString(CC0280Stream* sb, const char* s)
 {
     int iLen = 0;
     while (s[iLen])
@@ -3079,10 +3076,10 @@ static __forceinline float SceneDot3(const SceneVec* a, const SceneVec* b)
 }
 static __forceinline void SceneCopyBone(volatile SceneVec* dst, const SceneBone* b)
 {
-    *(volatile unsigned int*)&dst->x = *(const unsigned int*)&b->m_10.x;
-    *(volatile unsigned int*)&dst->y = *(const unsigned int*)&b->m_10.y;
-    *(volatile unsigned int*)&dst->z = *(const unsigned int*)&b->m_10.z;
-    *(volatile unsigned int*)&dst->w = *(const unsigned int*)&b->m_10.w;
+    *(unsigned int*)&dst->x = *(const unsigned int*)&b->m_10.x;
+    *(unsigned int*)&dst->y = *(const unsigned int*)&b->m_10.y;
+    *(unsigned int*)&dst->z = *(const unsigned int*)&b->m_10.z;
+    *(unsigned int*)&dst->w = *(const unsigned int*)&b->m_10.w;
 }
 struct TriAreaGreater
 {

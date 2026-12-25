@@ -7,12 +7,9 @@
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 
-// src/staging/blk_00ce0000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00ce0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/staging/blk_00ce0000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00ce0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ce0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/hkReferencedObject.h"
 #include "../../include/hkMemoryRouter.h"
@@ -96,7 +93,7 @@ struct QuaternionVector
 {
     LocalM128 value;
 // src: COMMUNITY 0x00c66320
-    __declspec(noinline) void setMul(const QuaternionVector* left, const QuaternionVector* right)
+    void setMul(const QuaternionVector* left, const QuaternionVector* right)
     {
         LocalM128 a = left->value;
         LocalM128 b = right->value;
@@ -391,8 +388,7 @@ static inline void S00cfac20_timer(const char* name)
     if (p < mon->end)
     {
         *(const char**)p = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(p + 4) = t;
         p += 0xc;
         mon->cur = p;

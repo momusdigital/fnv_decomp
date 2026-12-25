@@ -4,7 +4,7 @@
 class NiPixelFormat
 {
   public:
-    bool operator!=(const NiPixelFormat& other) const;  // declared for the original code (decl_variants.py)
+    bool operator!=(const NiPixelFormat& other) const;  // declared for the original code
 
   public:
     NiPixelFormat();

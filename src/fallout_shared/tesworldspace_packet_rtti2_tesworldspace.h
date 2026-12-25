@@ -9,7 +9,7 @@ class TESObjectREFR;
 class TESForm
 {
   public:
-    virtual ~TESForm();  // the original class is polymorphic (rtti_variants.py)
+    virtual ~TESForm();  // the original class is polymorphic
   public:
     bool IsTemporary() const;
     bool IsConstantGlobal();
@@ -63,7 +63,7 @@ extern NiTPointerMap<unsigned int, TESObjectREFR*>* DAT_011c40b0;
 class TESWorldSpace
 {
   public:
-    virtual ~TESWorldSpace();  // the original class is polymorphic (rtti_variants.py)
+    virtual ~TESWorldSpace();  // the original class is polymorphic
   public:
     enum PARENT_USE_FLAG
     {

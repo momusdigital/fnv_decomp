@@ -14,8 +14,7 @@
 #include "../../../include/hkpAllCdBodyPairCollector.h"
 #include "../../../include/hkpCdBodyPairCollector.h"
 
-// src/fallout_shared/havok/testraplistener.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/testraplistener.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/testraplistener.cpp
 
 struct FUN_0062d2f0_shell
 {

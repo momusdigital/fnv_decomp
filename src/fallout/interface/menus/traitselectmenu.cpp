@@ -10,8 +10,7 @@
 typedef BSSoundHandle (BSAudio::*TraitSoundFactory)(const char*, unsigned int, int);
 typedef bool (BSSoundHandle::*TraitSoundPlay)();
 
-// src/fallout/interface/menus/traitselectmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/traitselectmenu.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/traitselectmenu.cpp
 
 
 // @fnv 0x007e7ac0

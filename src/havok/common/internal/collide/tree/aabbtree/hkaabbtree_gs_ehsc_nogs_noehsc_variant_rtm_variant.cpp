@@ -1,12 +1,8 @@
-// src/havok/common/internal/collide/tree/aabbtree/hkaabbtree_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/internal/collide/tree/aabbtree/hkaabbtree_gs_ehsc_nogs_noehsc_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/internal/collide/tree/aabbtree/hkaabbtree_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/internal/collide/tree/aabbtree/hkaabbtree_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/internal/collide/tree/aabbtree/hkaabbtree.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/havok/common/internal/collide/tree/aabbtree/hkaabbtree.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/hkaabbtree.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/internal/collide/tree/aabbtree/hkaabbtree_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/hkaabbtree.cpp
 #include "../../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../../include/hkAabb.h"
 #include "../../../../../../../include/Vec4.h"
@@ -413,8 +409,8 @@ template<class B, class I> struct CurrentTree {
     struct Pool {
         Node* nodes;
         int count, capacity;
-        __declspec(noinline) Node* GetEntryOffset(I i);
-        __declspec(noinline) const Node* GetEntryOffset(I i) const;
+        Node* GetEntryOffset(I i);
+        const Node* GetEntryOffset(I i) const;
         Node* get(I i) { return i != Node::mask ? GetEntryOffset(i) : 0; }
     };
     int m00,m04,m08,m0c;
@@ -558,7 +554,7 @@ extern float DAT_0104da48, DAT_0104e148, DAT_01016248;
 extern "C" {
 void _ReadWriteBarrier();
 }
-__forceinline void copyCount840(int* a,const int* b){_ReadWriteBarrier();*a=*b;}
+__forceinline void copyCount840(int* a,const int* b){*a=*b;}
 struct Source840 {
  unsigned short minimum[3],maximum[3];
  __forceinline void center(Vec4& result) const {
@@ -928,7 +924,6 @@ struct BuildArrayLocalForm
 };
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-#pragma intrinsic(memcpy)
 
 struct BuildWorkItem
 {

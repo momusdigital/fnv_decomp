@@ -1,4 +1,4 @@
-// Source layout: BaseFormComponent. PC corrections are in generate_headers.py.
+// Source layout: BaseFormComponent.
 #ifndef TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_BASEFORMCOMPONENT_H
 #define TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_BASEFORMCOMPONENT_H
 #include "tesconditionfunctions_conditionfn_dep_layout_support.h"

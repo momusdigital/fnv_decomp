@@ -4,8 +4,7 @@
 #include "../../include/NiTArray.h"
 #include "../../include/NiFrustum.h"
 
-// src/staging/blk_00bc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00bc0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/ImageSpaceEffectParam.h"
 #include "../../include/Bound.h"
@@ -297,7 +296,7 @@ inline void NiRefObject::IncrementReferenceCount()
 }
 inline void NiRefObject::IncRefCount()
 {
-    ++*(volatile long*)&m_uiRefCount;
+    ++*(long*)&m_uiRefCount;
 }
 inline void NiRefObject::DecRefCount()
 {
@@ -4794,7 +4793,7 @@ struct RefEnt
 {
     virtual void v0();
     virtual void Release();
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
 };
 
 struct FUN_00bc5450_cls
@@ -5378,7 +5377,7 @@ struct FUN_00bcd5d0_Obj
 {
     virtual void v0();
     virtual void Release();
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
 };
 
 extern FUN_00bcd5d0_Item* DAT_01202230[33];
@@ -6230,7 +6229,7 @@ extern const char str_010bbae8[];
 extern const char str_010a93ec[];
 extern const char str_010a93e4[];
 extern char DAT_01011584;
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 void* __cdecl FUN_00ec61c0(void* dst, int val, unsigned int n);
 void __cdecl FUN_00be0c00(void* val, void* buf);
 void __cdecl BSsprintf(char* dst, unsigned int n, const char* fmt, int i);
@@ -7111,8 +7110,8 @@ extern void* DAT_012023BC;
 extern void* DAT_012023C0;
 extern void* DAT_012023C4;
 extern void* DAT_0126F74C;
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 struct RefObj
 {
     virtual void v0();
@@ -7310,7 +7309,7 @@ void* __cdecl SpeedTreeBranchShader_GetRTTI()
 }
 
 namespace fnv_00bd4570 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 
 struct FUN_00b79de0
 {
@@ -7587,7 +7586,7 @@ struct CallbackOwner
 {
     virtual void Unused();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void* unknown08;
     void* unknown0c;
     void* unknown10;
@@ -9342,7 +9341,7 @@ struct EffectRef
 {
     virtual ~EffectRef();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
 };
 template <bool Ordered> struct EffectPtr
 {
@@ -10808,7 +10807,7 @@ struct FeatureObject
 {
     virtual void v00();
     virtual void Release();
-    volatile long references;
+    long references;
 };
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -11302,7 +11301,7 @@ struct Ref1090
 {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void Inc()
     {
         InterlockedIncrement(&refs);
@@ -12520,7 +12519,7 @@ struct Ref
 {
     virtual void unused();
     virtual void release();
-    volatile long refs;
+    long refs;
     void IncRefCount()
     {
         InterlockedIncrement(&refs);
@@ -21433,8 +21432,8 @@ FUN_00bc0f80::~FUN_00bc0f80()
 }  // namespace fnv_00bc0f80
 
 namespace fnv_00bcf7f0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 
 struct ShaderRefObject
 {
@@ -23899,7 +23898,7 @@ FUN_00bd44c0* SpeedTreeBranchShader_CreateShader()
 
 struct RemovalOwnerBd8670 : FUN_00bd85b0_cls
 {
-    __declspec(noinline) int RemoveEntry(unsigned short index);
+    int RemoveEntry(unsigned short index);
 };
 
 int RemovalOwnerBd8670::RemoveEntry(unsigned short index)
@@ -24232,7 +24231,7 @@ namespace fnv_00bc1d40 {
 extern int DAT_011ae61c;
 extern int DAT_01201f64;
 void __cdecl BoltShader_GetSegmentIndices();
-__declspec(noinline) unsigned int __cdecl BoltShader_GetMaxSegments();
+unsigned int __cdecl BoltShader_GetMaxSegments();
 
 struct C04Vec
 {

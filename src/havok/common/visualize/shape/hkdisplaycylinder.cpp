@@ -1,6 +1,5 @@
 
-// src/havok/common/visualize/shape/hkdisplaycylinder.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycylinder.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycylinder.cpp
 
 // @fnv 0x00d58500
 // src: COMMUNITY 0x00d58500

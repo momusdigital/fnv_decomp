@@ -2,12 +2,9 @@ extern int DAT_010a2970;
 
 #include "../../include/NiTMapItem.h"
 
-// src/staging/blk_00aa0000_od_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/staging/blk_00aa0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00aa0000_od_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00aa0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00aa0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 // BaseTag_blk_00aa0000_od_ob1_variant: local type (was include/BaseTag.h, which had no evidence of one real class); no method of it is bound to a named game function
 class BaseTag_blk_00aa0000_od_ob1_variant
@@ -1108,7 +1105,7 @@ struct ShutdownObject
 };
 struct ShutdownHandle
 {
-    volatile long count;
+    long count;
     void* handle;
     unsigned int state;
     void Wait()
@@ -19656,7 +19653,7 @@ struct EntryString
         unsigned int n = 0xffffffff;
         return n <= 1 ? 1 : n - 1;
     }
-    __declspec(noinline) bool Grow(unsigned int n, bool trim = false)
+    bool Grow(unsigned int n, bool trim = false)
     {
         unsigned int maximum = max_size();
         if (maximum < n)
@@ -19679,7 +19676,7 @@ struct EntryString
     {
         return 16 <= reserved ? heapPointer() : buffer;
     }
-    const __declspec(noinline) char* ptr() const
+    const char* ptr() const
     {
         return 16 <= reserved ? heapPointer() : buffer;
     }
@@ -20029,7 +20026,7 @@ struct FinalString
     {
         ::operator delete(p);
     }
-    __declspec(noinline) void Tidy(bool built, unsigned int n)
+    void Tidy(bool built, unsigned int n)
     {
         if (!built)
             ;

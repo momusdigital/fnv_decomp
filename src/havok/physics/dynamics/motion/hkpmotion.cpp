@@ -1,5 +1,4 @@
-// src/havok/physics/dynamics/motion/hkpmotion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/hkpmotion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/hkpmotion.cpp
 
 // Keep the unit's intrinsic type and declarations used by its original SSE code.
 #define _INCLUDED_MM2

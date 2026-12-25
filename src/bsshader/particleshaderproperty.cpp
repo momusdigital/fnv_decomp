@@ -1,6 +1,5 @@
 
-// src/bsshader/particleshaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/particleshaderproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/particleshaderproperty.cpp
 
 #include "../../include/MemoryManager.h"
 #include "../../include/NiPoint3.h"
@@ -88,12 +87,12 @@ inline NiColorA::NiColorA(float fR, float fG, float fB, float fA)
 }
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 inline void NiNode::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 template <class T> inline NiPointer<T>::NiPointer()

@@ -1,10 +1,7 @@
 
-// src/havok/common/serialize/resourcedatabase/hkresourcehandle_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/serialize/resourcedatabase/hkresourcehandle.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/serialize/resourcedatabase/hkresourcehandle_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/serialize/resourcedatabase/hkresourcehandle.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/resourcedatabase/hkresourcehandle.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/resourcedatabase/hkresourcehandle.cpp
 #include "../../../../../include/hkResourceHandle.h"
 #include "../../../../../include/MemoryManager.h"
 #include "../../../../../include/hkMemoryRouter.h"
@@ -210,7 +207,7 @@ struct S00e2e3f0_Obj
     void hkMemoryResourceHandle_clearExternalLinks();
 };
 // src: GUESS 0x00cb0c00 (confidence: low)
-extern "C" __declspec(noinline) void __fastcall Object_UpdateFields_00cb0c00(void* self)
+extern "C" void __fastcall Object_UpdateFields_00cb0c00(void* self)
 {
     Deallocate(self);
 }
@@ -333,8 +330,8 @@ struct FUN_00e2e9e0_class
 {
     void* m_class;
     unsigned short unk04;
-    volatile unsigned short m_handle;
-    volatile int m_iObjectReferenceCount;
+    unsigned short m_handle;
+    int m_iObjectReferenceCount;
     FUN_00cb0a60_target m_target;
     int m_uiStandInValue;
     int m_iValueAfterStandIn;

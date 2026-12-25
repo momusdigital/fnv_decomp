@@ -223,7 +223,7 @@ extern unsigned char DAT_011f4461;
 extern int DAT_011a95fc;
 bool __cdecl BSTexturePalette_GetFirstPos(TexMapIter& arIterator);
 // src: XBOX_RETAIL_PDB 0x00a619b0
-__declspec(noinline) bool TexMap::BSTexMap_GetNext(TexMapIter& arIterator, TexPtr& arValue)
+bool TexMap::BSTexMap_GetNext(TexMapIter& arIterator, TexPtr& arValue)
 {
     if (arIterator.pItem)
     {
@@ -267,7 +267,7 @@ inline bool Next(TexMapIter& it, TexPtr& tex, bool cross = true)
     return more;
 }
 // src: COMMUNITY 0x00a616e0
-__declspec(noinline) bool __cdecl BSTexturePalette_GetFirstPos(TexMapIter& arIterator)
+bool __cdecl BSTexturePalette_GetFirstPos(TexMapIter& arIterator)
 {
     unsigned int idx = 7;
     bool found;

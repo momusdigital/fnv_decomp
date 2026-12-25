@@ -1,4 +1,4 @@
-// Source layout: GarbageCollector. PC corrections are in generate_headers.py.
+// Source layout: GarbageCollector.
 #ifndef FNV_GARBAGECOLLECTOR_H
 #define FNV_GARBAGECOLLECTOR_H
 

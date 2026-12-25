@@ -1,5 +1,4 @@
-// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpubroadphasejob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpubroadphasejob.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpubroadphasejob.cpp
 
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -80,7 +79,6 @@ __forceinline void S93ba0_timer(const char* name, const char* extra = 0)
     if ((char*)c < s->limit) {
         c->name = name;
         if (extra) c->extra = extra;
-        _ReadWriteBarrier();
         c->setTime();
         s->current = (char*)c + (extra ? 16 : 12);
     }
@@ -136,7 +134,7 @@ struct S93ba0_Block {
     int unk00;
     int unk04;
     int pending;
-    volatile long refCount;
+    long refCount;
     int numThreads;
     void* buffer;
     int unk18;
@@ -573,7 +571,6 @@ static __forceinline void initNext(S93ba0_Job* job, S93ba0_Device* dev,int param
 _ReadWriteBarrier();
         job->size = 0x50;
         job->id = -1;
-        _ReadWriteBarrier();
         job->info.start = dev->info.start;
         job->info.end = dev->info.end;
         job->info.delta = dev->info.delta;

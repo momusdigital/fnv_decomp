@@ -6,8 +6,7 @@
 #include "../../../../../include/hkMemoryRouter.h"
 #include "../../../../../include/hkMemoryAllocator.h"
 
-// src/havok/common/serialize/version/hkversionpatchmanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionpatchmanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionpatchmanager.cpp
 
 extern "C" void* __cdecl hkString_strDup_00cb1410(unsigned int);
 struct FUN_00d479e0_class

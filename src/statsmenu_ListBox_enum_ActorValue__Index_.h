@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/ListBox_enum_ActorValue__Index_.h
-// Source layout: ListBox<enum ActorValue::Index>. PC corrections are in generate_headers.py.
+// Source layout: ListBox<enum ActorValue::Index>.
 #ifndef FNV_LISTBOX_ENUM_ACTORVALUE__INDEX__H
 #define FNV_LISTBOX_ENUM_ACTORVALUE__INDEX__H
 

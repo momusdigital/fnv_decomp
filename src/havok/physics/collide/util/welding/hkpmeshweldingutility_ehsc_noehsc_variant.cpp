@@ -1,11 +1,8 @@
 #include "../../../../../../include/hkArray.h"
-// src/havok/physics/collide/util/welding/hkpmeshweldingutility_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/physics/collide/util/welding/hkpmeshweldingutility.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/util/welding/hkpmeshweldingutility_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/collide/util/welding/hkpmeshweldingutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/util/welding/hkpmeshweldingutility.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/util/welding/hkpmeshweldingutility.cpp
 // Keep the original intrinsic storage view: CRT byte-array views change VC9 /GS code.
 #define _INCLUDED_MM2
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -57,7 +54,7 @@ struct ComparisonResult
     }
 };
 // src: GUESS 0x00ddcda0 (confidence: low)
-__declspec(noinline) ComparisonResult Object_CompareField08_00ddcda0(const Record& left, const Record& right)
+ComparisonResult Object_CompareField08_00ddcda0(const Record& left, const Record& right)
 {
     return ComparisonResult(left.key > right.key);
 }
@@ -460,7 +457,7 @@ template <typename T, typename L> inline void quickSort(T* pArr, int size, L cmp
         hkAlgorithm_quickSortRecursive_struct_hkEntry_class_hkAlgorithm_less_struct_hkEntry(pArr, 0, size - 1, cmpLess);
 }
 extern "C" double __cdecl fabs(double);
-__declspec(noinline) ComparisonResult __cdecl AreZDiffering(const S_00ddecf0_Key& a, const S_00ddecf0_Key& b) throw()
+ComparisonResult __cdecl AreZDiffering(const S_00ddecf0_Key& a, const S_00ddecf0_Key& b) throw()
 {
     float delta = a.b - b.b;
     float distance = (float)fabs(delta);

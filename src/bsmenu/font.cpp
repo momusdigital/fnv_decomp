@@ -724,7 +724,7 @@ struct FUN_00a14a20_shell : public Font {
     NiTriShape* Font_MakeTriShape(int, void*, bool);
 };
 
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct P03MM { void* Allocate(unsigned int); };
 extern P03MM g_memoryManager;
 void* NiMalloc(unsigned int);
@@ -2136,7 +2136,7 @@ struct LayoutPoolLock {
         if(owner==thread) ++recursion;
         else {
             unsigned int spins=0;
-            while(LayoutCompareExchange((volatile long*)&owner,thread,0)) {
+            while(LayoutCompareExchange((long*)&owner,thread,0)) {
                 ++spins;
                 if(spins>10000) LayoutYield(1); else LayoutYield(0);
             }
@@ -4150,7 +4150,7 @@ void SleepWrapper(int iMS);
 inline void NiCriticalSection::Lock(const char* pcFile)
 {
     unsigned long ulThreadID = GetCurrentThreadIdWrapper();
-    if (*reinterpret_cast<volatile long*>(&m_ulThreadOwner) == (long)ulThreadID)
+    if (*reinterpret_cast<long*>(&m_ulThreadOwner) == (long)ulThreadID)
     {
         m_uiLockCount++;
         return;
@@ -4851,8 +4851,8 @@ struct TQMemoryAllocator {
     void MemoryManager_Deallocate(void*);
 };
 extern TQMemoryAllocator DAT_011f6238;
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void* __cdecl NiMalloc(unsigned int uiSize);
 
 struct TQPoint3 {

@@ -1,11 +1,7 @@
 
-// src/fallout_shared/tesobjectcell_rtti_variant_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x005434d0: the skeleton of src/fallout_shared/tesobjectcell_rtti_variant.cpp
-// with declarations corrected to what the original code does (tesobjectcell_packet_rtti_variant.h: public: virtual ~TESObjectCELL(); -> public: virtual ~TESObjectCELL(); virtual void Vir; tesobjectcell_packet_rtti_variant.h: TESObjectCELL += bool FUN_005434d0(struct FormGroupQuery* group); bool IsFormTypeBelowThreshold(struct FormGroupQuery* group); unsigned int FUN_00544). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/tesobjectcell_rtti_variant_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/tesobjectcell_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (TESObjectCELL, TESObjectREFR, TESWorldSpace). The skeleton of src/fallout_shared/tesobjectcell.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout_shared/tesobjectcell_rtti_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../include/TESObjectCELL.h"
 #include "../../include/BGSLoadedReferenceCollection.h"
 #include "../../include/NiNode.h"

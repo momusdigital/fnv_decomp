@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 float RandomFloat(float afMin, float afMax);
 struct S_0062e910

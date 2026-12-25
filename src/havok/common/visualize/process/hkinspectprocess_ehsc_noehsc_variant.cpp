@@ -137,7 +137,7 @@ static __forceinline int memberOffset(const hkClassMember& field) { return field
 static __forceinline int memberKind(const hkClassMember& field) { return field.m_type; }
 static __forceinline int memberSubtype(const hkClassMember& field) { return field.m_subtype; }
 // src: HAVOK_LIB 0x00ddb450
-static __declspec(noinline) void* _FindMemberItem(void* address, const hkArray<unsigned short>& path, int depth, int kind,
+static void* _FindMemberItem(void* address, const hkArray<unsigned short>& path, int depth, int kind,
                                                int subtype, const hkClassMember* field)
 {
     switch (kind)

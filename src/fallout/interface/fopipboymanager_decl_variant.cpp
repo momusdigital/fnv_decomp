@@ -1,7 +1,5 @@
 
-// src/fallout/interface/fopipboymanager_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x007f8720: the skeleton of src/fallout/interface/fopipboymanager.cpp
-// with declarations corrected to what the original code does (fopipboymanager_decls.h: FOPipboyManager += bool FUN_007f8720(bool press, bool release, float& x, float& y, int& button); NiAVObject* FUN_007fa950();; fopipboymanager_decls.h: class NiPoint3 { public: float x,y,z; NiPoint3(flo -> class NiPoint3 { public: float x,y,z; NiPoint3(flo; fopipboymanager_de). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout/interface/fopipboymanager_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../include/FOPipboyManager.h"
 #include "../../../include/NiCamera.h"
@@ -14,7 +12,7 @@ class FopipboymanagerInterfaceView
 {
   public:
     float TESCombatStyle_GetWeaponMinRangeMult();
-    float QueuedModel_GetOverriddenVisualDistance();  // declared for the original code (decl_variants.py)
+    float QueuedModel_GetOverriddenVisualDistance();  // declared for the original code
   public:
     unsigned char interfaceState[0x174];
     FOPipboyManager* pPipboyManager;

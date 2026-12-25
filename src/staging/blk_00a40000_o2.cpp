@@ -4,8 +4,7 @@ extern int DAT_0109750c;
 // staging/blk_00a40000_o2.cpp: Owner, Controller, Arr, ExtraOwner and more (111 functions)
 
 #include <string.h>
-// src/staging/blk_00a40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a40000_o2.cpp: functions whose original source file is not known yet
 
 #include <stddef.h>
 #include "../../include/MemoryManager.h"
@@ -1203,7 +1202,7 @@ struct RefItem
 {
     virtual void unused() throw();
     virtual void Release() throw();
-    volatile long count;
+    long count;
     void IncRefCount();
     void DecRefCount() throw()
     {
@@ -1275,7 +1274,7 @@ struct RefObject
 {
     virtual void GetRTTI();
     virtual void DeleteThis();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -2506,7 +2505,7 @@ struct Obj
     virtual void slot0() throw();
     virtual void DeleteThis() throw();
     virtual const RTT* GetType() const throw();
-    volatile long refs;
+    long refs;
     const char* name;
     Obj* controller;
     Obj** extras;
@@ -2789,7 +2788,7 @@ template <> __forceinline NiPointer<NiGPUProgram>::~NiPointer()
         m_pObject->DecRefCount();
 }
 
-template <> __declspec(noinline) NiPointer<NiGPUProgram>&
+template <> NiPointer<NiGPUProgram>&
 NiPointer<NiGPUProgram>::operator=(const NiPointer<NiGPUProgram>& other)
 {
     if (m_pObject != other.m_pObject)
@@ -3045,7 +3044,7 @@ struct Obj
 {
     virtual void v00() throw();
     virtual void DeleteThis() throw();
-    volatile long m_lRef;
+    long m_lRef;
     void IncRefCount() throw()
     {
         InterlockedIncrement(&m_lRef);
@@ -3281,7 +3280,7 @@ __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* Addend)
 void* __fastcall DeleteNiRefObject(NiRefObject* object, void*, unsigned char flags)
 {
     *reinterpret_cast<void**>(object) = &DAT_0101dce4;
-    InterlockedDecrement((long volatile*)&DAT_011f4400);
+    InterlockedDecrement((long*)&DAT_011f4400);
     if (flags & 1)
         _delete(object, 8);
     return object;
@@ -3549,19 +3548,19 @@ Texture* __cdecl NiSourceTexture_Create(RefCounted* parent, void* filename, cons
     {
         if (previous)
         {
-            if (!release((volatile long*)((char*)previous + 4)))
+            if (!release((long*)((char*)previous + 4)))
                 previous->DeleteThis();
         }
         object->m_pParent = parent;
         if (parent)
-            DAT_00fdf1c0((volatile long*)((char*)parent + 4));
+            DAT_00fdf1c0((long*)((char*)parent + 4));
     }
     if (filename)
     {
         const char* value = (const char*)FUN_00a5b690(filename);
         ((FUN_00a5fba0_class*)object)->NiSourceTexture_SetFilePath(reinterpret_cast<const NiFixedString*>(&value));
         if (value != (const char*)DAT_0109b220)
-            release((volatile long*)(value - 8));
+            release((long*)(value - 8));
     }
     if (DAT_011a9594 && !object->CanPreload())
     {
@@ -5247,7 +5246,7 @@ FUN_00a53540_cls* FUN_00a53540_cls::NiFloatInterpolator_Destroy_deleting_destruc
     a53540_Counted* pCounted = *(a53540_Counted* volatile*)&m_pCounted;
     if (pCounted != 0)
     {
-        if (InterlockedDecrement((long volatile*)&pCounted->refCount) == 0)
+        if (InterlockedDecrement((long*)&pCounted->refCount) == 0)
         {
             pCounted->Release();
         }

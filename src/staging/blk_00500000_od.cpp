@@ -2,8 +2,7 @@ extern "C" void* const DAT_0102814c[];
 extern "C" void* const DAT_01028128[];
 
 
-// src/staging/blk_00500000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00500000_od.cpp: functions whose original source file is not known yet
 
 #include <stddef.h>
 #include "../../include/Actor.h"
@@ -1695,7 +1694,7 @@ FUN_00519bf0::~FUN_00519bf0()
 //
 // The module is an unoptimised (/Od) build, and this is a constructor of a
 // POLYMORPHIC class whose vftable lives at 0x102bf44
-// (tools/pe.py rtti 0x102bf44 -> .?AVNiBillboardNode@@).  Three facts drive
+// (RTTI at 0x102bf44: .?AVNiBillboardNode@@).  Three facts drive
 // the shape:
 //
 //  * the class has a base class with a NON-TRIVIAL destructor, so the

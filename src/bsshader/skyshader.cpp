@@ -42,8 +42,7 @@ inline Vec4::Vec4(const Vec4& other)
 
 inline NiTransform::NiTransform() {}
 
-// src/bsshader/skyshader.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/skyshader.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/skyshader.cpp
 
 extern void* SkyShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011ff8d8 (old: g_011ff8d8)
 
@@ -194,12 +193,12 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)
+    if (InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
         DeleteThis();
 }
 inline void NiD3DPixelShader::DecRefCount()
 {
-    if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)
+    if (InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
         DeleteThis();
 }
 inline void NiD3DPass::DecRefCount()
@@ -865,7 +864,7 @@ struct StagePtr
 
 inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement(reinterpret_cast<long volatile*>(&m_uiRefCount));
+    InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
 }
 struct ElemObj
 
@@ -1469,7 +1468,7 @@ bool ShaderPassBuilder::InitPasses()
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 inline void NiD3DShaderConstantMap::DecRefCount()
 {
-    if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)
+    if (InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
         DeleteThis();
 }
 struct ConstantMapPointer
@@ -1483,7 +1482,7 @@ struct ConstantMapPointer
                 object->DecRefCount();
             object = value;
             if (value)
-                InterlockedIncrement(reinterpret_cast<long volatile*>(&value->m_uiRefCount));
+                InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
         }
     }
 };
@@ -1686,7 +1685,7 @@ struct ShapePtr_b899a0
     ShapePtr_b899a0(Shape_b899a0* p) : m_p(p)
     {
         if (m_p)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&m_p->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&m_p->m_uiRefCount));
     }
     ~ShapePtr_b899a0()
     {
@@ -1701,7 +1700,7 @@ struct ShapePtr_b899a0
                 m_p->DecRefCount();
             m_p = o.m_p;
             if (m_p)
-                InterlockedIncrement(reinterpret_cast<long volatile*>(&m_p->m_uiRefCount));
+                InterlockedIncrement(reinterpret_cast<long*>(&m_p->m_uiRefCount));
         }
     }
     Shape_b899a0* operator->() const
@@ -2420,7 +2419,7 @@ void SkyShader::LoadShaders()
             m_98->DecRefCount();
         m_98 = next0;
         if (next0)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next0->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next0->m_uiRefCount));
     }
     const char* shader1[19];
     shader1[0] = "sky\\v\\sky.v.hlsl";
@@ -2439,7 +2438,7 @@ void SkyShader::LoadShaders()
             m_9c->DecRefCount();
         m_9c = next1;
         if (next1)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next1->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next1->m_uiRefCount));
     }
     const char* shader2[19];
     shader2[0] = "sky\\v\\sky.v.hlsl";
@@ -2460,7 +2459,7 @@ void SkyShader::LoadShaders()
             m_a0->DecRefCount();
         m_a0 = next2;
         if (next2)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next2->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next2->m_uiRefCount));
     }
     shader16[0] = "sky\\v\\sky.v.hlsl";
     shader16[1] = "DEPTH_VALUE";
@@ -2480,7 +2479,7 @@ void SkyShader::LoadShaders()
             m_a8->DecRefCount();
         m_a8 = next3;
         if (next3)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next3->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next3->m_uiRefCount));
     }
     const char* shader4[19];
     shader4[0] = "sky\\v\\sky.v.hlsl";
@@ -2499,7 +2498,7 @@ void SkyShader::LoadShaders()
             m_ac->DecRefCount();
         m_ac = next4;
         if (next4)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next4->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next4->m_uiRefCount));
     }
     const char* shader5[19];
     shader5[0] = "sky\\v\\sky.v.hlsl";
@@ -2520,7 +2519,7 @@ void SkyShader::LoadShaders()
             m_b0->DecRefCount();
         m_b0 = next5;
         if (next5)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next5->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next5->m_uiRefCount));
     }
     const char* shader13[19] = {"sky\\v\\sky.v.hlsl", "HORIZFADE", 0, "TEX", 0, "CLOUDS", 0, 0, 0};
     FUN_00be0c00(shader5[0], sourceName);
@@ -2533,7 +2532,7 @@ void SkyShader::LoadShaders()
             m_b4->DecRefCount();
         m_b4 = next6;
         if (next6)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next6->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next6->m_uiRefCount));
     }
     const char* shader7[19];
     shader7[0] = "sky\\p\\sky.p.hlsl";
@@ -2550,7 +2549,7 @@ void SkyShader::LoadShaders()
             m_c4->DecRefCount();
         m_c4 = next7;
         if (next7)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next7->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next7->m_uiRefCount));
     }
     const char* shader8[19];
     shader8[0] = "sky\\p\\sky.p.hlsl";
@@ -2569,7 +2568,7 @@ void SkyShader::LoadShaders()
             m_c8->DecRefCount();
         m_c8 = next8;
         if (next8)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next8->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next8->m_uiRefCount));
     }
     const char* shader9[19];
     shader9[0] = "sky\\p\\sky.p.hlsl";
@@ -2590,7 +2589,7 @@ void SkyShader::LoadShaders()
             m_cc->DecRefCount();
         m_cc = next9;
         if (next9)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next9->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next9->m_uiRefCount));
     }
     _gcvt(DAT_011ff8ac, 12, numberBuffer);
     const char* shader10[19];
@@ -2610,7 +2609,7 @@ void SkyShader::LoadShaders()
             m_d0->DecRefCount();
         m_d0 = next10;
         if (next10)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next10->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next10->m_uiRefCount));
     }
     const char* shader11[19];
     shader11[0] = "sky\\p\\sky.p.hlsl";
@@ -2629,7 +2628,7 @@ void SkyShader::LoadShaders()
             m_d4->DecRefCount();
         m_d4 = next11;
         if (next11)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next11->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next11->m_uiRefCount));
     }
     const char* shader12[19];
     shader12[0] = "sky\\v\\sky.v.hlsl";
@@ -2650,7 +2649,7 @@ void SkyShader::LoadShaders()
             m_b8->DecRefCount();
         m_b8 = next12;
         if (next12)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next12->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next12->m_uiRefCount));
     }
     const char* shader6[19] = {"sky\\v\\sky.v.hlsl", "DEPTH_VALUE", "0.999999", "SI", 0, "SI_CLOUDS", "", 0, 0};
     FUN_00be0c00(shader6[0], sourceName);
@@ -2663,7 +2662,7 @@ void SkyShader::LoadShaders()
             m_bc->DecRefCount();
         m_bc = next13;
         if (next13)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next13->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next13->m_uiRefCount));
     }
     const char* shader14[19];
     shader14[0] = "sky\\v\\sky_quad.v.hlsl";
@@ -2682,7 +2681,7 @@ void SkyShader::LoadShaders()
             m_c0->DecRefCount();
         m_c0 = next14;
         if (next14)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next14->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next14->m_uiRefCount));
     }
     _gcvt(DAT_011ff8b0, 12, numberBuffer);
     const char* shader15[19];
@@ -2702,7 +2701,7 @@ void SkyShader::LoadShaders()
             m_e0->DecRefCount();
         m_e0 = next15;
         if (next15)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next15->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next15->m_uiRefCount));
     }
     _gcvt(DAT_011ff8ac, 12, numberBuffer);
     shader3[0] = "sky\\p\\sky.p.hlsl";
@@ -2723,7 +2722,7 @@ void SkyShader::LoadShaders()
             m_d8->DecRefCount();
         m_d8 = next16;
         if (next16)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next16->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next16->m_uiRefCount));
     }
     const char* shader17[19];
     shader17[0] = "sky\\p\\sky.p.hlsl";
@@ -2744,6 +2743,6 @@ void SkyShader::LoadShaders()
             m_dc->DecRefCount();
         m_dc = next17;
         if (next17)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&next17->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&next17->m_uiRefCount));
     }
 }

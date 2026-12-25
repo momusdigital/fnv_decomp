@@ -1,6 +1,5 @@
 #include "../../../../../../include/hkArray.h"
-// src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp
 
 #include "../../../../../../include/Actor.h"
 #include "../../../../../../include/hkpCollidableQualityType.h"
@@ -2561,7 +2560,7 @@ struct List_cb3d10
 // src: XBOX_RETAIL_PDB 0x00cb3d10
 // pdb: findSmallSparseActiveIsland | hkpWorldOperationUtil.obj | retail, call graph, high
 // pdb params: world, islands, islandSizeAddon, islandToIgnore
-static __declspec(noinline) hkpSimulationIsland* findSmallSparseActiveIsland(hkpWorld* owner, List_cb3d10* islands, int islandSizeAddon,
+static hkpSimulationIsland* findSmallSparseActiveIsland(hkpWorld* owner, List_cb3d10* islands, int islandSizeAddon,
                                                               hkpSimulationIsland* islandToIgnore)
 {
     int limit = reinterpret_cast<const int&>(owner->m_minDesiredIslandSize);
@@ -2591,7 +2590,7 @@ static __declspec(noinline) hkpSimulationIsland* findSmallSparseActiveIsland(hkp
     }
     return 0;
 }
-volatile int g_cb3d10_thr;
+int g_cb3d10_thr;
 hkpWorld* volatile g_cb3d10_owner;
 List_cb3d10* volatile g_cb3d10_list;
 hkpSimulationIsland* volatile g_cb3d10_target;
@@ -3176,7 +3175,7 @@ __forceinline int RemapOne(Cb4890_LocalBuffer<int>& used, int* mapped, Cb4890_Ch
 // pdb: identifyDeactivatedSubgroups | hkpWorldOperationUtil.obj | retail, object-file gap fill, high
 // pdb params: checker, entities, world, groupsSizes, groupSparse
 // pdb locals: isActive
-static __declspec(noinline) void identifyDeactivatedSubgroups(const Cb4890_ElemArray& checker, Cb4890_RemapTable* entities,
+static void identifyDeactivatedSubgroups(const Cb4890_ElemArray& checker, Cb4890_RemapTable* entities,
                                                hkpWorld* owner, Cb4890_IntArray* groupsSizes, Cb4890_CharArray* groupSparse)
 {
     int n = groupsSizes->m_iElementCount;
@@ -3212,7 +3211,7 @@ static __declspec(noinline) void identifyDeactivatedSubgroups(const Cb4890_ElemA
         entities->hkUnionFind_reindex(used, k, groupsSizes);
 }
 
-volatile int g_cb4890[5];
+int g_cb4890[5];
 void Cb4890_caller()
 {
     identifyDeactivatedSubgroups(*(Cb4890_ElemArray*)g_cb4890[0], (Cb4890_RemapTable*)g_cb4890[1], (hkpWorld*)g_cb4890[2],
@@ -3601,7 +3600,7 @@ template <class T> __forceinline T greater4120(T a, T b)
 // @fnv 0x00cb4120
 // pdb: findInactiveGroupsAndEstimateSolverSize | hkpWorldOperationUtil.obj | retail, object-file run extension, low
 // pdb params: checker, entities, numGroups, isActive, sizes, deactivationNumInactiveFramesSelectFlag
-static __declspec(noinline) void UpdateGroupActivity(const Groups4120& map, const View4120<hkpEntity*>& entries,
+static void UpdateGroupActivity(const Groups4120& map, const View4120<hkpEntity*>& entries,
                                                      int unusedGroups, View4120<int>& active, View4120<int>& sizes,
                                                      unsigned char* flags)
 {
@@ -4787,7 +4786,7 @@ void __cdecl hkpWorldOperationUtil_removeAttachedConstraints(OwnerObj* entity, P
             {
                 ResizeAudioStream(pHolder->m_pAllocator, removedConstraints, 4);
             }
-            unsigned int idx = *(unsigned int volatile*)&removedConstraints->m_uCount;
+            unsigned int idx = *(unsigned int*)&removedConstraints->m_uCount;
             int* data = removedConstraints->m_pData;
             int* pSlot = &data[idx];
             _ReadWriteBarrier();
@@ -4810,7 +4809,7 @@ void __cdecl hkpWorldOperationUtil_removeAttachedConstraints(OwnerObj* entity, P
             {
                 ResizeAudioStream(pHolder->m_pAllocator, removedConstraints, 4);
             }
-            unsigned int idx = *(unsigned int volatile*)&removedConstraints->m_uCount;
+            unsigned int idx = *(unsigned int*)&removedConstraints->m_uCount;
             int* data = removedConstraints->m_pData;
             int* pSlot = &data[idx];
             _ReadWriteBarrier();

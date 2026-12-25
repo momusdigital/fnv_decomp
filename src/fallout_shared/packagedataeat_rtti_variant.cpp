@@ -1,10 +1,7 @@
 
-// src/fallout_shared/packagedataeat_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (TESEatPackageData). The skeleton of src/fallout_shared/packagedataeat.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout_shared/packagedataeat_rtti_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/packagedataeat.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/packagedataeat.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/packagedataeat.cpp
 #include "../../include/BGSLoadFormBuffer.h"
 #include "../../include/TESEatPackageData.h"
 

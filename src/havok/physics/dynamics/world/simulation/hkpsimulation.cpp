@@ -9,8 +9,7 @@
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_ASSIGN   // this unit defines its own hkVector4 assign form
 
-// src/havok/physics/dynamics/world/simulation/hkpsimulation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/hkpsimulation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/hkpsimulation.cpp
 
 // Preserve the original intrinsic lanes when the shared headers include xmmintrin.h.
 #define _INCLUDED_MM2
@@ -834,7 +833,7 @@ void S00cfa6e0_Dst::hkpConstraintQueryIn_set(S00cfa6e0_Src* apSource, S00cfa6e0_
 struct FUN_00cfa7d0
 {
     int m_0000;
-    volatile int m_0004;
+    int m_0004;
     int m_0008;
     int m_000C;
     int m_0010;
@@ -1284,10 +1283,10 @@ static __forceinline void unlockWorldOperations(hkpWorld* world) {
 // Retain the missing memory-usage method without duplicating the world layout.
 class hkpWorldMemoryUsage : public hkpWorld {
 public:
-    __declspec(noinline) void ComputeMemoryUsage(MemoryRequirements*);
+    void ComputeMemoryUsage(MemoryRequirements*);
 };
 
-__declspec(noinline) void hkpWorldMemoryUsage::ComputeMemoryUsage(MemoryRequirements* memory) {
+void hkpWorldMemoryUsage::ComputeMemoryUsage(MemoryRequirements* memory) {
     memory->max = memory->sum = 0;
     memory->biggest = 0;
     for (int index=m_activeSimulationIslands.m_iElementCount-1; index>=0; --index) {

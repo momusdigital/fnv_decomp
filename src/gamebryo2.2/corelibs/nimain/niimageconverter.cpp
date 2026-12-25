@@ -17,8 +17,8 @@ NiImageConverter* NiImageConverter::GetSharedImageConverter()
     return DAT_011f4a7c;
 }
 
-__declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-__declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+__declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+__declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern long volatile DAT_011f4400;
 inline NiRefObject::NiRefObject() : m_uiRefCount(0)
 {
@@ -154,8 +154,8 @@ bool __stdcall ArePixelFormatsEqual(void* apFormatA, void* apFormatB)
 }
 
 namespace fnv_00a76960 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct FileNameComponents
 {
     FileNameComponents(const char* pcFullPath);
@@ -184,7 +184,7 @@ void NiImageConverter_ConvertFilenameToPlatformSpecific(char** kPath, char** kPl
         {
             *kPlatformSpecificPath = NiGlobalStringTable::AddString(acBuf);
             if (pcOldString != EmptyFS)
-                InterlockedDecrement((long volatile*)(pcOldString - 8));
+                InterlockedDecrement((long*)(pcOldString - 8));
         }
     }
     else
@@ -193,9 +193,9 @@ void NiImageConverter_ConvertFilenameToPlatformSpecific(char** kPath, char** kPl
         if (*kPlatformSpecificPath != pcNewString)
         {
             if (pcNewString != EmptyFS)
-                InterlockedIncrement((long volatile*)(pcNewString - 8));
+                InterlockedIncrement((long*)(pcNewString - 8));
             if (*kPlatformSpecificPath != EmptyFS)
-                InterlockedDecrement((long volatile*)(*kPlatformSpecificPath - 8));
+                InterlockedDecrement((long*)(*kPlatformSpecificPath - 8));
             *kPlatformSpecificPath = pcNewString;
         }
     }

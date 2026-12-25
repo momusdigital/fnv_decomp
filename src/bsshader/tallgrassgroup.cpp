@@ -1,6 +1,5 @@
 
-// src/bsshader/tallgrassgroup.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/tallgrassgroup.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/tallgrassgroup.cpp
 
 #include "../../include/NiAVObject.h"
 #include "../../include/NiNode.h"
@@ -141,7 +140,7 @@ struct RefObject
 
     virtual void DeleteThis();
 
-    volatile long refCount;
+    long refCount;
 
     void Release()
     {

@@ -1,8 +1,7 @@
 #include "../../../../include/NiTListItem.h"
 #include "../../../../include/NiTPointerListBase.h"
 
-// src/gamebryo2.2/corelibs/niparticle/niparticlesystem.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/niparticlesystem.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/niparticlesystem.cpp
 
 #include "../../../../include/NiPointer.h"
 #include "../../../../include/NiTListItem.h"
@@ -25,20 +24,20 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 inline void NiRefObject::DecRefCount()
 {
-    if (!InterlockedDecrement((long volatile*)&m_uiRefCount))
+    if (!InterlockedDecrement((long*)&m_uiRefCount))
         DeleteThis();
 }
 inline void NiRefObject::AcquireReference()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 inline void NiRefObject::DecRef()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 
@@ -1176,9 +1175,9 @@ void NiParticleSystem::InsertSorted(NiPSysModifier* pkBound)
     {
         temp.m_object = pBound;
         if (pBound != 0)
-            InterlockedIncrement((long volatile*)&pBound->m_uiRefCount);
+            InterlockedIncrement((long*)&pBound->m_uiRefCount);
         list->AddHead(&temp);
-        if (pBound != 0 && InterlockedDecrement((long volatile*)&pBound->m_uiRefCount) == 0)
+        if (pBound != 0 && InterlockedDecrement((long*)&pBound->m_uiRefCount) == 0)
             pBound->DeleteThis();
     }
     else
@@ -1191,9 +1190,9 @@ void NiParticleSystem::InsertSorted(NiPSysModifier* pkBound)
             if (node->m_data->m_uiUpdateOrder > key)
             {
                 temp.m_object = pBound;
-                InterlockedIncrement((long volatile*)&pBound->m_uiRefCount);
+                InterlockedIncrement((long*)&pBound->m_uiRefCount);
                 list->NiTPointerList_NiPSysModifierPtr_InsertBefore(node, &temp);
-                if (InterlockedDecrement((long volatile*)&pBound->m_uiRefCount) == 0)
+                if (InterlockedDecrement((long*)&pBound->m_uiRefCount) == 0)
                     pBound->DeleteThis();
                 bFound = true;
                 break;
@@ -1203,9 +1202,9 @@ void NiParticleSystem::InsertSorted(NiPSysModifier* pkBound)
         if (!bFound)
         {
             temp.m_object = pBound;
-            InterlockedIncrement((long volatile*)&pBound->m_uiRefCount);
+            InterlockedIncrement((long*)&pBound->m_uiRefCount);
             list->FUN_00a5a310(&temp);
-            if (InterlockedDecrement((long volatile*)&pBound->m_uiRefCount) == 0)
+            if (InterlockedDecrement((long*)&pBound->m_uiRefCount) == 0)
                 pBound->DeleteThis();
         }
     }
@@ -1567,7 +1566,7 @@ template <class TAlloc, class T> inline const T& NiTPointerListBase<TAlloc, T>::
     return element;
 }
 
-template <class TAlloc, class T> __declspec(noinline) void NiTPointerListBase<TAlloc, T>::AddTail(const T& element) throw()
+template <class TAlloc, class T> void NiTPointerListBase<TAlloc, T>::AddTail(const T& element) throw()
 {
     NiTListItem<T>* pkNode = new NiTListItem<T>;
     pkNode->m_element = element;

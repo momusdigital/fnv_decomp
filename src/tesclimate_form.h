@@ -1,5 +1,5 @@
 // Unit-private TESForm declarations from canonical header, plus evidenced lookup API.
-// Source layout: TESForm. PC corrections are in generate_headers.py.
+// Source layout: TESForm.
 #ifndef FNV_TESCLIMATE_FORM_H
 #define FNV_TESCLIMATE_FORM_H
 

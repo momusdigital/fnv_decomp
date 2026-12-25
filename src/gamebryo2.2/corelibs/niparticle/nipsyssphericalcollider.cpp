@@ -1,5 +1,4 @@
-// src/gamebryo2.2/corelibs/niparticle/nipsyssphericalcollider.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsyssphericalcollider.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsyssphericalcollider.cpp
 
 #include "../../../../include/NiMemObject.h"
 #include <string.h>
@@ -20,7 +19,7 @@
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)
+    if (InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
         DeleteThis();
 }
 inline unsigned int NiStream::GetFileVersion() const

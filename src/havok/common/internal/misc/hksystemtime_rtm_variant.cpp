@@ -1,9 +1,7 @@
 
-// src/havok/common/internal/misc/hksystemtime_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/internal/misc/hksystemtime.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/internal/misc/hksystemtime_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/internal/misc/hksystemtime.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/misc/hksystemtime.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/misc/hksystemtime.cpp
 extern "C" __int64 __cdecl __time64(__int64*);
 int Hksystemtime_Time64_Thunk(void);
 
@@ -395,7 +393,7 @@ struct S29cd0_hkpWorldRayCastBundleCommand
 };
 
 // src: GUESS 0x00e29a10 (confidence: low)
-__declspec(noinline) void Runtime_ProcessEntries_00e29a10(const S29cd0_hkLocalArray<S29cd0_int4>& clusters,
+void Runtime_ProcessEntries_00e29a10(const S29cd0_hkLocalArray<S29cd0_int4>& clusters,
                                        const S29cd0_hkVector4* rayFrom, const S29cd0_hkVector4* rayTo,
                                        S29cd0_hkpWorldRayCastOutput* resultBuffer,
                                        S29cd0_hkpWorldRayCastCommand* singleCommandsOut, int& numSingleCommandsOut,
@@ -449,7 +447,7 @@ __declspec(noinline) void Runtime_ProcessEntries_00e29a10(const S29cd0_hkLocalAr
 }
 
 // src: GUESS 0x00e29920 (confidence: low)
-__declspec(noinline) bool Object_ProcessAndReturnValue_00e29920(const S29cd0_hkVector4& points00, const S29cd0_hkVector4& points01,
+bool Object_ProcessAndReturnValue_00e29920(const S29cd0_hkVector4& points00, const S29cd0_hkVector4& points01,
                                        const S29cd0_hkVector4& rayVector0, const S29cd0_hkVector4& points10,
                                        const S29cd0_hkVector4& points11, const S29cd0_hkVector4& rayVector1,
                                        S29cd0_hkReal angleAllowance, S29cd0_hkReal distanceAllowance)

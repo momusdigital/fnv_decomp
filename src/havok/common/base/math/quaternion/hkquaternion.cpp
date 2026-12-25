@@ -1,6 +1,5 @@
 
-// src/havok/common/base/math/quaternion/hkquaternion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/quaternion/hkquaternion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/quaternion/hkquaternion.cpp
 
 /* PACKET-DECLARATIONS IS PROVIDED BY THE CHECKER; DO NOT INCLUDE IT IN YOUR SUBMISSION.
    Only submit the TARGET definition and any genuinely missing declarations that are required
@@ -154,7 +153,7 @@ struct S00cb2550_Quat
 // pdb: quaternionFromRotatation | hkQuaternion.obj | retail, upstream name already matches, high
 // pdb params: quatOut, r
 // pdb locals: u, next
-static __declspec(noinline) void quaternionFromRotatation(S00cb2550_Quat* quatOut, const S00cb2550_Rot& r)
+static void quaternionFromRotatation(S00cb2550_Quat* quatOut, const S00cb2550_Rot& r)
 {
     S00cb2550_V4 v;
     float trace = r(0, 0) + r(1, 1) + r(2, 2);

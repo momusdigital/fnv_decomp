@@ -15,8 +15,7 @@
 #include "../../../../include/hkFileSystem.h"
 #include "../../../../include/hkProcessHandler.h"
 
-// src/havok/common/visualize/hkvisualdebugger.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkvisualdebugger.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkvisualdebugger.cpp
 
 template <class T> inline T& routerHeap(hkMemoryRouter& router)
 {

@@ -1,10 +1,7 @@
 
-// src/staging/blk_00da0000_o2_gs_nogs_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/staging/blk_00da0000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00da0000_o2_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00da0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00da0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/hkResult.h"
 #include "../../include/BSAudio.h"
@@ -828,7 +825,7 @@ void* __cdecl hkLogger_nullLogger();
 
 // @fnv 0x00db0dc0
 // src: GUESS 0x00db0dc0 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00db0dc0(float* pFirst, float* pSecond, int idxFirst, int idxSecond,
+static void Object_UpdateFields_00db0dc0(float* pFirst, float* pSecond, int idxFirst, int idxSecond,
                                               unsigned char* pOut)
 {
     __declspec(align(16)) Vec4 first;
@@ -853,11 +850,11 @@ static __declspec(noinline) void Object_UpdateFields_00db0dc0(float* pFirst, flo
     pOut[1] = (unsigned char)((((~maskSecond) & 7) << 4) + idxSecond);
 }
 
-volatile int gA;
-volatile int gB;
-volatile int gI;
-volatile int gJ;
-volatile int gO;
+int gA;
+int gB;
+int gI;
+int gJ;
+int gO;
 
 void drive_db0dc0(void)
 {
@@ -964,7 +961,7 @@ struct RowTable
 // pdb note: debug build links it to hkGskManifold_verify
 // pdb params: work, feature, out
 // pdb locals: dots
-static __declspec(noinline) int Object_ProcessAndReturnValue_00dad340(const dad340_quad* q, const RowTable* table, __m128* out)
+static int Object_ProcessAndReturnValue_00dad340(const dad340_quad* q, const RowTable* table, __m128* out)
 {
     const char* rows = (const char*)table;
     unsigned i0 = q->idx04;
@@ -1038,7 +1035,7 @@ static __declspec(noinline) int Object_ProcessAndReturnValue_00dad340(const dad3
 extern "C" const RowTable* get_rows();
 extern "C" dad340_quad* get_quad();
 extern "C" __m128* get_output();
-volatile int dad340_result;
+int dad340_result;
 void dad340_drive()
 {
     dad340_result = Object_ProcessAndReturnValue_00dad340(get_quad(), get_rows(), get_output());

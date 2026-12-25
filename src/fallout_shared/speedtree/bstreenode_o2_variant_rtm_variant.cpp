@@ -16,14 +16,11 @@ typedef ::__m128 LocalM128;
 #include "../../../include/NiStream.h"
 #include "../../../include/StrArr.h"
 #include "../../../include/NiPoint3.h"
-// src/fallout_shared/speedtree/bstreenode_o2_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout_shared/speedtree/bstreenode_o2_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/fallout_shared/speedtree/bstreenode_o2_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/fallout_shared/speedtree/bstreenode_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/speedtree/bstreenode.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
-// src/fallout_shared/speedtree/bstreenode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/fallout_shared/speedtree/bstreenode_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp
 struct FUN_00622430_shell
 {
     unsigned int __thiscall bhkTransformShape_GetCInfoSize();
@@ -153,7 +150,7 @@ struct S_00c8c390
 struct S_00c8c810_A
 {
     int _0;
-    volatile long _ref;
+    long _ref;
 };
 struct S_00c8c810_B
 {

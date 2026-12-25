@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" __declspec(dllimport) void __stdcall D3DXMatrixTranspose(void);
 // @fnv 0x00ee6dd4

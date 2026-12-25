@@ -1,6 +1,5 @@
 
-// src/havok/common/base/reflection/hkclassmember.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclassmember.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclassmember.cpp
 
 #include "../../../../../include/hkClass.h"
 #include "../../../../../include/hkClassMember.h"
@@ -183,7 +182,7 @@ extern void __cdecl hkStringBuf_printf(TypeNameOutput*, const char*, const char*
 // src: HAVOK_LIB 0x00d868e0
 // pdb: getSimpleTypeName | hkClassMember.obj | debug, upstream name already matches, high
 // pdb params: type, nelem, ret
-static __declspec(noinline) void getSimpleTypeName(TypeNameOutput* output, const char* nelem, int ret)
+static void getSimpleTypeName(TypeNameOutput* output, const char* nelem, int ret)
 {
     if (!nelem)
         output->FUN_00d61c10(DAT_011b6ab4[ret].name);

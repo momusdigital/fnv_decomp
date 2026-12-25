@@ -18,8 +18,7 @@ public:
     BSSoundHandle GetSoundHandleByFormID(unsigned int formID, unsigned int flags);
 };
 
-// src/fallout/magic/magicboltprojectile.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/magicboltprojectile.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/magic/magicboltprojectile.cpp
 
 
 struct FUN_00811930_shell

@@ -116,12 +116,10 @@ public:
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkThreadMemory.h"
-// src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spheretriangle/hkpspheretriangleagent.cpp
 struct D3DD50CollectorBase {
     virtual void unk00();
     virtual void unk04();
@@ -408,7 +406,6 @@ public:
     void hkpSphereTriangleAgent_getClosestPoints(S00d3d6b0_BodyHolderB* bodyA, S00d3d6b0_BodyHolderB* bodyB, S00d3d6b0_Input* input, S00d3d6b0_Sink* collector);
 };
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
-#pragma intrinsic(memcpy)
 
 static __forceinline void copyVector(PacketCallLocal_00d3dd90& out, const PacketCallLocal_00d3dd90& in) {
     memcpy(&out, &in, sizeof(out));
@@ -657,7 +654,6 @@ void TargetAgent_Cand::hkpSphereTriangleAgent_processCollision(const CdBody* bod
     if (cur < (MonitorRecord*)stream->m_capacityMinus16.m_storage) {
         cur->name = DAT_010cf0d4;
         unsigned int ticks;
-        _ReadWriteBarrier();
         __asm {
             rdtsc
             mov dword ptr[ticks], eax
@@ -709,7 +705,6 @@ void TargetAgent_Cand::hkpSphereTriangleAgent_processCollision(const CdBody* bod
     if (curEnd < (MonitorRecord*)streamEnd->m_capacityMinus16.m_storage) {
         curEnd->name = DAT_010c41f8;
         unsigned int ticks;
-        _ReadWriteBarrier();
         __asm {
             rdtsc
             mov dword ptr[ticks], eax

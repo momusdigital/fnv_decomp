@@ -1,4 +1,4 @@
-// Source layout: BaseExtraList. PC corrections are in generate_headers.py.
+// Source layout: BaseExtraList.
 #ifndef TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_BASEEXTRALIST_H
 #define TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_BASEEXTRALIST_H
 

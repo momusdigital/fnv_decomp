@@ -1,5 +1,4 @@
-// src/gamebryo2.2/corelibs/nianimation/bsanimnotelistener.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsanimnotelistener.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsanimnotelistener.cpp
 
 static const float DAT_01015f5c = -3.4028234663852886e+38f;
 

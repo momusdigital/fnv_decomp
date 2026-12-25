@@ -12,8 +12,7 @@
 #include "../../../include/bhkTransformShape.h"
 #include "../../../include/NiAlphaProperty.h"
 
-// src/fallout_shared/speedtree/bstreenode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp
 
 struct FUN_00622430_shell
 {

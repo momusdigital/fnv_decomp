@@ -10,10 +10,9 @@
 #include "../../include/Script.h"
 #include "../../include/TESActorBaseData.h"
 #include "../../include/TESSaveLoadGame.h"
-// blk_005e0000_od_ctx_variant.cpp: context variant of src/staging/blk_005e0000_od.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/staging/blk_005e0000_od.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
-// src/staging/blk_005e0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_005e0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/hkMemoryRouter.h"
 #include "../../include/BGSPreloadable.h"
 #include "../../include/GO.h"

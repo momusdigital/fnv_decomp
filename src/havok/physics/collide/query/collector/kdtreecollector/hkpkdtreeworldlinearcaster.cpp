@@ -10,8 +10,7 @@ inline hkpShapeType hkpShape::getType() const
 }
 
 
-// src/havok/physics/collide/query/collector/kdtreecollector/hkpkdtreeworldlinearcaster.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/kdtreecollector/hkpkdtreeworldlinearcaster.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/kdtreecollector/hkpkdtreeworldlinearcaster.cpp
 
 struct ThresholdRecord
 {

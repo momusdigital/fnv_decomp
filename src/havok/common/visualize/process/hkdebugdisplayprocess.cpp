@@ -1,6 +1,5 @@
 
-// src/havok/common/visualize/process/hkdebugdisplayprocess.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/process/hkdebugdisplayprocess.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/process/hkdebugdisplayprocess.cpp
 
 extern volatile int DAT_01269cdc;
 struct Target
@@ -766,7 +765,7 @@ FUN_00ddcaf0_cls* FUN_00ddcaf0_cls::hkDebugDisplayProcess_hkDebugDisplayProcess(
     m_06 = 1;
     unsigned char* pFlag = (unsigned char*)&m_0c;
     *(void* volatile*)&m_08 = DAT_010d1508;
-    *(volatile unsigned char*)pFlag = flag;
+    *(unsigned char*)pFlag = flag;
     *(void* volatile*)&m_20 = DAT_010d7cfc;
     m_vtbl = DAT_010d7ed0;
     m_08 = DAT_010d7eb0;

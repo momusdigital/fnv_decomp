@@ -8,11 +8,8 @@
 #include "../../include/NiD3DShaderFactory.h"
 #include "../../include/NiD3DRenderState.h"
 
-// src/unmapped/nitarray_od_oy_noo2_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /GS /EHsc /Gy /Oy- (unit src/unmapped/nitarray.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/unmapped/nitarray_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 struct FUN_009ba5f0_shell
 {
     void SetChildObject(int);

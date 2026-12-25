@@ -1,9 +1,6 @@
-// src/fallout_shared/tesland_od_oy_noo2_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /GS /EHsc /Gy /Oy- (unit src/fallout_shared/tesland.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/tesland_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "tesland_decls.h"
-#pragma optimize("", off)
 int TruncateFloatToInt(float value);
 
 #include <xmmintrin.h>

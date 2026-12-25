@@ -1,6 +1,5 @@
 
-// src/havok/common/base/math/matrix/hkrotation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkrotation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkrotation.cpp
 
 #include "../../../../../../include/hkBool.h"
 #include "../../../../../../include/hkVector4q.h"

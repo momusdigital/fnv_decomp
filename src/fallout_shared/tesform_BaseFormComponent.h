@@ -1,4 +1,4 @@
-// Source layout: BaseFormComponent. PC corrections are in generate_headers.py.
+// Source layout: BaseFormComponent.
 #ifndef FNV_UNIT_TESFORM_BASEFORMCOMPONENT_H
 #define FNV_UNIT_TESFORM_BASEFORMCOMPONENT_H
 #include "tesform_layout_support.h"

@@ -1,7 +1,6 @@
 #include "../../../../../include/hkArray.h"
 
-// src/havok/common/scenedata/graph/hkxnodeclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/scenedata/graph/hkxnodeclass.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/scenedata/graph/hkxnodeclass.cpp
 
 // Destructor: release every (key, object) entry, free the entry array, then the base part goes.
 

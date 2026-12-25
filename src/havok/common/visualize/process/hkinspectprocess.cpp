@@ -1,6 +1,5 @@
 
-// src/havok/common/visualize/process/hkinspectprocess.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/process/hkinspectprocess.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/process/hkinspectprocess.cpp
 
 #include "../../../../../include/MemoryManager.h"
 #include "../../../../../include/ProcessContext.h"
@@ -529,7 +528,7 @@ static __forceinline int nextIndex(const hkPathArray* path, int i)
 // src: HAVOK_LIB 0x00ddb450
 // pdb: _FindMemberItem | hkInspectProcess.obj | retail, upstream name already matches, high
 // pdb params: memberPtr, memberPath, curMemberIndex, t, subType, member
-static __declspec(noinline) void* __cdecl _FindMemberItem(const hkClassMember* member, char* data, const hkPathArray* path,
+static void* __cdecl _FindMemberItem(const hkClassMember* member, char* data, const hkPathArray* path,
                                                        int type, int aiIndex)
 {
     char* p = data;

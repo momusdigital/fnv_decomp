@@ -8,8 +8,7 @@
 #include "../../include/NiNode.h"
 #include "../../include/BGSDecalNode.h"
 
-// src/fallout_shared/bgsdecalnode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/bgsdecalnode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/bgsdecalnode.cpp
 
 typedef struct GlobalObject_00a7b610
 {

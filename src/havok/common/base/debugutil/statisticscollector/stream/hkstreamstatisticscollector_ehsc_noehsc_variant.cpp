@@ -6,12 +6,9 @@
 #include "../../../../../../../include/hkArray.h"
 #include "../../../../../../../include/hkMemoryRouter.h"
 
-// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp
 struct VirtualBase
 {
     virtual void v0();
@@ -75,7 +72,7 @@ struct MonitorChildren
     int size;
     int capacity;
     void Search(void* heap, int index, MonitorNode** value, int count);
-    __declspec(noinline) void CallWithFlag(void* heap, int index, MonitorNode** value)
+    void CallWithFlag(void* heap, int index, MonitorNode** value)
     {
         Search(heap, index, value, 1);
     }
@@ -115,7 +112,7 @@ struct MonitorStrings
 };
 extern "C" int __cdecl hkString_strCmp(const char* a, const char* b);
 // src: HAVOK_LIB 0x00ddf070
-static __declspec(noinline) MonitorNode* _newNode(const char* name, MonitorStrings* strings, MonitorNode* parent,
+static MonitorNode* _newNode(const char* name, MonitorStrings* strings, MonitorNode* parent,
                                                       int allocSize, int stringTable)
 {
     if (!name)

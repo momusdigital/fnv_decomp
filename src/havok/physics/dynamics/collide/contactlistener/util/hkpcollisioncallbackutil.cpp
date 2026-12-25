@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/collide/contactlistener/util/hkpcollisioncallbackutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/contactlistener/util/hkpcollisioncallbackutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/contactlistener/util/hkpcollisioncallbackutil.cpp
 
 #include "../../../../../../../include/Data.h"
 #include "../../../../../../../include/hkMonitorStream.h"
@@ -123,7 +122,7 @@ struct FUN_00d0b180_cls
 // pdb: hkpCollisionCallbackUtil::hkpCollisionCallbackUtil | hkpCollisionCallbackUtil.obj | retail, object-file run extension, low
 FUN_00d0b180_cls* FUN_00d0b180_cls::Initialize()
 {
-    *(volatile unsigned short*)&unk06 = 1;
+    *(unsigned short*)&unk06 = 1;
     *(void* volatile*)&unk08 = &DAT_010cb1e4;
     *(void* volatile*)&unk0c = &DAT_010cb1c4;
     FUN_00d0b180_sub* sub = &unk14;

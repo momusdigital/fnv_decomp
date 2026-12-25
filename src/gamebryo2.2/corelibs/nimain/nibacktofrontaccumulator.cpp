@@ -53,7 +53,7 @@ NiAccumulator* __fastcall InitializeAccumulator(NiAccumulator* self, void*) thro
 {
     __assume(self != 0);
     ::new (self) NiObject;
-    *(volatile unsigned int*)self = (int)&DAT_010a2304;
+    *(unsigned int*)self = (int)&DAT_010a2304;
     self->m_pkCamera = 0;
     return self;
 }
@@ -266,7 +266,7 @@ static inline NiBackToFrontAccumulator* InitializeBackToFrontAccumulator(NiBackT
     if (pkObject)
     {
         reinterpret_cast<NiAccumulator* (__thiscall *)(NiAccumulator*)>(InitializeAccumulator)(pkObject);
-        *(volatile unsigned int*)pkObject = (unsigned int)&DAT_010a23ac;
+        *(unsigned int*)pkObject = (unsigned int)&DAT_010a23ac;
         NiBackToFrontAccumulator::ItemList* pkList = &pkObject->m_kItems;
         __assume(pkList != 0);
         ::new (pkList) NiBackToFrontAccumulator::ItemList;

@@ -102,7 +102,7 @@ void S00e9e860_Obj::NiUnionBV_RemoveAllBoundingVolumes()
         {
             do
             {
-                *(volatile unsigned int*)&m_ppItems[n++] = 0;
+                *(unsigned int*)&m_ppItems[n++] = 0;
             } while (n < m_uCount);
         }
     }

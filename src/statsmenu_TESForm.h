@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/TESForm.h
-// Source layout: TESForm. PC corrections are in generate_headers.py.
+// Source layout: TESForm.
 #ifndef FNV_TESFORM_H
 #define FNV_TESFORM_H
 

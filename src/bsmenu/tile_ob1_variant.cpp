@@ -1,8 +1,6 @@
 #include "../../include/NiTMapItem.h"
 
-// src/bsmenu/tile_ob1_variant.cpp - flag-variant unit created 2026-10-17 for tile.cpp functions whose originals inline helpers (/Od /Ob1).
-// tile.cpp itself cannot take /Ob1 (its 50 accepted functions call those helpers out of line), so these come from a
-// different object; same declarations as tile.cpp. Move them to their real unit once identified.
+// src/bsmenu/tile_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/BSStringT.h"
 #include "../../include/NiTListItem.h"
@@ -1011,7 +1009,6 @@ FUN_00a0d220_cls* FUN_00a0d220_cls::FUN_00a0d220(unsigned int auiFlags)
     return this;
 }
 
-// Claim: clm_0814eff69ec3418ebf5d -> FUN_00a0d280 (0x00a0d280, 24 bytes)
 // Flags: /MT /Od /Oy- /GS /EHsc /Gy /Ob1
 //
 // Shape: a tiny __thiscall member of the tile-template class.  The body only

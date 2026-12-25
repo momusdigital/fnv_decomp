@@ -1,6 +1,5 @@
 
-// src/staging/blk_00a80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a80000_o2.cpp: functions whose original source file is not known yet
 
 #include <stddef.h>
 #include "../../include/NiPoint3.h"
@@ -1121,7 +1120,7 @@ struct FUN_00a81ba0_cls
     unsigned int m_18;
     unsigned int unk1c;
     unsigned short unk20;
-    volatile unsigned short m_22;
+    unsigned short m_22;
     unsigned int unk24;
     unsigned int m_28;
 
@@ -2607,7 +2606,7 @@ FNVObj* FNVObj::NiMaterialLibrary_NiMaterialLibrary(const ReferenceHandle& kName
     references = 0;
     InterlockedIncrement(&DAT_011f4400);
     vft = &DAT_0109f7f4;
-    handle.value = (volatile long*)DAT_0109b220;
+    handle.value = (long*)DAT_0109b220;
     handle = kName;
     unsigned int capacity = DAT_011f5e48;
     if (DAT_011f5e4c == capacity) {

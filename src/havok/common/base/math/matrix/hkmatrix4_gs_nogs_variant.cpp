@@ -1,10 +1,7 @@
-// src/havok/common/base/math/matrix/hkmatrix4_gs_nogs_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/common/base/math/matrix/hkmatrix4.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/math/matrix/hkmatrix4_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/base/math/matrix/hkmatrix4.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkmatrix4.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkmatrix4.cpp
 #include "../../../../../../include/hkMatrix4.h"
 
 struct CB20B0_Class
@@ -85,7 +82,7 @@ struct FUN_00de8da0_Class
     void hkMatrix4_setMul(void* dst, const float* src);
 };
 // src: GUESS 0x00de8910 (confidence: low)
-__declspec(noinline) void FUN_00de8910_Class::UpdateState_00de8910(float s)
+void FUN_00de8910_Class::UpdateState_00de8910(float s)
 {
     unk00 = s;
     unsigned u = (unsigned)(int)s;

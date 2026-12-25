@@ -1,14 +1,10 @@
 #include <xmmintrin.h>
 typedef ::__m128 LocalM128;
-// src/havok/common/internal/convexhull/hkgeometryutility_gs_nogs_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/internal/convexhull/hkgeometryutility_gs_nogs_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/internal/convexhull/hkgeometryutility_gs_nogs_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/internal/convexhull/hkgeometryutility_gs_nogs_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/common/internal/convexhull/hkgeometryutility.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/havok/common/internal/convexhull/hkgeometryutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/internal/convexhull/hkgeometryutility_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp
 struct FUN_00d5a5e0_ctxA
 {
     unsigned int unk00;
@@ -435,7 +431,7 @@ template <typename T> inline T* S00d5ae60_addByteOffset(T* base, long offset)
 
 // @fnv 0x00d5ae60
 // src: GUESS 0x00d5ae60 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* verts, int numVerts, int striding,
+static void Object_ProcessEntries_00d5ae60(const float* verts, int numVerts, int striding,
                                               S00d5ae60_Vector4& halfExtents, const S00d5ae60_Vector4* axes,
                                               S00d5ae60_Vector4& center)
 {

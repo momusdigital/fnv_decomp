@@ -1,7 +1,6 @@
 #define FNV64_HKVECTOR4_OWN_ADD4_consthkVector4   // this unit defines its own form
 
-// src/havok/animation/animation/rig/hkapose.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/rig/hkapose.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/rig/hkapose.cpp
 
 // Retain the original intrinsic layout: the CRT's extra __m128 byte arrays
 // change VC9's stack-slot ordering. This unit supplies its required intrinsics.

@@ -1,5 +1,4 @@
-// src/fallout_shared/bgstextureset_iso_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout_shared/bgstextureset.cpp that match byte for byte only
-// with VC9 SP1 and /MT /Od /Oy- /GS /EHsc /Gy /GF (unit lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton.
+// src/fallout_shared/bgstextureset_iso_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 // Fallout: New Vegas decompilation: fallout_shared/bgstextureset.cpp.

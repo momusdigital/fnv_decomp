@@ -1,4 +1,4 @@
-// Source layout: HUDMainMenu. PC corrections are in generate_headers.py.
+// Source layout: HUDMainMenu.
 #ifndef FNV_INTERFACE_REBASE_FNV_HUDMAINMENU_H
 #define FNV_INTERFACE_REBASE_FNV_HUDMAINMENU_H
 #include "interface_rebase_layout_support.h"

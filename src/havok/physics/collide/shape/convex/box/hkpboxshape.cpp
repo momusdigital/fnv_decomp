@@ -1,6 +1,5 @@
 
-// src/havok/physics/collide/shape/convex/box/hkpboxshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/box/hkpboxshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/box/hkpboxshape.cpp
 
 // Keep this unit's intrinsic declaration: extra union views in the CRT __m128
 // change alias analysis and the original scalar/SIMD instruction scheduling.
@@ -260,13 +259,11 @@ struct BRMonitorStream
         if (memoryAvailable()) {
             hkMonitorStream::TimerCommand* h=(hkMonitorStream::TimerCommand*)m_kRayEnd;
             h->m_commandAndMonitor=name;
-            _ReadWriteBarrier();
             hkUint32 ticks;
             __asm {
                 rdtsc
                 mov dword ptr[ticks], eax
             }
-            _ReadWriteBarrier();
             h->m_time0=ticks;
             m_kRayEnd=(char*)(h+1);
         }

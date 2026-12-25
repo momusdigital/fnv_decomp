@@ -1,4 +1,4 @@
-// Source layout: TESHealthForm. PC corrections are in generate_headers.py.
+// Source layout: TESHealthForm.
 #ifndef FNV_TESHEALTHFORM_H
 #define FNV_TESHEALTHFORM_H
 

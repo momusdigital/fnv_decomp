@@ -983,7 +983,7 @@ void __fastcall UpdateGeometryBound(NiGeomMorpherController* self, int)
         morphBound.m_kCenter = DAT_011f426c;
         morphBound.m_fRadius = 0.0f;
     }
-    volatile float radiusValue = morphBound.m_fRadius;
+    float radiusValue = morphBound.m_fRadius;
     NiBound* pBound = reinterpret_cast<Geometry*>(self->m_pkTarget)->GetModelData()->GetBound();
     pBound->m_kCenter = morphBound.m_kCenter;
     pBound->m_fRadius = radiusValue;

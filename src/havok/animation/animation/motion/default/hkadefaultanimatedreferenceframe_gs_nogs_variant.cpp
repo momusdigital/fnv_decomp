@@ -28,13 +28,10 @@ inline hkSimdReal hkVector4::dot3(const hkVector4& x) const
     __m128 z = _mm_shuffle_ps(m, m, 0xaa);
     return hkSimdReal(_mm_add_ss(z, xy));
 }
-// src/havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe_gs_nogs_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp
 struct FUN_00e41080_Obj
 {
     int unk00;
@@ -91,7 +88,7 @@ struct FUN_00e41090
 
 
 // src: COMMUNITY 0x00c74ac0
-__declspec(noinline) void hkQuaternion::setMulInverse(const void* q0, const void* q1) throw()
+void hkQuaternion::setMulInverse(const void* q0, const void* q1) throw()
 {
     const __m128 a = *(const __m128*)q0;
     const __m128 b = *(const __m128*)q1;
@@ -193,7 +190,7 @@ static __forceinline __m128 projectAxis(__m128 value, __m128 axis)
     return _mm_mul_ps(_mm_shuffle_ps(sum, sum, 0), axis);
 }
 // src: XBOX_PDB 0x00e41220
-extern "C" __declspec(noinline) void __cdecl hkaDefaultAnimatedReferenceFrame_project(const Config* options, const void* transform, void* previousProjection,
+extern "C" void __cdecl hkaDefaultAnimatedReferenceFrame_project(const Config* options, const void* transform, void* previousProjection,
                                                           const void* projectionOut) throw()
 {
     const hkQsTransform* pose = (const hkQsTransform*)transform;

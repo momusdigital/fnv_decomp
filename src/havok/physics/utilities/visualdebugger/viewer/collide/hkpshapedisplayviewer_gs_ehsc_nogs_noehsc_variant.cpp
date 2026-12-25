@@ -5,12 +5,9 @@
 #include "../../../../../../../include/hkArray.h"
 
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp
 struct FUN_00d65970_stub
 {
     void hkpShapeDisplayViewer_addWorld(int);
@@ -502,7 +499,6 @@ struct Phantom_d65f : Base_d65f, Listener_d65f, Watch2_d65f
     void hkpShapeDisplayViewer_removeAllGeometries(int worldIndex);
     void hkpShapeDisplayViewer_removeWorld(int i);
 };
-extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 struct TtShapeDisplayBase : FUN_00d652a0_cls
 {
@@ -561,8 +557,7 @@ static void __forceinline TtPushEvent(const char* name)
     if (rec < data->m_kRayEnd)
     {
         rec->m_name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         rec->m_uiCommandId = t;
         data->m_cur = rec + 1;
     }
@@ -1073,7 +1068,7 @@ extern const char str_010d196c[];
 extern const char str_010d1b18[];
 
 // src: HAVOK_LIB 0x00d652c0
-static __declspec(noinline) void* _getProxyShape(S65_Param* entity, bool forLocal, unsigned char* ignoreWholeObject)
+static void* _getProxyShape(S65_Param* entity, bool forLocal, unsigned char* ignoreWholeObject)
 {
     void* base = entity->pointerProperty(0x1135);
     void* alt = entity->pointerProperty(0x1235);

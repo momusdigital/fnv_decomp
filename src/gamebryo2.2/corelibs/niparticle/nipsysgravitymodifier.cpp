@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/niparticle/nipsysgravitymodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravitymodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravitymodifier.cpp
 
 #include "../../../../include/NiPSysBombModifier.h"
 #include "../../../../include/NiPSysModifier.h"
@@ -580,7 +579,7 @@ inline NiPoint3 operator*(float scale, const NiPoint3& point)
 }
 
 // src: XBOX_PDB 0x004a0c10
-__declspec(noinline) void __fastcall NiPoint3_Unitize(NiPoint3* point)
+void __fastcall NiPoint3_Unitize(NiPoint3* point)
 {
     float length = static_cast<const NiPoint3*>(point)->Length();
     if (length > 9.999999974752427e-07)
@@ -596,7 +595,7 @@ __declspec(noinline) void __fastcall NiPoint3_Unitize(NiPoint3* point)
     }
 }
 
-__declspec(noinline) float __fastcall FUN_00457910(NiPoint3* point)
+float __fastcall FUN_00457910(NiPoint3* point)
 {
     float length = static_cast<const NiPoint3*>(point)->Length();
     if (length > 9.999999974752427e-07)

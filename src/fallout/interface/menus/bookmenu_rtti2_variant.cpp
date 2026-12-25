@@ -7,13 +7,10 @@
 #include "../../../../include/BSFile.h"
 #include "../../../../include/Tile.h"
 #include "../../../../include/TileMenu.h"
-// src/fallout/interface/menus/bookmenu_rtti2_variant.cpp - RTTI variant unit created 2026-11-01 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (BookMenu, Menu, Tile). The skeleton of src/fallout/interface/menus/bookmenu.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout/interface/menus/bookmenu_rtti2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/fallout/interface/menus/bookmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/bookmenu.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/bookmenu.cpp
 extern unsigned int DAT_01070ecc;
 struct FUN_0073acb0 : Menu
 {

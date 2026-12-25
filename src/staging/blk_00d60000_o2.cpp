@@ -1,6 +1,5 @@
 
-// src/staging/blk_00d60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/hkMemoryRouter.h"
@@ -973,7 +972,7 @@ void __cdecl hkString_memCpy(void* pvDst, const void* pvSrc, int iNumBytes) thro
 // pdb: hkStringBuf::appendJoin | hkStringBuf.obj | retail, upstream name already matches, high
 // pdb params: s0, s1, s2, s3, s4, s5
 // pdb locals: len, ptr
-__declspec(noinline) void hkStringBuf::appendJoin(const char* s0, const char* s1, const char* s2,
+void hkStringBuf::appendJoin(const char* s0, const char* s1, const char* s2,
                                     const char* s3, const char* s4, const char* s5) throw()
 {
     int aiLengths[6] = {};
@@ -1030,7 +1029,7 @@ struct D62080_Audio
 // src: XBOX_RETAIL_PDB 0x00d62080
 // pdb: hkStringBuf::append | hkStringBuf.obj | retail, object-file run extension, high
 // pdb params: s, len
-__declspec(noinline) void __fastcall hkStringBuf_append(hkStringBuf* self, void*, int aData, int param3)
+void __fastcall hkStringBuf_append(hkStringBuf* self, void*, int aData, int param3)
 {
     if (param3 < 0)
         param3 = hkString_strLen(aData);
@@ -1067,7 +1066,7 @@ extern int __cdecl hkString_strLen(int value);
 // src: XBOX_RETAIL_PDB 0x00d62100
 // pdb: hkStringBuf::insert | hkStringBuf.obj | retail, object-file run extension, high
 // pdb params: pos, s, len
-__declspec(noinline) int __fastcall hkStringBuf_insert(hkStringBuf* self, void*, int first, int second, int third)
+int __fastcall hkStringBuf_insert(hkStringBuf* self, void*, int first, int second, int third)
 {
     if (third < 0)
         third = hkString_strLen(second);
@@ -1140,7 +1139,7 @@ int __fastcall StringBufPrepend(hkStringBuf* self, void*, int a, int b)
 int __fastcall StringBufReplaceRange(hkStringBuf*, void*, int, int, int, int, int);
 
 // @fnv 0x00d62630
-__declspec(noinline) int __fastcall StringBufInsert(hkStringBuf* self, void*, int a, int b, int d, int e)
+int __fastcall StringBufInsert(hkStringBuf* self, void*, int a, int b, int d, int e)
 {
     return reinterpret_cast<int (__thiscall *)(hkStringBuf*, int, int, int, int, int)>(StringBufReplaceRange)(self, a, b, 0, d, e);
 }
@@ -2089,7 +2088,7 @@ void __cdecl ArrayReserveImpl(void*, void*, int, int);
 // @fnv 0x00d61cc0
 // src: XBOX_RETAIL_PDB 0x00d61cc0
 // pdb: hkStringBuf::clear | hkStringBuf.obj | retail, object-file gap fill, high
-__declspec(noinline) void __fastcall hkStringBuf_clear(hkStringBuf* self, void*)
+void __fastcall hkStringBuf_clear(hkStringBuf* self, void*)
 {
     C6DF60Router* router = _FNV_e03300_arena();
     hkMemoryAllocator* allocator = (hkMemoryAllocator*)(void*)router->unk0c;
@@ -2179,7 +2178,7 @@ hkProcess* __cdecl hkpWorldSnapshotViewer_createNative(void* contexts)
 
 // @fnv 0x00d6c1a0
 // src: GUESS 0x00d6c1a0 (confidence: low)
-__declspec(noinline) static void Object_UpdateFields_00d6c1a0(int* piValue)
+static void Object_UpdateFields_00d6c1a0(int* piValue)
 {
     *piValue -= 16;
 }
@@ -2320,12 +2319,12 @@ bool __cdecl hkgpConvexHull_booleanIntersection(void* operandA, void* operandB, 
 }
 
 // @fnv 0x00d61430
-static __declspec(noinline) int ToLowerCase(char c)
+static int ToLowerCase(char c)
 {
     return ((unsigned char)(c - 'A') <= 25) ? c + 0x20 : c;
 }
 
-volatile char g_d61430_c;
+char g_d61430_c;
 char g_d61430_sink;
 
 void d61430_caller()
@@ -2335,12 +2334,12 @@ void d61430_caller()
 
 // @fnv 0x00d61450
 // src: HAVOK_LIB 0x00d61450
-static __declspec(noinline) int toupper_00d61450(char c)
+static int toupper_00d61450(char c)
 {
     return ((unsigned char)(c - 'a') <= 25) ? c - 0x20 : c;
 }
 
-volatile char g_d61450_c;
+char g_d61450_c;
 char g_d61450_sink;
 
 void d61450_caller()
@@ -2356,12 +2355,12 @@ struct D6C1B0Owner
 };
 
 extern "C" D6C180Command** d6c1b0_cursor_src(void);
-volatile int g_d6c1b0_a1;
+int g_d6c1b0_a1;
 D6C1B0Owner* volatile g_d6c1b0_owner;
 
 // @fnv 0x00d6c1b0
 // src: HAVOK_LIB 0x00d6c1b0
-static __declspec(noinline) void callBridgeFromAtom(D6C180Command** ppkCursor, D6C1B0Owner* pOwner, int a1)
+static void callBridgeFromAtom(D6C180Command** ppkCursor, D6C1B0Owner* pOwner, int a1)
 {
     *ppkCursor -= 1;
     pOwner->unk04(pOwner->unk08, a1, ppkCursor);
@@ -2389,7 +2388,7 @@ extern "C" LocalM128 g_d6c1d0_out[4];
 // For i=0..3 sets out[i] to b[i].x*a[0] + b[i].y*a[1] + b[i].z*a[2], then adds a[3] to out[3].
 // @fnv 0x00d6c1d0
 // src: GUESS 0x00d6c1d0 (confidence: medium)
-static __declspec(noinline) void Runtime_MultiplyAffineTransformColumns(LocalM128* __restrict out, const LocalM128* __restrict a,
+static void Runtime_MultiplyAffineTransformColumns(LocalM128* __restrict out, const LocalM128* __restrict a,
                                               const LocalM128* __restrict b)
 {
     const LocalM128& c1 = a[1];
@@ -2423,7 +2422,7 @@ struct IntegratorD720
 };
 // @fnv 0x00d720a0
 // src: GUESS 0x00d720a0 (confidence: low)
-static __declspec(noinline) float Object_ComputeValue_00d720a0(IntegratorD720* self, float input, float step)
+static float Object_ComputeValue_00d720a0(IntegratorD720* self, float input, float step)
 {
     float value = self->state;
     float delta = input - value;
@@ -2564,7 +2563,7 @@ struct Node_d6c580
 
 // @fnv 0x00d6c580
 // src: GUESS 0x00d6c580 (confidence: low)
-static __declspec(noinline) Node_d6c580* Object_ProcessEntries_00d6c580(Node_d6c580* n)
+static Node_d6c580* Object_ProcessEntries_00d6c580(Node_d6c580* n)
 {
     do
     {
@@ -2580,7 +2579,7 @@ Node_d6c580* zz_probe_d6c580(Node_d6c580* n)
 
 // @fnv 0x00d6c590
 // src: GUESS 0x00d6c590 (confidence: low)
-static __declspec(noinline) void Runtime_UpdateState_00d6c590(int* p)
+static void Runtime_UpdateState_00d6c590(int* p)
 {
     *p -= 0x10;
 }
@@ -2759,7 +2758,7 @@ static __forceinline void RotateDirections(const RotationColumns& rotation, cons
 // Rotates four vectors from local.localA and local.localB by the rotations of input.transformA and transformB, storing them in outputA and outputB.
 // @fnv 0x00d6c3c0
 // src: GUESS 0x00d6c3c0 (confidence: medium)
-static __declspec(noinline) void Object_RotateBodyVectorBundles(const LocalOrientations& local, const ConstraintQuery& input,
+static void Object_RotateBodyVectorBundles(const LocalOrientations& local, const ConstraintQuery& input,
                                               RigidTransform& outputA, RigidTransform& outputB)
 {
     RotateDirections(input.transformA.get()->rotation(), &local.localA.column(0), 4, &outputA.rotation().column(0));
@@ -2857,7 +2856,7 @@ struct TransformPair
 // Transforms four src vectors by the rows at ctx->m_pM1 into dest->m_row and four more by ctx->m_pM2 into out, adding the fourth row of each as an offset.
 // @fnv 0x00d6c240
 // src: GUESS 0x00d6c240 (confidence: medium)
-static __declspec(noinline) void Object_TransformVectorBundles(TransformPair* dest, const LocalM128* src, const TransformContext* ctx,
+static void Object_TransformVectorBundles(TransformPair* dest, const LocalM128* src, const TransformContext* ctx,
                                               LocalM128* out)
 {
     const LocalM128* pMatrix = ctx->m_pM1;
@@ -2924,7 +2923,7 @@ struct TransformOutputC320
 // Applies the rigid transforms of two bodies to their respective pivot points, writing the resulting translations into the output transforms.
 // @fnv 0x00d6c320
 // src: GUESS 0x00d6c320 (confidence: medium)
-static __declspec(noinline) void __cdecl Object_TransformBodyPivots(const PivotsC320* pivots, const ConstraintQuery* bodies,
+static void __cdecl Object_TransformBodyPivots(const PivotsC320* pivots, const ConstraintQuery* bodies,
                                                       TransformOutputC320 outA, TransformOutputC320 outB)
 {
     SetTransformedPositionC320(outA.p->translation, *bodies->transformA.get(), pivots->m_kPivotA);

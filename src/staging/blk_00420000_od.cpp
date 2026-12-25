@@ -1,6 +1,5 @@
 
-// src/staging/blk_00420000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00420000_od.cpp: functions whose original source file is not known yet
 
 #include <windows.h>
 #include "../../include/BSStringT.h"
@@ -3198,7 +3197,7 @@ InterlockedCompareExchange_t DAT_00fdf1bc = InterlockedCompareExchange;
 // pdb params: apAddress, aiCompare, aiValue
 void __cdecl BSAtomicCompareExchange(void* apDestination, void* pSrc, unsigned int n)
 {
-    DAT_00fdf1bc(static_cast<long volatile*>(apDestination), n, reinterpret_cast<long>(pSrc));
+    DAT_00fdf1bc(static_cast<long*>(apDestination), n, reinterpret_cast<long>(pSrc));
 }
 
 struct ObjB4037

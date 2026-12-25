@@ -1,4 +1,4 @@
-// Source layout: NiPoint3. PC corrections are in generate_headers.py.
+// Source layout: NiPoint3.
 #ifndef FNV_MAGICCASTER_PRIVATE_NIPOINT3_H
 #define FNV_MAGICCASTER_PRIVATE_NIPOINT3_H
 #include "magiccaster_private_layout_support.h"

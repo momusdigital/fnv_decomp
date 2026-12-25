@@ -1,7 +1,5 @@
 
-// src/speedtree/libspline_source/idvspline_ob1_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /GF /Ob1 (unit src/speedtree/libspline_source/idvspline.cpp lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/speedtree/libspline_source/idvspline_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "idvspline_decls.h"
 extern "C" int __cdecl _strlen(const char*);

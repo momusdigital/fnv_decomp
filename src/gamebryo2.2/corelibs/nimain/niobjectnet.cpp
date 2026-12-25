@@ -567,8 +567,8 @@ struct FUN_00a5c290_shell : public NiObjectNET
 
 extern "C" size_t __cdecl strlen(const char*);
 
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern char* _EmptyFS;
 int strcpy_s(char*, unsigned int, const char*);
 void NiFree(void*);
@@ -726,7 +726,7 @@ void ControllerOwner::NiObjectNET_RemoveController(NiTimeController* pkControl)
     NiTimeController* current = m_spControllers;
     if (current == pkControl)
     {
-        volatile long* refCount = reinterpret_cast<volatile long*>(&pkControl->m_uiRefCount);
+        volatile long* refCount = reinterpret_cast<long*>(&pkControl->m_uiRefCount);
         InterlockedIncrement(refCount);
         reinterpret_cast<ControllerPointerProxy*>(&m_spControllers)->FUN_00a5f860(pkControl->m_spNext.m_pObject);
         NiTimeController* following = pkControl->m_spNext.m_pObject;

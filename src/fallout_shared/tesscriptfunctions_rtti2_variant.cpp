@@ -1,7 +1,5 @@
 
-// src/fallout_shared/tesscriptfunctions_rtti2_variant.cpp - RTTI variant unit created 2026-11-01 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (-). The skeleton of src/fallout_shared/tesscriptfunctions.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout_shared/tesscriptfunctions_rtti2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/BGSListForm.h"
 #include "../../include/Script.h"

@@ -1,10 +1,7 @@
 
-// src/havok/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppearlyexitobbvirtualmachine.cpp
 #include "../../../../../../../include/hkBool.h"
 extern char DAT_0126efba;
 void ValidateHavokKeyCode(char* pKey);
@@ -23,7 +20,6 @@ struct S_00e647e0 {
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
 #include <xmmintrin.h>
-extern "C" void _ReadWriteBarrier();
 
 extern const __m128 DAT_01017d10;
 extern const __m128 DAT_010c44d0;
@@ -105,7 +101,6 @@ void BoundsWorker::ComputeValues_00e645b0(const void* a, PointerArg b, const voi
     this->unk14 = S_00e645b0_Cell(mxv[1], ((S_00e645b0_Input*)this->m_pRayCastInput)->origin_y, ((S_00e645b0_Input*)this->m_pRayCastInput)->invCellSize) + 1;
     this->unk28 = S_00e645b0_Cell(mn[2], ((S_00e645b0_Input*)this->m_pRayCastInput)->origin_z, ((S_00e645b0_Input*)this->m_pRayCastInput)->invCellSize) - 1;
     S_00e645b0_Input* lastInput = (S_00e645b0_Input*)this->m_pRayCastInput;
-    _ReadWriteBarrier();
     this->unk18 = S_00e645b0_Cell(mxv[2], lastInput->origin_z, lastInput->invCellSize) + 1;
 
     this->unk30 = (this->unk20 + this->unk10) >> 1;

@@ -1,7 +1,6 @@
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit defines its own form
 #define FNV64_HKVECTOR4_OWN_ASSIGN   // this unit defines its own hkVector4 assign form
-// src/havok/common/base/math/swepttransform/hkswepttransformutil_gs_nogs_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/base/math/swepttransform/hkswepttransformutil_gs_nogs_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/base/math/swepttransform/hkswepttransformutil_gs_nogs_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 #include "../../../../../../include/V4.h"
@@ -18,9 +17,7 @@ inline void hkVector4::sub4(const hkVector4& v)
     m_vComponents = _mm_sub_ps(m_vComponents, v.m_vComponents);
 }
 
-// src/havok/common/base/math/swepttransform/hkswepttransformutil_gs_nogs_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/common/base/math/swepttransform/hkswepttransformutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/math/swepttransform/hkswepttransformutil_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 void hkSweptTransformUtil_setTimeInformation(float a, float b, int* c);
 struct S_00cf10f0_BinaryStream;
 typedef unsigned int(__cdecl* S_00cf10f0_ReadFn)(S_00cf10f0_BinaryStream* pkThis, void* pvBuffer, unsigned int uiBytes,
@@ -558,7 +555,7 @@ extern "C" void __cdecl hkSweptTransformUtil_warpToPosition(const __m128* source
 {
     data->zero = _mm_setzero_ps();
     data->sourceCopy = *source;
-    volatile float* savedLane = (volatile float*)((char*)data + 0x4c);
+    volatile float* savedLane = (float*)((char*)data + 0x4c);
     float oldW = *savedLane;
     __m128 transform = data->transform;
     __m128 result = _mm_mul_ps(_mm_shuffle_ps(transform, transform, _MM_SHUFFLE(1, 1, 1, 1)), data->row1);

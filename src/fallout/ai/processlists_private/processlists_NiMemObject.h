@@ -1,4 +1,4 @@
-// Source layout: NiMemObject. PC corrections are in generate_headers.py.
+// Source layout: NiMemObject.
 #ifndef FNV_NIMEMOBJECT_H
 #define FNV_NIMEMOBJECT_H
 #include "processlists_layout_support.h"

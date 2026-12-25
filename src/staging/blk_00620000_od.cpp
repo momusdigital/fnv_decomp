@@ -1,7 +1,6 @@
 #include "../../include/SettingT.h"
 
-// src/staging/blk_00620000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00620000_od.cpp: functions whose original source file is not known yet
 
 // Enable the shared comparison operators used by the NiAVObject pointer array.
 #define FNV64_NIPOINTER_INLINE_BODIES

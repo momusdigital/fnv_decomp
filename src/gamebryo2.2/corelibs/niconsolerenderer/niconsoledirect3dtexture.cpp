@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include "../../../../include/NiTexture.h"
 #include "../../../../include/NiPersistentSrcTextureRendererData.h"

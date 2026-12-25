@@ -3,7 +3,7 @@
 #include "../../../../include/NiPointer.h"
 #include "../../../../include/NiRefObject.h"
 
-// src/gamebryo2.2/corelibs/nianimation/niboolinterpolator_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
+// src/gamebryo2.2/corelibs/nianimation/niboolinterpolator_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // byte only under /MT /O2 /GS /Gy (unit src/gamebryo2.2/corelibs/nianimation/niboolinterpolator.cpp lists /MT /O2 /GS /EHsc /Gy).
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

@@ -16,8 +16,7 @@ inline NiPoint3 NiPoint3::operator+(const NiPoint3& kRhs) const { return NiPoint
 inline float NiPoint3::operator*(const NiPoint3& p) const { return x * p.x + y * p.y + z * p.z; }
 inline NiPoint3 NiPoint3::operator/(float s) const { float inv = 1.0f / s; return NiPoint3(x * inv, y * inv, z * inv); }
 
-// src/gamebryo2.2/corelibs/nimain/nibspnode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nibspnode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nibspnode.cpp
 
 // @fnv 0x00a9a710
 // src: XBOX_PDB 0x00a9a710

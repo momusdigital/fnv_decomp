@@ -1,4 +1,4 @@
-// include/havok/hkpRagdollLimitsDataAtoms.h - generated from the Havok 7.1 reflection data in the PC exe (gen_havok_headers.py, 2026-10-17).
+// include/havok/hkpRagdollLimitsDataAtoms.h: Generated from the Havok 7.1 reflection data in the PC exe.
 // Reflected members at their exact offsets; unreflected bytes are padding. Size 0xB0.
 #ifndef FNV_HAVOK_HKPRAGDOLLLIMITSDATAATOMS_H
 #define FNV_HAVOK_HKPRAGDOLLLIMITSDATAATOMS_H

@@ -1,6 +1,5 @@
 
-// src/havok/common/base/object/hkreferencedobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/object/hkreferencedobject.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/object/hkreferencedobject.cpp
 
 #include "../../../../../include/hkReferencedObject.h"
 #include "../../../../../include/hkReferencedObjectLock.h"

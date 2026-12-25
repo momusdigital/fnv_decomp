@@ -6,12 +6,10 @@
 #define FNV64_HKVECTOR4_OWN_SETMUL4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
-// src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp
 // Preserve the float-only compiler intrinsic type: VC9's byte-array views
 // of __m128 would add /GS instrumentation to the original SIMD stack locals.
 #define _INCLUDED_MM2
@@ -239,7 +237,6 @@ extern "C" void __cdecl hkpConvexListAgent_staticGetPenetrations(void* bodyA, vo
         hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.m_storage;
         pRec->m_commandAndMonitor = "LtCvxList";
         reinterpret_cast<hkMonitorStream::TimerBeginListCommand*>(pRec)->m_nameOfFirstSplit = "StcheckHull";
-        _ReadWriteBarrier();
         tick = (DWORD)__rdtsc();
         pRec->m_time0 = tick;
         pBuf->m_end.m_storage = reinterpret_cast<char*>((hkMonitorStream::TimerCommand*)((char*)pRec + 0x10));
@@ -256,7 +253,6 @@ extern "C" void __cdecl hkpConvexListAgent_staticGetPenetrations(void* bodyA, vo
         {
             hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.m_storage;
             pRec->m_commandAndMonitor = "Stchildren";
-            _ReadWriteBarrier();
             tick = (DWORD)__rdtsc();
             pRec->m_time0 = tick;
             pBuf->m_end.m_storage = reinterpret_cast<char*>((hkMonitorStream::TimerCommand*)((char*)pRec + 0xc));
@@ -269,7 +265,6 @@ extern "C" void __cdecl hkpConvexListAgent_staticGetPenetrations(void* bodyA, vo
     {
         hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.m_storage;
         pRec->m_commandAndMonitor = "lt";
-        _ReadWriteBarrier();
         tick = (DWORD)__rdtsc();
         pRec->m_time0 = tick;
         pBuf->m_end.m_storage = reinterpret_cast<char*>((hkMonitorStream::TimerCommand*)((char*)pRec + 0xc));
@@ -306,8 +301,7 @@ extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int a
         {
             *(const char**)p = "LtCvxList";
             *(const char**)(p + 12) = "StcheckHull";
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             *(unsigned int*)(p + 4) = t;
             pForm->m_end.m_storage = p + 16;
         }
@@ -322,10 +316,8 @@ extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int a
         if (p < pForm->m_capacityMinus16.m_storage)
         {
             *(const char**)p = "Stchildren";
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             // Keep this timer read separate from the child-path timer read.
-            _ReadWriteBarrier();
             *(unsigned int*)(p + 4) = t;
             pForm->m_end.m_storage = p + 12;
         }
@@ -354,8 +346,7 @@ extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int a
         if (p < pForm->m_capacityMinus16.m_storage)
         {
             *(const char**)p = str_010cec28;
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             *(unsigned int*)(p + 4) = t;
             pForm->m_end.m_storage = p + 12;
         }
@@ -368,8 +359,7 @@ timer_end: {
     if (p < pForm->m_capacityMinus16.m_storage)
     {
         *(const char**)p = str_01076f38;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(p + 4) = t;
         pForm->m_end.m_storage = p + 12;
     }

@@ -1,6 +1,5 @@
 
-// src/havok/physics/collide/query/collector/aabbtreecollector/hkpaabbtreecollidableraycaster.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/aabbtreecollector/hkpaabbtreecollidableraycaster.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/aabbtreecollector/hkpaabbtreecollidableraycaster.cpp
 
 // pdb: class hkpAabbTreeCollidableRaycaster, size 0x20 (here 0x1), bases: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb, hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16, 6 members
 struct hkpAabbTreeCollidableRaycaster

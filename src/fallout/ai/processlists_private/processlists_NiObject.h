@@ -1,4 +1,4 @@
-// Source layout: NiObject. PC corrections are in generate_headers.py.
+// Source layout: NiObject.
 #ifndef FNV_NIOBJECT_H
 #define FNV_NIOBJECT_H
 

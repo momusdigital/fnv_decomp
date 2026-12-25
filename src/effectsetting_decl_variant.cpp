@@ -1,7 +1,5 @@
 
-// src/effectsetting_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00407300: the skeleton of src/effectsetting.cpp
-// with declarations corrected to what the original code does (effectsetting_decls.h: EffectSetting += void FUN_00407300();; effectsetting_decls.h: TESForm += void FUN_004855a0(); void FUN_00485680();; effectsetting_decls.h: TESFullName += void FUN_00487010();; effectsetting_decls.h: TESDescription += void FUN_00482cb0();; effectsetting_decls.h: TESIcon += void). Move the function to its real unit once
-// that unit declares it this way.
+// src/effectsetting_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../include/BaseFormComponent.h"
 #include "../include/EffectSetting.h"

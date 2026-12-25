@@ -22,7 +22,7 @@ template <class T> class NiPointer
 class PathingLocation
 {
   public:
-    PathingLocation(TESObjectREFR* ref);     // declared for the original code (decl_variants.py) public:
+    PathingLocation(TESObjectREFR* ref);     // declared for the original code public:
     void** m_ppVirtualMethodTable;                         // +0x0
     NiPoint3 Location;                       // +0x4
     const NavMeshInfo* m_pLocationNavMesh;   // +0x10

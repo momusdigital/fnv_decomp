@@ -1,4 +1,4 @@
-// Source layout: MobileObject. PC corrections are in generate_headers.py.
+// Source layout: MobileObject.
 #ifndef FNV_MOBILEOBJECT_POSITION_DECLS_H
 #define FNV_MOBILEOBJECT_POSITION_DECLS_H
 

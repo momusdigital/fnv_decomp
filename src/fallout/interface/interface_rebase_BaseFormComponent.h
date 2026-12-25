@@ -1,4 +1,4 @@
-// Source layout: BaseFormComponent. PC corrections are in generate_headers.py.
+// Source layout: BaseFormComponent.
 #ifndef FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_BASEFORMCOMPONENT_H
 #define FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_BASEFORMCOMPONENT_H
 #include "interface_rebase_layout_support.h"

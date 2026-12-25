@@ -3,12 +3,9 @@
 #include "../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../include/hkStatisticsCollector.h"
 
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_nogs_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp
 unsigned short MaxUnsignedShort(unsigned short a, unsigned short b);
 void __cdecl ResizeAudioStream(void*, void*, int);
 struct UnkRet { int x; int y; };
@@ -673,7 +670,7 @@ static void PushDynamic(ShortVec* v, unsigned short val)
     hkMemoryRouter* h = (&hkMemoryRouter::getInstance());
     if (v->m_04 == (v->m_08 & 0x3fffffff))
         ResizeAudioStream(h->m_heap, v, 2);
-    U16* p = v->m_00 + *(volatile int*)&v->m_04;
+    U16* p = v->m_00 + *(int*)&v->m_04;
     p->v = val;
     v->m_04++;
 }
@@ -1154,7 +1151,6 @@ struct AudioSink {
             int actualMasks = size / 4;
             buffer = result;
             // Preserve the buffer store before publishing its allocation flags.
-            _ReadWriteBarrier();
             masks = actualMasks;
             return;
         }
@@ -1258,7 +1254,7 @@ struct SweepGroupX {
  void remove(unsigned short value) {
   int i=find(value); removeAt(i);
  }
- void removeAt(int i) { --*(volatile int*)&size;
+ void removeAt(int i) { --*(int*)&size;
   if(size!=i) data[i]=data[size];
  }
 };

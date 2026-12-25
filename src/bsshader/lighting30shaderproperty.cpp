@@ -1,5 +1,4 @@
-// src/bsshader/lighting30shaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/lighting30shaderproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/lighting30shaderproperty.cpp
 
 #include "../../include/BSFadeNode.h"
 
@@ -50,9 +49,9 @@ struct ObjectWithFloats
     long m_18;
     volatile float m_1c;
     volatile float m_20;
-    volatile float m_24;
-    volatile float m_28;
-    volatile float m_2c;
+    float m_24;
+    float m_28;
+    float m_2c;
     volatile float m_30;
     volatile int m_34;
     float m_38;

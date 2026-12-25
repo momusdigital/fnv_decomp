@@ -1,7 +1,6 @@
 // gamebryo2.2/corelibs/nimain/nioldscreenspace.cpp: NiScreenPolygon, NiScreenGeometry, Holder, HolderBase and more (45 functions)
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 #include "../../../../include/ImageSpaceTexture.h"
@@ -49,8 +48,8 @@ typedef NiPointer<NiScreenPolygon> ScreenPolygonPtr;
 typedef NiPointer<NiScreenGeometry> ScreenGeometryPtr;
 typedef NiTArray<ScreenPolygonPtr, NiTMallocInterface<ScreenPolygonPtr> > ScreenPolygonArray;
 typedef NiTArray<ScreenGeometryPtr, NiTMallocInterface<ScreenGeometryPtr> > ScreenGeometryArray;
-template <> __declspec(noinline) void ScreenPolygonArray::SetAt(unsigned int, const ScreenPolygonPtr&) throw();
-template <> __declspec(noinline) void ScreenGeometryArray::SetAt(unsigned int, const ScreenGeometryPtr&) throw();
+template <> void ScreenPolygonArray::SetAt(unsigned int, const ScreenPolygonPtr&) throw();
+template <> void ScreenGeometryArray::SetAt(unsigned int, const ScreenGeometryPtr&) throw();
 
 // The seven-property state is separate from the NiObject-derived screen polygon.
 // Zeroes the properties array, then assigns the contents of other into this object.
@@ -209,7 +208,7 @@ void Holder::ImageSpaceEffectFullScreenBlur_BorrowTextures(int)
 
 // @fnv 0x00a2e620
 template <class T, class Allocator>
-__declspec(noinline) void NiTArray<T, Allocator>::RemoveAll() throw()
+void NiTArray<T, Allocator>::RemoveAll() throw()
 {
     for (unsigned short i = 0; i < this->m_usSize; ++i)
     {
@@ -524,8 +523,8 @@ struct ObjA8F260 : NiRefObject
 
     ObjA8F260() throw()
     {
-        *(volatile int*)&m_08 = 0;
-        *(volatile int*)&m_0c = 0;
+        *(int*)&m_08 = 0;
+        *(int*)&m_0c = 0;
         *(volatile int*)&m_10 = 0;
     }
 
@@ -823,7 +822,7 @@ extern "C" int __cdecl FUN_00ec658f(void(__cdecl*)(void));
 
 
 // @fnv 0x00a908b0
-template <> __declspec(noinline) void ScreenPolygonArray::SetAt(unsigned int uiIndex, const ScreenPolygonPtr& element) throw()
+template <> void ScreenPolygonArray::SetAt(unsigned int uiIndex, const ScreenPolygonPtr& element) throw()
 {
     NiScreenPolygon* const* ppElem = &element.m_pObject;
     if ((g_011f5e78 & 1) == 0)
@@ -1421,7 +1420,7 @@ class A72BB0_DataStreamOwner
     bool __thiscall NiAdditionalGeometryData_SetDataBlock(unsigned int uiIndex, void* pucData, unsigned int uiTotalSize, bool bCopyData);
 };
 
-template <> __declspec(noinline) void NiTArray<A72BB0_DataStream*, NiTMallocInterface<A72BB0_DataStream*> >::SetAt(unsigned int index, A72BB0_DataStream* const& value)
+template <> void NiTArray<A72BB0_DataStream*, NiTMallocInterface<A72BB0_DataStream*> >::SetAt(unsigned int index, A72BB0_DataStream* const& value)
 {
     if (index < this->m_usSize)
     {
@@ -1750,7 +1749,7 @@ void __fastcall LoadScreenGeometryData(NiScreenGeometryData* self, void*, NiStre
     }
 }
 
-template <> __declspec(noinline) void NiTArray<Element91950*, NiTMallocInterface<Element91950*> >::SetAt(unsigned int i, Element91950* const& p)
+template <> void NiTArray<Element91950*, NiTMallocInterface<Element91950*> >::SetAt(unsigned int i, Element91950* const& p)
 {
     if (i >= this->m_usSize)
     {
@@ -1778,7 +1777,7 @@ void __cdecl DestroyScreenNull();
 
 // Sets the element at idx, updating m_usESize and reference counts on the old and new NiRefObject pointers.
 // @fnv 0x00a90980
-template <> __declspec(noinline) void ScreenGeometryArray::SetAt(unsigned int aiIndex, const ScreenGeometryPtr& element) throw()
+template <> void ScreenGeometryArray::SetAt(unsigned int aiIndex, const ScreenGeometryPtr& element) throw()
 {
     NiScreenGeometry* const* appElement = &element.m_pObject;
     if ((g_screenNullInitialized & 1) == 0)
@@ -1863,7 +1862,7 @@ template <class T, class TAlloc> inline void NiTArray<T, TAlloc>::SetGrowBy(unsi
     this->m_usGrowBy = (unsigned short)uiStep;
 }
 template <class T, class TAlloc>
-__declspec(noinline) void NiTArray<T, TAlloc>::SetAt(unsigned int uiSlot, const T& kItem) throw()
+void NiTArray<T, TAlloc>::SetAt(unsigned int uiSlot, const T& kItem) throw()
 {
     if (uiSlot >= this->m_usSize)
     {

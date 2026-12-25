@@ -1,9 +1,6 @@
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp
 
 #include <xmmintrin.h>
 struct D31Arr
@@ -64,7 +61,7 @@ extern float DAT_0101b31c;
 // pdb: _getPlaneToSurfaceDistance | hkpConvexRadiusBuilder.obj | retail, upstream name already matches, high
 // pdb params: shape
 // pdb locals: vertices
-static __declspec(noinline) float _getPlaneToSurfaceDistance(int dummy, D31Mgr* mgr)
+static float _getPlaneToSurfaceDistance(int dummy, D31Mgr* mgr)
 {
     D31Pair* pair = mgr->FUN_00d58d50();
     D31Arr out;

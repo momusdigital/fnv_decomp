@@ -1,5 +1,4 @@
-// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp
 
 #include <xmmintrin.h>
 #include "../../../../../../../include/Vec4.h"
@@ -318,7 +317,7 @@ static __forceinline void calculate(Vec4& output, const Transform& frame, LocalM
 // pdb: hk4dGskCalcSeparatingNormal | hkpContinuousGsk.obj | retail, object-file run extension, low
 // pdb params: tA, tB, shapeA, shapeB, gsk, separatingNormalOut, pointOnBInB
 // pdb locals: separatingNormalA, aTb
-static __declspec(noinline) void Object_UpdateFields_00db52c0(Shape* obj, const Transform* mat, const Transform* other, GskConvexShape* apPairA,
+static void Object_UpdateFields_00db52c0(Shape* obj, const Transform* mat, const Transform* other, GskConvexShape* apPairA,
                                               GskConvexShape* apPairB, OutArg a3, Vec4* apResult)
 {
     Vec4* out = a3.p;
@@ -558,7 +557,7 @@ struct Out
 // src: GUESS 0x00db53f0 (confidence: low)
 // pdb: hk4dGskCollPInputInitialize | hkpContinuousGsk.obj | retail, object-file run extension, low
 // pdb params: in3, collPInput
-static __declspec(noinline) void hkMemoryRouter_getInstance_UpdateState_00db53f0(In* in, Out* out)
+static void hkMemoryRouter_getInstance_UpdateState_00db53f0(In* in, Out* out)
 {
     ObjA* a = in->a;
     ObjB* b = in->b;

@@ -1,6 +1,5 @@
 
-// src/havok/animation/animation/animation/deltacompressed/hkadeltacompressedanimation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/deltacompressed/hkadeltacompressedanimation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/deltacompressed/hkadeltacompressedanimation.cpp
 
 #include "havok/hkaDeltaCompressedAnimation.h"
 #include "../../../../../../include/hkBool.h"
@@ -209,7 +208,7 @@ struct StreamHolder {
 // Reads an element from src, computes its byte size, and writes it to the binary stream wrapped by h.
 // @fnv 0x00e34ab0
 // src: XBOX_PDB 0x00e34ab0
-static __declspec(noinline) void releaseToCache_00e34ab0(Source* apSource, int aiElementIndex, StreamHolder* apStreamHolder, int aiElementCount)
+static void releaseToCache_00e34ab0(Source* apSource, int aiElementIndex, StreamHolder* apStreamHolder, int aiElementCount)
 {
     int data = apSource->GetData(aiElementIndex);
     int size = apSource->m_iElementIndex * aiElementCount * 4;
@@ -306,7 +305,7 @@ struct DqArgs {
 
 // simplified stand-in body; never byte-compared, only its convention + clobber set matter
 // src: HAVOK_LIB 0x00e349c0
-static __declspec(noinline) void _decompress_00e349c0(float* dst, DqArgs args)
+static void _decompress_00e349c0(float* dst, DqArgs args)
 {
     float* out = dst + args.m_offset;
     const float* offs = (const float*)args.m_offsetIdxOff;
@@ -327,7 +326,7 @@ static __declspec(noinline) void _decompress_00e349c0(float* dst, DqArgs args)
 // pdb: decompressBlockToCache | hkaDeltaCompressedAnimation.obj | retail, unique string literal, high
 // pdb params: animation, pose, data, numD
 // pdb locals: params
-static __declspec(noinline) void decompressBlockToCache_00e34d80(hkaDeltaCompressedAnimation* anim, unsigned int pose, float* dst, unsigned int count)
+static void decompressBlockToCache_00e34d80(hkaDeltaCompressedAnimation* anim, unsigned int pose, float* dst, unsigned int count)
 {
     {
         hkMonitorStream* prof = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
@@ -1029,7 +1028,7 @@ public:
 
 void __cdecl _decompress_00e349c0(int a, int b, int c, int d, int e, int f, int g, int h);
 
-static __declspec(noinline) void Decompress(const DeltaSampler* anim, hkUint32 pose, float* out, hkUint32 count)
+static void Decompress(const DeltaSampler* anim, hkUint32 pose, float* out, hkUint32 count)
 {
     TimerSplit("StDecompressD");
     int block = anim->m_iDofCount;
@@ -1040,7 +1039,7 @@ static __declspec(noinline) void Decompress(const DeltaSampler* anim, hkUint32 p
     TimerSplit("StInterpD");
 }
 
-static __declspec(noinline) const float* GetCachedChunkData(ChunkCache** cache, const DeltaSampler* poseIdx, hkUint32 frame, hkUint32 numD)
+static const float* GetCachedChunkData(ChunkCache** cache, const DeltaSampler* poseIdx, hkUint32 frame, hkUint32 numD)
 {
     TimerSplit("StCache");
     hkUint32 key = poseIdx->getChunkKey(frame);
@@ -1085,7 +1084,7 @@ static __declspec(noinline) void PutInCache(const DeltaSampler* anim, hkUint32 f
 
 
 // src: HAVOK_LIB 0x00e2f7c0
-__declspec(noinline) void DeltaSampler::hkaAnimation_getFrameAndDelta(float time, hkUint32* frameOut, float* deltaOut) const
+void DeltaSampler::hkaAnimation_getFrameAndDelta(float time, hkUint32* frameOut, float* deltaOut) const
 {
     hkUint32 last = getPoseCount() - 1;
     float position = time / m_duration * last;

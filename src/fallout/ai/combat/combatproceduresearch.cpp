@@ -18,8 +18,7 @@
 // Only an opaque reference is needed; the primary template cannot dereference void.
 template <> class NiPointer<void>;
 
-// src/fallout/ai/combat/combatproceduresearch.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatproceduresearch.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatproceduresearch.cpp
 
 // @fnv 0x009d8c00
 int CombatProcedureSearch::GetType()

@@ -1,6 +1,5 @@
 
-// src/unmapped/debugtextparticlesystem.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/debug/debugtextpages/debugtextparticlesystem.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/debug/debugtextpages/debugtextparticlesystem.cpp
 
 #include "../../include/hkMemoryRouter.h"
 #include "../../include/hkReferencedObject.h"
@@ -285,7 +284,7 @@ struct Rotation
     }
 };
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) void Rotation::setMul(const Rotation* left, const Rotation* right)
+void Rotation::setMul(const Rotation* left, const Rotation* right)
 {
     const __m128 a = left->value.value;
     const __m128 b = right->value.value;

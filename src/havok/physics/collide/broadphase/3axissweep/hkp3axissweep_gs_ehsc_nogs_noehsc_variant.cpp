@@ -42,12 +42,9 @@ inline T& GetTemporaryAllocator(hkMemoryRouter& router)
     return *reinterpret_cast<T*>(router.m_temp);
 }
 
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp
 unsigned short MaxUnsignedShort(unsigned short a, unsigned short b);
 void __cdecl ResizeAudioStream(void*, void*, int);
 struct UnkRet { int x; int y; };
@@ -612,7 +609,7 @@ static void PushDynamic(ShortVec* v, unsigned short val)
     hkMemoryRouter* h = (&hkMemoryRouter::getInstance());
     if (v->m_04 == (v->m_08 & 0x3fffffff))
         ResizeAudioStream(h->m_heap, v, 2);
-    U16* p = v->m_00 + *(volatile int*)&v->m_04;
+    U16* p = v->m_00 + *(int*)&v->m_04;
     p->v = val;
     v->m_04++;
 }
@@ -1807,7 +1804,7 @@ void Sweep154::hkp3AxisSweep_querySingleAabbWithCollector(Input154 aabbIn, Callb
         alloc2->ReleaseBlock(buf, (cap & 0x3fffffff) * 4);
 }
 
-__declspec(noinline) Entry* Axis154::LowerBoundEntry(Entry* first, Entry* last, int key) {
+Entry* Axis154::LowerBoundEntry(Entry* first, Entry* last, int key) {
     while (last-first > 16) {
         Entry* middle=first+((last-first)>>1);
         if (middle->key < (unsigned short)key) first=middle;
@@ -1820,7 +1817,7 @@ __declspec(noinline) Entry* Axis154::LowerBoundEntry(Entry* first, Entry* last, 
 
 // @fnv 0x00d11000
 // src: GUESS 0x00d11000 (confidence: low)
-static __declspec(noinline) unsigned int* Object_ProcessEntries_00d11000(unsigned int* dst, int n)
+static unsigned int* Object_ProcessEntries_00d11000(unsigned int* dst, int n)
 {
     int i = n >> 4;
     __m128 zero = _mm_setzero_ps();
@@ -1838,7 +1835,7 @@ static __declspec(noinline) unsigned int* Object_ProcessEntries_00d11000(unsigne
 }
 
 unsigned int* volatile g_zeroDestination;
-volatile int g_zeroLength;
+int g_zeroLength;
 unsigned int* CallZeroBlocks() { return Object_ProcessEntries_00d11000(g_zeroDestination, g_zeroLength); }
 
 #include <xmmintrin.h>
@@ -2233,7 +2230,7 @@ static __forceinline int S16c50_getMinComponent(const S16c50_Vec4& v, float& m)
 }
 
 // src: HAVOK_LIB 0x00d19d10
-__declspec(noinline) int __cdecl getMinComponent(const float* v, float* m)
+int __cdecl getMinComponent(const float* v, float* m)
 {
     if (v[0] < v[1]) {
         if (v[0] < v[2]) { *m = v[0]; return 0; }
@@ -2645,7 +2642,7 @@ struct S4ef0Node {
 };
 struct S4ef0Marker { unsigned short m_usIndex,m_uiFilterValue; hkArrayBase<unsigned short> m_kMarkerIndices; };
 struct S4ef0Axis : hkArrayBase<Entry> { const Entry* LowerBoundEntry(const Entry* first,const Entry* last,unsigned short key) const; };
-__declspec(noinline) const Entry* S4ef0Axis::LowerBoundEntry(const Entry* start,const Entry* end,unsigned short value) const {
+const Entry* S4ef0Axis::LowerBoundEntry(const Entry* start,const Entry* end,unsigned short value) const {
  while(end-start>16) {
   const Entry* mid=start+((end-start)>>1);
   if(mid->key<value) start=mid; else end=mid;
@@ -2948,13 +2945,13 @@ struct BatchNodeArray:SweepStorageBase<SweepBatchNode> {};
 struct BatchMarker { unsigned short node,value; unsigned short* data; int size,capacity; };
 struct SortArr15 {
     Endpoint* data; int size; int cap;
-    __declspec(noinline) void* LowerBoundEntry(void* begin, void* end, int thresh);
+    void* LowerBoundEntry(void* begin, void* end, int thresh);
     int hkp3AxisSweep_hkpBpAxis_insertTail(void* base, int idx, void* newNodes, int numNewEndPoints);
     int MergeSortedEndpoints(void* base, int out, void* ptr, int savedN);
     int MergeEndpointRangesBackward(void* base, int out, void* ptr, int savedN);
     int ProcessEntries_00d19ef0(void* base, int out, void* ptr, int savedN);
 };
-__declspec(noinline) void* SortArr15::LowerBoundEntry(void* begin,void* end,int thresh) {
+void* SortArr15::LowerBoundEntry(void* begin,void* end,int thresh) {
  Endpoint* first=(Endpoint*)begin;Endpoint* last=(Endpoint*)end;
  unsigned short key=(unsigned short)thresh;
  while(last-first>16){Endpoint* middle=first+((last-first)>>1);if(middle->value<key)first=middle;else last=middle;}

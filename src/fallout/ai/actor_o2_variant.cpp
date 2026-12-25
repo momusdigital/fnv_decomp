@@ -1,7 +1,6 @@
 #include "../../../include/hkArray.h"
 
-// src/fallout/ai/actor_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/ai/actor.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout/ai/actor_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../include/Actor.h"
 #include "../../../include/hkMemoryRouter.h"
@@ -302,13 +301,13 @@ struct FixedStr
     FixedStr(const FixedStr& o)
     {
         if (o.h != EmptyFS)
-            InterlockedIncrement((long volatile*)(o.h - 8));
+            InterlockedIncrement((long*)(o.h - 8));
         h = o.h;
     }
     ~FixedStr()
     {
         if (h != EmptyFS)
-            InterlockedDecrement((long volatile*)(h - 8));
+            InterlockedDecrement((long*)(h - 8));
     }
     bool Equals(const char*) const;
 };
@@ -2352,7 +2351,7 @@ void RagdollCtl::bhkRagdollController_DisableRagdollAnim(bool abUpdateConstraint
 
 // @fnv 0x00c7f4a0
 // src: HAVOK_LIB 0x00c7f4a0
-static __declspec(noinline) unsigned char* hkVector4isOk(unsigned char* out, const float* src, int count)
+static unsigned char* hkVector4isOk(unsigned char* out, const float* src, int count)
 {
     int i = 0;
     if (count > 0)
@@ -2676,7 +2675,7 @@ extern int DAT_0109b220;
 inline bhkRagdollController::FixedStr9::~FixedStr9()
 {
     if (m_h != (char*)DAT_0109b220)
-        InterlockedDecrement((long volatile*)(m_h - 8));
+        InterlockedDecrement((long*)(m_h - 8));
 }
 inline bhkRagdollController::PolyArr::~PolyArr()
 {
@@ -3238,7 +3237,7 @@ typedef unsigned char u8;
 
 struct RagdollAnimationResetView
 {
-    __declspec(noinline) void hkaRagdollRigidBodyController_reinitialize();
+    void hkaRagdollRigidBodyController_reinitialize();
 };
 
 struct RagdollAnimBodyView

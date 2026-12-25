@@ -1,6 +1,5 @@
 
-// src/fallout/interface/forenderedmenu_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/interface/forenderedmenu.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout/interface/forenderedmenu_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "forenderedmenu_decls.h"
 #include "../../../include/ExtraDataList.h"
@@ -25,7 +24,7 @@ struct SpawnedSub : SpawnedSubBase
 {
     unsigned int unk04;
     unsigned int unk08;
-    volatile unsigned int unk0c;
+    unsigned int unk0c;
     unsigned int unk10;
 
     SpawnedSub(unsigned int a, unsigned int b) : SpawnedSubBase(a, b)
@@ -40,8 +39,8 @@ class FUN_00e98f20
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    volatile unsigned int unk0c;
-    volatile unsigned char unk10;
+    unsigned int unk0c;
+    unsigned char unk10;
     volatile unsigned char unk11;
     SpawnedRef* m_pReference;
     SpawnedSub m_sub;

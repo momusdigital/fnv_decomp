@@ -2,12 +2,9 @@
 #include "../../../../../../../include/Pair.h"
 #include "../../../../../../../include/hkMemoryAllocator.h"
 
-// src/havok/common/base/memory/system/freelist/hkfreelistmemorysystem_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/common/base/memory/system/freelist/hkfreelistmemorysystem.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/memory/system/freelist/hkfreelistmemorysystem_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/base/memory/system/freelist/hkfreelistmemorysystem.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/system/freelist/hkfreelistmemorysystem.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/system/freelist/hkfreelistmemorysystem.cpp
 struct FUN_00cd06c0_t
 {
     void __thiscall hkFreeListMemorySystem_setAllocator(int a);
@@ -1464,6 +1461,6 @@ class Pool_cd09d0 : public Base_cd09d0
 Pool_cd09d0::~Pool_cd09d0()
 {
     m_vptr = (void*)&DAT_010cad74;
-    *(volatile int*)&DAT_012686cc = 0;
+    *(int*)&DAT_012686cc = 0;
     DeleteCriticalSection(&m_kLock);
 }

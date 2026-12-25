@@ -56,8 +56,7 @@ struct ProjectileDirectionAccess
     fnv_009ba660::MissileVector GetMissileDirection();
 };
 
-// src/fallout/ai/combat/missileprojectile.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/missileprojectile.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/missileprojectile.cpp
 
 extern int DAT_011c6278;
 

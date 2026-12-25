@@ -3,8 +3,7 @@
 
 #include "fnv_asm_helpers.h"
 #include "../../../../../include/Pair.h"
-// src/havok/common/serialize/copier/hkobjectcopier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/copier/hkobjectcopier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/copier/hkobjectcopier.cpp
 
 // Compares byte 0xc of two entries and returns 1 if equal and byte 0xd also matches or byte 0xc is 0x18, otherwise 0.
 // @fnv 0x00e032d0
@@ -161,7 +160,7 @@ extern "C" unsigned int* __cdecl FNV_e03300_arena();
 // @fnv 0x00e03300
 // pdb: writeUlongArray | hkObjectCopier.obj | retail, object-file run extension, low
 // pdb params: oa, elemsize, nelem, startAddress
-static __declspec(noinline) void WriteUIntArray(const unsigned int* data, int count,
+static void WriteUIntArray(const unsigned int* data, int count,
                                              Writer* pWriter, int elemSize)
 {
     if (elemSize == 4) {
@@ -429,7 +428,7 @@ struct LocalCharArray : CharArrayLocalForm
 // pdb: objectCopierPadUp | hkObjectCopier.obj | retail, call graph, high
 // pdb params: w, pad
 // pdb locals: buf
-static __declspec(noinline) void __cdecl objectCopierPadUp(Reader* w, int pad)
+static void __cdecl objectCopierPadUp(Reader* w, int pad)
 {
     int align = w->GetReadOffset();
     LocalCharArray buf(pad);
@@ -476,7 +475,7 @@ extern const char str_010ea3c8[];
 // pdb: writePodArray | hkObjectCopier.obj | retail, unique string literal, high
 // pdb params: oa, mtype, elemsize, nelem, startAddress
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) void writePodArray(unsigned int oa, unsigned int mtype, unsigned int elemsize, Target* nelem, void* startAddress)
+static void writePodArray(unsigned int oa, unsigned int mtype, unsigned int elemsize, Target* nelem, void* startAddress)
 {
     switch (elemsize - 1) {
     case 11: case 12: case 13: case 14: case 15: case 16: case 17:
@@ -623,7 +622,7 @@ struct DiagnosticWriterOrig {
 static DiagnosticWriterOrig& wch(DiagnosticWriter& w) { return *(DiagnosticWriterOrig*)&w; }
 
 // src: XBOX_RETAIL_PDB 0x00e03170
-static __declspec(noinline) void writePodArray(Target* oa, unsigned int mtype, unsigned int elemsize, unsigned int nelem, void* startAddress) {
+static void writePodArray(Target* oa, unsigned int mtype, unsigned int elemsize, unsigned int nelem, void* startAddress) {
     switch (mtype) {
     case 12:
     case 13:
@@ -662,7 +661,7 @@ static __declspec(noinline) void writePodArray(Target* oa, unsigned int mtype, u
     }
 }
 
-static __declspec(noinline) void WriteUIntArray(int count, const unsigned int* data, Writer* w, int elemSize) {
+static void WriteUIntArray(int count, const unsigned int* data, Writer* w, int elemSize) {
     if (elemSize == 4) {
         w->write(data, elemSize, count);
         return;

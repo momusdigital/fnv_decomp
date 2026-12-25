@@ -42,12 +42,10 @@ extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
 #include "../../../../../../include/hkReferencedObject.h"
 #include "../../../../../../include/hkpCdBody.h"
 #include "../../../../../../include/hkQuaternion.h"
-// src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp
 void* __cdecl InitAndReturnTail(void*, void*, void*);
 void __fastcall hkBvTreeAgent3_process(void* input, int, void*, int);
 void __fastcall CallWithValueSource(void* self, int, int, int);
@@ -343,7 +341,7 @@ int hkpCdBody_UpdateState_00d2d4f0(int a, int b, hkTransform* l, void* c, int d,
 int Hkpbvtreeagent3_ForwardCall_00d2d4b0(int a, S00d2d890_Hits* h);
 int hkAgent1nMachine_Process(int a, void* b, int c, char* d, int e);
 char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, int separatingNormal, int output);
-__declspec(noinline) void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject);
+void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject);
 void hkBvTreeAgent3_registerAgent3(hkpCollisionDispatcher* target);
 
 typedef float hkReal;

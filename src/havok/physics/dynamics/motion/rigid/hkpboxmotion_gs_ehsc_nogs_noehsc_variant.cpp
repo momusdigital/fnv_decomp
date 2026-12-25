@@ -1,11 +1,8 @@
 #include <xmmintrin.h>
 
-// src/havok/physics/dynamics/motion/rigid/hkpboxmotion_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/dynamics/motion/rigid/hkpboxmotion.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/dynamics/motion/rigid/hkpboxmotion_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/dynamics/motion/rigid/hkpboxmotion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/rigid/hkpboxmotion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/rigid/hkpboxmotion.cpp
 #include "havok/hkpBoxMotion.h"
 struct FUN_00d1e670_StandIn
 {
@@ -131,6 +128,6 @@ void ShapeD1E850::hkpBoxMotion_getInertiaInvWorld(int inertiaInv)
     kScaled.m_kColumn2.Vector4f() =
         _mm_mul_ps(_mm_shuffle_ps(QuadD1E850(m_inertiaAndMassInv), QuadD1E850(m_inertiaAndMassInv), 0xaa),
                    QuadD1E850(m_kMotionState.m_transform.m_rotation.m_kColumn2));
-    (reinterpret_cast<PairOutD1E850*>(*(volatile int*)&inertiaInv))
+    (reinterpret_cast<PairOutD1E850*>(*(int*)&inertiaInv))
         ->FUN_00cd5610(&kScaled, &m_kMotionState.m_transform.m_rotation.m_kColumn0);
 }

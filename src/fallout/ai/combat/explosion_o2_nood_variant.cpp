@@ -22,12 +22,9 @@
 #include "../../../../include/ProcessLists.h"
 #include "../../../../include/Setting.h"
 
-// src/fallout/ai/combat/explosion_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/fallout/ai/combat/explosion.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/fallout/ai/combat/explosion_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/ai/combat/explosion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp
 void __cdecl _Deallocate(void*);
 extern NiRTTI g_01268420;
 // src: XBOX_PDB 0x00458b50
@@ -1580,7 +1577,7 @@ __forceinline float LiquidMax(float v, float m)
 }
 
 // src: GUESS 0x004390c0 (confidence: high)
-__declspec(noinline) bool LiquidVec::HasEqualComponents(const LiquidVec& p)
+bool LiquidVec::HasEqualComponents(const LiquidVec& p)
 {
     bool a = x == p.x;
     bool b = y == p.y;

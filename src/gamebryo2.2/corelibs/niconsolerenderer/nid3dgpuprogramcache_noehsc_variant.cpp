@@ -17,7 +17,7 @@ struct RefCounted
 {
     virtual void f0();
     virtual void f1();
-    volatile long m_ref;
+    long m_ref;
 };
 struct Holder
 {

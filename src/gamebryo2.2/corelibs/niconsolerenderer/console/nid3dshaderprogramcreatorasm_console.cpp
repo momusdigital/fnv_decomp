@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // pdb: structure ID3DXBuffer, size 0x4, bases: IUnknown, 0 members
 struct ID3DXBuffer

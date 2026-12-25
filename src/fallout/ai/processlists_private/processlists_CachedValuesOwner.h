@@ -1,4 +1,4 @@
-// Source layout: CachedValuesOwner. PC corrections are in generate_headers.py.
+// Source layout: CachedValuesOwner.
 #ifndef FNV_CACHEDVALUESOWNER_H
 #define FNV_CACHEDVALUESOWNER_H
 

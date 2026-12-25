@@ -3,12 +3,9 @@
 #include "../../../../../../include/hkVector4.h"
 #include <string.h>
 
-// src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp
 // The .rdata double added to the first matrix element (0.25) lives in the
 // original image, so it is only declared here.
 extern const double DAT_010c9300;
@@ -263,7 +260,7 @@ extern "C" void hk1dLinearFrictionBuildJacobian(S00d6e280_Call* info, S00d6e280_
 
 // @fnv 0x00d6e280
 // src: GUESS 0x00d6e280 (confidence: low)
-static __declspec(noinline) void Object_ProcessAndReturnValue_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
+static void Object_ProcessAndReturnValue_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
                                               S00d6e280_Other* other, const S00d6e280_Arg* a1)
 {
     if (self->m_flag2 != 0)
@@ -393,7 +390,7 @@ void __cdecl hkSolverBuildJacobianFromAtomsNotContact(NodeKind* node, DispatchAr
 
 // @fnv 0x00d6ecb0
 // src: GUESS 0x00d6ecb0 (confidence: low)
-static __declspec(noinline) void hkSimpleContactConstraintDataBuildJacobian_CopyMemory_00d6ecb0(FnvPacket* arg1, void* arg2, FnvNode* node)
+static void hkSimpleContactConstraintDataBuildJacobian_CopyMemory_00d6ecb0(FnvPacket* arg1, void* arg2, FnvNode* node)
 {
     FnvPacket localPacket = *arg1;
     __m128 v1;
@@ -454,7 +451,7 @@ struct Jacobian337
 };
 // @fnv 0x00d6cc80
 // src: GUESS 0x00d6cc80 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6cc80(const AngularJacobianBodyInputs* pair, Jacobian337* output, const __m128* direction,
+static void Object_UpdateFields_00d6cc80(const AngularJacobianBodyInputs* pair, Jacobian337* output, const __m128* direction,
                                               float* effectiveMass)
 {
     __m128 value = *direction;
@@ -539,7 +536,7 @@ static float sum3(__m128 v)
 
 // @fnv 0x00d6d2e0
 // src: GUESS 0x00d6d2e0 (confidence: low)
-static __declspec(noinline) int Object_ProcessEntries_00d6d2e0(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
+static int Object_ProcessEntries_00d6d2e0(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
 {
     if (self->flag != 0)
     {
@@ -671,7 +668,7 @@ extern const double DAT_010c9300;
 // pdb: buildJacobianFromLinMotorAtom | hkpBuildJacobianFromAtoms.obj | retail, object-file run extension, low
 // pdb params: atom, in, baseA, baseB, out
 // pdb locals: motorIn, motorOut
-static __declspec(noinline) void Object_ProcessAndReturnValue_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
+static void Object_ProcessAndReturnValue_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
                                               S00d6f300_Cmd** p)
 {
     unsigned char* base = o->m_64;

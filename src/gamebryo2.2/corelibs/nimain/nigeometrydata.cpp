@@ -160,7 +160,7 @@ inline bool NiColorA::operator==(const NiColorA& c) const
     return (r == c.r && g == c.g && b == c.b && a == c.a);
 }
 
-__declspec(noinline) inline bool NiColorA::operator!=(const NiColorA& c) const
+inline bool NiColorA::operator!=(const NiColorA& c) const
 {
     return !(*this == c);
 }
@@ -445,7 +445,7 @@ struct RefStub_a67c70
 };
 inline void ReleaseRef_a67c70(RefStub_a67c70* p)
 {
-    if (InterlockedDecrement((long volatile*)&p->m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&p->m_uiRefCount) == 0)
         p->DeleteThis();
 }
 
@@ -1738,7 +1738,7 @@ struct Point3Equality : NiPoint3
     {
         return (x == pt.x && y == pt.y && z == pt.z);
     }
-    __declspec(noinline) bool FUN_00439090(const NiPoint3& pt) const
+    bool FUN_00439090(const NiPoint3& pt) const
     {
         return !(*this == pt);
     }
@@ -1752,7 +1752,7 @@ struct BoundEquality : NiBound
                 m_fBoundRadius == kBound.m_fBoundRadius);
     }
 // src: GUESS 0x00a926b0 (confidence: high)
-    __declspec(noinline) bool IsDifferent(const NiBound& kBound) const
+    bool IsDifferent(const NiBound& kBound) const
     {
         return !(*this == kBound);
     }

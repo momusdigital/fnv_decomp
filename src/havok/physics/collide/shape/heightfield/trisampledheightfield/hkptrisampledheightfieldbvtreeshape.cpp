@@ -8,8 +8,7 @@
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 
-// src/havok/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldbvtreeshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldbvtreeshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldbvtreeshape.cpp
 
 // Keep this unit's minimal intrinsic declaration: the SDK's extra byte-array union members
 // change MSVC 9's /GS classification without changing the SIMD representation.
@@ -627,7 +626,7 @@ __forceinline hkReal hkpSampledHeightFieldShape::getScaledHeight(int x, int z) c
 }
 
 
-__declspec(noinline) hkBool
+hkBool
 // src: XBOX_PDB 0x00d26940
     __cdecl hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb(const hkAabb& aabb, const hkpTriSampledHeightFieldCollection* collection, hkUint32& minX,
                          hkUint32& maxX, hkUint32& minZ, hkUint32& maxZ)

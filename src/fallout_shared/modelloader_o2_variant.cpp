@@ -1,11 +1,10 @@
 
-// src/fallout_shared/modelloader_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/modelloader.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/modelloader_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 extern char* _EmptyFS;
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct PlaceHolder
 {
     char _pad[0x24];
@@ -23,9 +22,9 @@ void PlaceHolder::NiShaderConstantMapEntry_SetVariableName(char*& kHandle)
     if (m_h != pkSrc)
     {
         if (pkSrc != _EmptyFS)
-            InterlockedIncrement((long volatile*)(pkSrc - 8));
+            InterlockedIncrement((long*)(pkSrc - 8));
         if (m_h != _EmptyFS)
-            InterlockedDecrement((long volatile*)(m_h - 8));
+            InterlockedDecrement((long*)(m_h - 8));
         m_h = pkSrc;
     }
 }

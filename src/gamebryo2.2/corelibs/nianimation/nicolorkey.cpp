@@ -1,7 +1,6 @@
 #define FNV64_NIANIMATIONKEY_OWN_KEY_ACCESSOR // Preserve the out-of-line accessor call in exe color-key code.
 
-// src/gamebryo2.2/corelibs/nianimation/nicolorkey.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicolorkey.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicolorkey.cpp
 
 #include "../../../../include/NiColorA.h"
 

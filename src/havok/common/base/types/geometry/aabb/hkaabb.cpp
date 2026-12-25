@@ -1,6 +1,5 @@
 
-// src/havok/common/base/types/geometry/aabb/hkaabb.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/types/geometry/aabb/hkaabb.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/types/geometry/aabb/hkaabb.cpp
 
 #include "havok/hkAabb.h"
 

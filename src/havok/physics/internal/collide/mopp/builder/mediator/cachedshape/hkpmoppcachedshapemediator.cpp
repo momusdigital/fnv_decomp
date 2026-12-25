@@ -19,8 +19,7 @@ extern "C" void _mm_store_ss(float* p, LocalM128 a);
 #include "../../../../../../../../../include/Vec4.h"
 
 
-// src/havok/physics/internal/collide/mopp/builder/mediator/cachedshape/hkpmoppcachedshapemediator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/mediator/cachedshape/hkpmoppcachedshapemediator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/mediator/cachedshape/hkpmoppcachedshapemediator.cpp
 
 // @fnv 0x00dd55d0
 int __stdcall InitIntToZero(int, int* piValue)

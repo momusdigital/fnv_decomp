@@ -1,8 +1,7 @@
 #include "../../../../include/NiBinaryStream.h"
 #include "../../../../include/NiStream.h"
 
-// src/gamebryo2.2/corelibs/nianimation/nifloatkey.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nifloatkey.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nifloatkey.cpp
 
 // Exe 0x00a26f30: this prefix is eight bytes; time/value accesses use the derived record.
 struct FloatKeyPrefixView

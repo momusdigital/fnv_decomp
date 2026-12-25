@@ -1,6 +1,5 @@
 
-// src/havok/physics/utilities/serialize/hkpphysicsdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/hkpphysicsdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/hkpphysicsdata.cpp
 
 #include "../../../../../include/hkArray.h"
 #include "../../../../../include/hkBaseObject.h"
@@ -484,7 +483,7 @@ typedef int Owner::*MemberPtr;
 // src: HAVOK_LIB 0x00d4bf70
 // pdb: tryMoveEntity | hkpPhysicsData.obj | retail, upstream name already matches, high
 // pdb params: fromSystem, toSystem, entity
-static __declspec(noinline) void tryMoveEntity(Owner* fromSystem, Entity* volatile toSystem, MemberPtr valueArg)
+static void tryMoveEntity(Owner* fromSystem, Entity* volatile toSystem, MemberPtr valueArg)
 {
     Entity* entity = toSystem;
     Value* pValue;

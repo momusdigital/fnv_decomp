@@ -1,7 +1,6 @@
 #include "../../../../include/MemoryManager.h"
 
-// src/gamebryo2.2/corelibs/nisystem/bsniallocator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nisystem/bsniallocator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nisystem/bsniallocator.cpp
 
 extern MemoryManager g_memoryManager;
 // pdb: class BSNiAllocator, size 0x4 (here 0x1), bases: NiAllocator, 0 members

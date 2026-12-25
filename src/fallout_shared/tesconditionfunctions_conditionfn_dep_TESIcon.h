@@ -1,4 +1,4 @@
-// Source layout: TESIcon. PC corrections are in generate_headers.py.
+// Source layout: TESIcon.
 #ifndef TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_TESICON_H
 #define TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_TESICON_H
 #include "tesconditionfunctions_conditionfn_dep_layout_support.h"

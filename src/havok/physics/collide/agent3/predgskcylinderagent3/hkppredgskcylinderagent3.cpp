@@ -1,6 +1,5 @@
 
-// src/havok/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp
 
 struct FNVTypeRecord
 {
@@ -245,7 +244,7 @@ struct D40AF0Mask
 
 // @fnv 0x00d40af0
 // src: HAVOK_LIB 0x00d40af0
-static void __declspec(noinline) convertCylinderCacheToCapsuleCache(D40AF0State* pState, D40AF0Mask* pMask)
+static void convertCylinderCacheToCapsuleCache(D40AF0State* pState, D40AF0Mask* pMask)
 {
     if (pMask->m_pHeadNode)
     {
@@ -288,7 +287,7 @@ void __fastcall FUN_00c905b0(void* selfVal);
 // src: HAVOK_LIB 0x00d409d0
 // pdb: restoreOriginalShapesInCdBodies | hkpPredGskCylinderAgent3.obj | retail, upstream name already matches, high
 // pdb params: cdBodies, originalCdBodies
-static __declspec(noinline) void restoreOriginalShapesInCdBodies(void** cdBodies, void** originalCdBodies)
+static void restoreOriginalShapesInCdBodies(void** cdBodies, void** originalCdBodies)
 {
     for (int k = 0; k < 2; k++)
     {
@@ -377,7 +376,7 @@ struct D40A10Entry
 // src: HAVOK_LIB 0x00d40a10
 // pdb: replaceCylindersWithCapsulesInCdBodies | hkpPredGskCylinderAgent3.obj | retail, upstream name already matches, high
 // pdb params: cdBodies, isReplacedWithCapsule, temporaryCdBodies, originalCdBodies
-static __declspec(noinline) void replaceCylindersWithCapsulesInCdBodies(int* cdBodies, FNVTypeRecord** isReplacedWithCapsule, FNVObject** temporaryCdBodies,
+static void replaceCylindersWithCapsulesInCdBodies(int* cdBodies, FNVTypeRecord** isReplacedWithCapsule, FNVObject** temporaryCdBodies,
                                               D40A10Entry* originalCdBodies)
 {
     FNVObject**& list = temporaryCdBodies;

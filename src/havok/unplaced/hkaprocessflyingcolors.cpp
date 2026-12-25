@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct LocalInt
 {
@@ -63,7 +62,7 @@ static __forceinline float expandWord(float low, float high, u16 b)
 
 int FindKeyInterval(int, int, u8, const u8*);
 // src: HAVOK_LIB 0x00e32f10
-__declspec(noinline) int hkaSplineCompressedAnimation_readKnots(const u8*& dataInOut, int* _n, int* _p, int quantizedTime, float frameDuration, float* U)
+int hkaSplineCompressedAnimation_readKnots(const u8*& dataInOut, int* _n, int* _p, int quantizedTime, float frameDuration, float* U)
 {
     int count = *reinterpret_cast<const u16*>(dataInOut);
     dataInOut += 2;

@@ -1,7 +1,7 @@
 class NiPoint3;
 extern "C" const NiPoint3 DAT_011f426c;
 
-// src/fallout/ai/playercharacter_rtti2_variant.cpp - RTTI variant unit created 2026-11-01 by rtti_variants.py for paused functions whose original code needs
+// src/fallout/ai/playercharacter_rtti2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // polymorphic classes (MagicItem, SpellItem). Unused skeleton declarations have been removed so this unit can use
 // the shared include/ definitions; move the functions to their real unit once its classes are polymorphic.
 

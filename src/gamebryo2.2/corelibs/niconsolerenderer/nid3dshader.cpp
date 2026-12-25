@@ -40,12 +40,12 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 
@@ -72,7 +72,7 @@ void NiD3DShader::_SDMInit()
     {
         DAT_0126f750 = NiGlobalStringTable::AddString(&DAT_010ef37c);
         if (oldString != EmptyFS.m_kHandle)
-            InterlockedDecrement((long volatile*)(oldString - 8));
+            InterlockedDecrement((long*)(oldString - 8));
     }
     DAT_0126f738 = &SetShadowWorldView;
     DAT_0126f73c = &NiD3DShader_PackWorldPerspectiveEffect;

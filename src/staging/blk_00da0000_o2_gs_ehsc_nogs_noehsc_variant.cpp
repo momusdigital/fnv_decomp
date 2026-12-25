@@ -1,10 +1,7 @@
 
-// src/staging/blk_00da0000_o2_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/staging/blk_00da0000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00da0000_o2_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00da0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00da0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/hkResult.h"
 #include "../../include/hkMemoryRouter.h"
@@ -958,11 +955,11 @@ extern "C" const Vec4da0* da0_eax_src(void);  // undefined: return in eax at cal
 
 const Vec4da0* volatile g_da0_pb;
 const Vec4da0* volatile g_da0_pc;
-volatile float g_da0_sink;
+float g_da0_sink;
 
 // @fnv 0x00da0bd0
 // src: GUESS 0x00da0bd0 (confidence: low)
-static __declspec(noinline) float Runtime_ComputeValues_00da0bd0(const Vec4da0* pC, const Vec4da0* pA, const Vec4da0* pB)
+static float Runtime_ComputeValues_00da0bd0(const Vec4da0* pC, const Vec4da0* pA, const Vec4da0* pB)
 {
     __m128 a = _mm_load_ps(&pA->x);
     __m128 b = _mm_load_ps(&pB->x);
@@ -992,7 +989,7 @@ extern "C"
 {
 // @fnv 0x00da82e0
 // src: GUESS 0x00da82e0 (confidence: low)
-    static __declspec(noinline) float Object_ProcessAndReturnValue_00da82e0(const float* weights, const __m128* other, const __m128* value)
+    static float Object_ProcessAndReturnValue_00da82e0(const float* weights, const __m128* other, const __m128* value)
     {
         float sum;
         __m128 difference = _mm_sub_ps(*other, *value);
@@ -1008,7 +1005,7 @@ extern "C"
 extern "C" const __m128* nextValue();
 extern "C" const __m128* nextOther();
 extern "C" const float* nextWeights();
-volatile float dotResult;
+float dotResult;
 void dotCaller()
 {
     dotResult = Object_ProcessAndReturnValue_00da82e0(nextWeights(), nextOther(), nextValue());

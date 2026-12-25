@@ -80,7 +80,7 @@ class GraphicsRenderer : public NiMemObject
     unsigned int count;
     unsigned int pad24;
     RendererPacketEntry** entries;
-    __declspec(noinline) bool HasPendingPackets();
+    bool HasPendingPackets();
     static const char* NiXenonRenderer_GetD3DFormatString(_D3DFORMAT);
     char remaining[0xb80 - 44];
     static GraphicsRenderer* Create(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
@@ -617,11 +617,11 @@ struct RefObject
     unsigned int m_uiRefCount;
     void IncRefCount()
     {
-        InterlockedIncrement((long volatile*)&m_uiRefCount);
+        InterlockedIncrement((long*)&m_uiRefCount);
     }
     void DecRefCount()
     {
-        if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+        if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
             Unk04();
     }
 };
@@ -4757,7 +4757,7 @@ struct RendererBridge
     void InitFormats();
     bool InitializeRendererResources();
 };
-extern "C" __declspec(dllimport) long __stdcall fnv_InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall fnv_InterlockedDecrement(long*);
 extern char NiRenderedCubeMap_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012708e4 (old: DAT_012708e4/g_012708e4/g_sentinel_012708e4)
 class PktRefCounted
 {
@@ -13840,7 +13840,7 @@ struct ShaderName
     ~ShaderName()
     {
         if (m_handle != DAT_0109b220)
-            InterlockedDecrement((long volatile*)(m_handle - 8));
+            InterlockedDecrement((long*)(m_handle - 8));
     }
 };
 

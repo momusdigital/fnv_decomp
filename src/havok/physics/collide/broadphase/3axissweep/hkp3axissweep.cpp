@@ -13,8 +13,7 @@
 #include "../../../../../../include/hkAabb.h"
 #include "../../../../../../include/Pair.h"
 
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp
 
 // @fnv 0x00d11630
 // src: HAVOK_LIB 0x00d11630
@@ -762,7 +761,7 @@ void __cdecl hkAlgorithm_quickSortRecursive_class_hkp3AxisSweep_hkpBpEndPoint_cl
             }
             while ((unsigned short)pivot.v < (unsigned short)auiValues[j]
                 || ((unsigned short)pivot.v == (unsigned short)auiValues[j]
-                    && *(volatile unsigned short*)((char*)&pivot.v + 2) < ((unsigned short*)&auiValues[j])[1])) {
+                    && *(unsigned short*)((char*)&pivot.v + 2) < ((unsigned short*)&auiValues[j])[1])) {
                 --j;
             }
             if (j < i) {
@@ -835,7 +834,7 @@ void __cdecl QuickSortByLowWord(unsigned int* auiArray, int lo, int hi, int auiU
 
 // @fnv 0x00d10b10
 // src: HAVOK_LIB 0x00d10b10
-static int __declspec(noinline) staticIsBitSet(void* self, int index, unsigned int* apuiBits)
+static int staticIsBitSet(void* self, int index, unsigned int* apuiBits)
 {
     unsigned int mask = 1u << (index & 31);
     return (int)(mask & apuiBits[index >> 5]);
@@ -2403,7 +2402,7 @@ union CheckedUnsignedShortVector {
     struct { short x,y,z,w; };
 };
 // src: GUESS 0x00d10b30 (confidence: low)
-__declspec(noinline) void hkp3AxisSweep::Hkp3axissweepGsEhscNogsNoehsc_ProcessEntries_00d10b30(Node16* buf, int index, Node16* node) {
+void hkp3AxisSweep::Hkp3axissweepGsEhscNogsNoehsc_ProcessEntries_00d10b30(Node16* buf, int index, Node16* node) {
     CheckedUnsignedShortVector lo,hi,loMax,hiMax;
     __m64 yz = *(__m64*)&node->f0;
     __m64 x = *(__m64*)&node->f8;

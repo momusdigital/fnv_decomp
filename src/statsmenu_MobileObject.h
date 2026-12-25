@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/MobileObject.h
-// Source layout: MobileObject. PC corrections are in generate_headers.py.
+// Source layout: MobileObject.
 #ifndef FNV_MOBILEOBJECT_H
 #define FNV_MOBILEOBJECT_H
 

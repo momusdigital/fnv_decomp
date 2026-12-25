@@ -1,5 +1,4 @@
-// src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 // This RTM unit owns only FUN_00d892f0; unused parent-unit scaffolding was removed.
@@ -55,7 +54,7 @@ struct D892State
 // src: GUESS 0x00d892f0 (confidence: low)
 // pdb: hkSolver::applyAngularImpulse0 | hkpSolver.obj | debug, object-file run extension, low
 // pdb params: imp, jac, mA, mB, sr
-static __declspec(noinline) void hkVector4_UpdateState_00d892f0(const D892Params* params, bool update, D892State* state,
+static void hkVector4_UpdateState_00d892f0(const D892Params* params, bool update, D892State* state,
                                               const hkVector4* vel, const hkVector4* damping)
 {
     LocalM128 dt = _mm_load_ss(&state->m_dt);

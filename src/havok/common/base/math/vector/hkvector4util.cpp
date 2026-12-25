@@ -1,6 +1,5 @@
 
-// src/havok/common/base/math/vector/hkvector4util.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/vector/hkvector4util.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/vector/hkvector4util.cpp
 
 #include <xmmintrin.h>
 extern __m128 g_010d4020;

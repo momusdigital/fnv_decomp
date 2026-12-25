@@ -1,11 +1,9 @@
 #include "../../../../../include/hkArray.h"
 #include "../../../../../include/hkArray.h"
-// src/havok/common/serialize/data/hkdataobject_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/serialize/data/hkdataobject.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/serialize/data/hkdataobject_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/serialize/data/hkdataobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp
 struct FUN_00dba680_cls
 {
     void* vtbl;
@@ -540,7 +538,7 @@ struct VirtualTarget
 struct ValueHolder
 {
     void* m_uiFilterValue;
-    __declspec(noinline) void __thiscall SetValue(void* p);
+    void __thiscall SetValue(void* p);
 };
 void __thiscall ValueHolder::SetValue(void* p)
 {
@@ -1439,7 +1437,7 @@ void __cdecl Object_DoNothing_00dba660();
 struct ObjectValue
 {
     void* object;
-    __declspec(noinline) ObjectValue(void* value);
+    ObjectValue(void* value);
 };
 ObjectValue::ObjectValue(void* value) : object(value)
 {}
@@ -1779,7 +1777,7 @@ struct DataClassResult : FUN_00dba650_cls
     }
 };
 // src: GUESS 0x00dba650 (confidence: low)
-__declspec(noinline) DataClassResult* DataClassResult::SetField00(unsigned int value)
+DataClassResult* DataClassResult::SetField00(unsigned int value)
 {
     m_00 = value;
     return this;

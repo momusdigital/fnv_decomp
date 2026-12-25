@@ -43,12 +43,9 @@ __forceinline void hkQuaternion::SetConjugate(const hkQuaternion& q)
     reinterpret_cast<__m128&>(*this) = _mm_xor_ps(DAT_010c4c00, reinterpret_cast<const __m128&>(q));
 }
 
-// src/havok/animation/animation/rig/hkaskeletonutils_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/animation/animation/rig/hkaskeletonutils.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/animation/rig/hkaskeletonutils_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/animation/rig/hkaskeletonutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/rig/hkaskeletonutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/rig/hkaskeletonutils.cpp
 struct FUN_00cdd3f0_s
 {
     int a[6];
@@ -329,7 +326,7 @@ void __cdecl hkQsTransform_ProcessEntries_00cddf20(int numTransforms, const hkQs
     }
 }
 
-__declspec(noinline) inline void hkQuaternion::SetProduct(const hkQuaternion& q0, const hkQuaternion& q1)
+inline void hkQuaternion::SetProduct(const hkQuaternion& q0, const hkQuaternion& q1)
 {
     __m128 a = reinterpret_cast<const __m128&>(q0);
     __m128 b = reinterpret_cast<const __m128&>(q1);

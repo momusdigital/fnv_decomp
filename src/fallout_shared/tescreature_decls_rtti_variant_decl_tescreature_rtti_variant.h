@@ -85,7 +85,7 @@ extern "C" unsigned int __security_cookie;
 class CreatureSounds
 {
   public:
-    bool IsDifferentFrom(CreatureSounds* other);  // declared for the original code (decl_variants.py)
+    bool IsDifferentFrom(CreatureSounds* other);  // declared for the original code
   public:
     unsigned char soundLists[0x58];
     CreatureSounds();
@@ -145,7 +145,7 @@ enum ENUM_FORM_ID
 class TESForm
 {
   public:
-    virtual ~TESForm();  // the original class is polymorphic (rtti_variants.py)
+    virtual ~TESForm();  // the original class is polymorphic
   public:
     void SetFormType(ENUM_FORM_ID);
 };
@@ -370,7 +370,7 @@ class TESCreature : public TESActorBase, public TESAttackDamageForm, public TESM
     CreatureSounds* GetCreatureSounds();
     TESCreature* GetSoundCreature();
     int GetImpactDataSet();
-    int GetField158();  // declared for the original code (decl_variants.py)
+    int GetField158();  // declared for the original code
   public:
     union
     {

@@ -6,8 +6,7 @@
 #include "../../../../include/CombatProcedureAttackLow.h"
 #include "../../../../include/TESObjectWEAP.h"
 
-// src/fallout/ai/combat/combatprocedureattacklow.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatprocedureattacklow.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatprocedureattacklow.cpp
 
 // @fnv 0x009cbfd0
 // src: XBOX_PDB 0x009cbfd0

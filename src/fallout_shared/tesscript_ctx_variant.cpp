@@ -1,5 +1,5 @@
 
-// tesscript_ctx_variant.cpp: context variant of src/fallout_shared/tesscript.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/fallout_shared/tesscript.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
 #include "tesscript_decls.h"
 // TESFileFormInt_tesscript: local type (was include/TESFileFormInt.h, which had no evidence of one real class); its methods are 0x00472660 TESFile::GetTESForm

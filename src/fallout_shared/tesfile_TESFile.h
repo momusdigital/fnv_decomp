@@ -1,4 +1,4 @@
-// Source layout: TESFile. PC corrections are in generate_headers.py.
+// Source layout: TESFile.
 #ifndef FNV_TESFILE_QUEUE081_PRIVATE_H
 #define FNV_TESFILE_QUEUE081_PRIVATE_H
 

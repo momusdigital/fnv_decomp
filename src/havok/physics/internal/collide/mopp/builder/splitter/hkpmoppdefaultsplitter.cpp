@@ -1,6 +1,5 @@
 
-// src/havok/physics/internal/collide/mopp/builder/splitter/hkpmoppdefaultsplitter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/splitter/hkpmoppdefaultsplitter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/splitter/hkpmoppdefaultsplitter.cpp
 
 #include "../../../../../../../../include/BSAudio.h"
 #include "../../../../../../../../include/hkBool.h"
@@ -1679,7 +1678,7 @@ void SeqOwner::hkpMoppDefaultSplitter_findSplittingPlanePositions(OutRec* node, 
     tail->count = 0;
 }
 // src: HAVOK_LIB 0x00e0a850
-__declspec(noinline) float ScorerObj::hkpMoppCostFunction_costUnbalancedPlaneLeft(SearchCtx* c)
+float ScorerObj::hkpMoppCostFunction_costUnbalancedPlaneLeft(SearchCtx* c)
 {
     float center = (c->range0 + c->range1) * 0.5;
     float diff = c->cand - center;
@@ -1710,7 +1709,7 @@ __declspec(noinline) float ScorerObj::hkpMoppCostFunction_costUnbalancedPlaneLef
 
 extern "C" double fabs(double);
 // src: HAVOK_LIB 0x00e0a6c0
-__declspec(noinline) float ScorerObj::hkpMoppCostFunction_costNumUnBalanced(SearchCtx* c)
+float ScorerObj::hkpMoppCostFunction_costNumUnBalanced(SearchCtx* c)
 {
     float d = (float)(c->index - c->pos);
     d = (float)fabs(d);

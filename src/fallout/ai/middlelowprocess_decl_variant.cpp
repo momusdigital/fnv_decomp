@@ -1,8 +1,6 @@
 #include "../../../include/SettingT.h"
 
-// src/fallout/ai/middlelowprocess_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x0092cab0: the skeleton of src/fallout/ai/middlelowprocess.cpp
-// with declarations corrected to what the original code does (LowProcess.h: LowProcess += void FUN_0092cab0(Actor* source);; Actor.h: virtual void Unk_10D(void); -> virtual void Unk_10D(int a);; Actor.h: Actor += void FUN_00881680(bool a);). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout/ai/middlelowprocess_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../include/layout_support.h"
 #include "../../../include/Actor_decl_middlelowprocess.h"

@@ -14,7 +14,6 @@
 #include "../../include/EffectSetting.h"
 
 extern "C" void* _alloca(size_t);
-#pragma intrinsic(_alloca)
 int Warning(const char*, ...);
 class TESFileFormVersion
 {

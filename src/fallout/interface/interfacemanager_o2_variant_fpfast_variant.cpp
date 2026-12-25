@@ -1,10 +1,7 @@
 
-// src/fallout/interface/interfacemanager_o2_variant_fpfast_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy /fp:fast (unit src/fallout/interface/interfacemanager_o2_variant.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout/interface/interfacemanager_o2_variant_fpfast_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/interface/interfacemanager_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/interface/interfacemanager.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout/interface/interfacemanager_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../../include/NiBound.h"
 #include "../../../include/NiRefObject.h"
 #include "../../../include/NiPointer.h"

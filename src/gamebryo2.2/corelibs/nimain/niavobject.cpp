@@ -46,8 +46,7 @@ extern const void* g_NiAVObject_vtable[];
 void __cdecl LoadNiObjectNET();
 void __cdecl LinkNiObjectNET();
 
-// src/gamebryo2.2/corelibs/nimain/niavobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niavobject.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niavobject.cpp
 
 // @fnv 0x00a5a030
 // pdb: NiAVObject::UpdateControllers | NiAVObject.obj | debug, upstream name already matches, high
@@ -877,7 +876,7 @@ struct LoadedRef
     virtual void Slot37();
     virtual void Slot38();
     virtual void ReadVersion(unsigned int, int);
-    volatile long count;
+    long count;
 };
 struct LoadedPtr
 {
@@ -1535,7 +1534,7 @@ struct WorkerProperty
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 };
 struct WorkerPointer
 {

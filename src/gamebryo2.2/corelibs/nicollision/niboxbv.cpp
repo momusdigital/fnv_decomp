@@ -268,8 +268,7 @@ inline bool LocalVec3::operator!=(const LocalVec3& o) const
     return !(*this == o);
 }
 
-// src/gamebryo2.2/corelibs/nicollision/niboxbv.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niboxbv.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niboxbv.cpp
 
 // Returns the constant value 1.
 // @fnv 0x00b6f470
@@ -1174,7 +1173,7 @@ static __forceinline float Dot(const NiPoint3& a, const NiPoint3& b)
 }
 static __forceinline float DotSecond(const NiPoint3& a, const NiPoint3& b)
 {
-    volatile float rounded = b.y * a.y + b.x * a.x + b.z * a.z;
+    float rounded = b.y * a.y + b.x * a.x + b.z * a.z;
     return rounded;
 }
 static __forceinline float DotSecondF(const NiPoint3& a, float bx, float by, float bz)

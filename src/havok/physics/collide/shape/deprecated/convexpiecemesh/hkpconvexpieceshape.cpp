@@ -7,8 +7,7 @@
 #include "../../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkTransform.h"
-// src/havok/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp
 
 extern int DAT_010c6fb0;
 extern int DAT_010ece2c;

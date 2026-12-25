@@ -46,8 +46,7 @@ class hkThread
     int hkThread_startThread(void*(__cdecl* func)(void*), void* arg, const char* name, int stackSize) throw();
 };
 
-// src/havok/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp
 
 struct FUN_00d2ced0
 {

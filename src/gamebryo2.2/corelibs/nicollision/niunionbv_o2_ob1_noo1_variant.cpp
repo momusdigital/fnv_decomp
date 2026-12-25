@@ -5,9 +5,7 @@
 #include "../../../../include/MemoryManager.h"
 
 
-// src/gamebryo2.2/corelibs/nicollision/niunionbv_o2_ob1_noo1_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Oy /GS /EHsc /Gy /O2 /Ob1 (unit src/gamebryo2.2/corelibs/nicollision/niunionbv.cpp lists /MT /O1 /Oy /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/gamebryo2.2/corelibs/nicollision/niunionbv_o2_ob1_noo1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // MSVC 2008 cl does not accept the .inl extension as a source file, so this identical unit is compiled as .cpp by the matcher; the .inl is the source of record.
 //

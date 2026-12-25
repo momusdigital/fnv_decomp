@@ -103,7 +103,7 @@ void __fastcall NiBlendInterpolator_NiBlendInterpolator(void*);
 // @fnv 0x00a39230
 // pdb: NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator | NiBlendAccumTransformInterpolator.obj | retail, call graph, medium
 // pdb note: debug build links it to NiQuatTransform::operator==
-__declspec(noinline) NiBlendAccumTransformInterpolator* __fastcall ConstructAccumulatedTransform(NiBlendAccumTransformInterpolator* pObj)
+NiBlendAccumTransformInterpolator* __fastcall ConstructAccumulatedTransform(NiBlendAccumTransformInterpolator* pObj)
 {
     NiBlendInterpolator_NiBlendInterpolator(pObj);
     *reinterpret_cast<void**>(pObj) = &DAT_01096784;

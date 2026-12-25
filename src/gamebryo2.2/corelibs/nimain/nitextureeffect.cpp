@@ -519,7 +519,7 @@ struct TextureRef
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 };
 
 struct TextureEffectCandidate

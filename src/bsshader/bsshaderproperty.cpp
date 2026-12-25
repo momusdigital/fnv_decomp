@@ -400,15 +400,15 @@ struct FUN_00ba8e50_cls : FUN_00ba8e50_base
     int unk0c;
     int unk10;
     int unk14;
-    volatile unsigned short m_18;
+    unsigned short m_18;
     volatile int m_1c;
     volatile int m_20;
-    volatile int m_24;
+    int m_24;
     volatile float m_28;
-    volatile float m_2c;
-    volatile float m_30;
+    float m_2c;
+    float m_30;
     float m_34;
-    volatile int m_38;
+    int m_38;
     int m_3c;
     int m_40;
     int m_44;
@@ -737,7 +737,7 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* apStrings)
     union
     {
         int token;
-        volatile float scalar;
+        float scalar;
     } formatted;
     formatted.token = NiViewerStrings_NiGetViewerString_Title(DAT_01200464);
     apStrings->AddTextValue(&formatted.token);

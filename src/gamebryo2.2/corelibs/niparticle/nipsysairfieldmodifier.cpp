@@ -28,8 +28,7 @@ inline unsigned int NiBinaryStream::BinaryRead(void* p, unsigned int bytes, unsi
 inline NiBinaryStream* GetAirBinaryStream(NiStream& stream) { return *(NiBinaryStream**)((char*)&stream + 0x250); }
 inline NiBinaryStream& NiStream::Istr() { return **(NiBinaryStream**)((char*)this + 0x24C); }
 
-// src/gamebryo2.2/corelibs/niparticle/nipsysairfieldmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysairfieldmodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysairfieldmodifier.cpp
 
 extern "C" void* g_012027a8;
 

@@ -1,4 +1,4 @@
-// Source layout: TESScriptableForm. PC corrections are in generate_headers.py.
+// Source layout: TESScriptableForm.
 #ifndef FNV_INTERFACE_REBASE_FNV_INTERFACE_CREATURE_TESSCRIPTABLEFORM_H
 #define FNV_INTERFACE_REBASE_FNV_INTERFACE_CREATURE_TESSCRIPTABLEFORM_H
 #include "interface_rebase_layout_support.h"

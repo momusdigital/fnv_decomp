@@ -1,7 +1,6 @@
 #include "../../include/hkArray.h"
 
-// src/staging/blk_00c60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/NiMemObject.h"
 #include "../../include/NiTPointerList.h"
@@ -971,7 +970,7 @@ struct FUN_00c663d0_Ref
 {
     virtual void v0();
     virtual void v1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 // Copy-assigns a ref-counted pointer: releases the old object when its count drops to zero, then retains the new one.
 // @fnv 0x00c663d0
@@ -1283,7 +1282,7 @@ struct FUN_00c671f0_Ref
 {
     virtual void v0();
     virtual void v1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 struct FUN_00c671f0_Obj
@@ -4074,7 +4073,7 @@ class RefObj_b5063
   public:
     virtual void Reserved_b5063();
     virtual void DeleteThis();
-    volatile long m_refs;
+    long m_refs;
 };
 
 class Owner_b5063
@@ -7451,7 +7450,7 @@ struct FNV_RefCounted
 {
     virtual void v0();
     virtual void v1();
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
 };
 
 // The global that owns the object; it is cleared once the object is released.
@@ -8004,7 +8003,7 @@ class RefObject
   public:
     virtual void v0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(reinterpret_cast<volatile long*>(&m_uiRefCount));
@@ -12382,8 +12381,8 @@ void* __cdecl hkMemoryRouter_getInstance();
 struct FUN_00c7b0b0_class
 {
     volatile int unk00;
-    volatile int unk04;
-    volatile int unk08;
+    int unk04;
+    int unk08;
 
     void __thiscall UpdateState_00c7b0b0();
 };
@@ -13550,7 +13549,7 @@ class CC68B50Object
         InterlockedIncrement(&m_lRefCount);
     }
 
-    volatile long m_lRefCount;
+    long m_lRefCount;
 };
 
 template <> NiPointer<CC68B50Object>::~NiPointer();
@@ -15702,7 +15701,7 @@ struct S69580_Ref
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void IncRefCount()
     {
         InterlockedIncrement(&refs);
@@ -21454,7 +21453,7 @@ struct InitialDefaults
     int m_84;
     int m_88;
     volatile float m_8c;
-    volatile float m_90;
+    float m_90;
     char m_94;
     char m_95;
     char m_96;
@@ -22465,7 +22464,6 @@ struct Array705
     {
         hkMemoryRouter* holder = (hkMemoryRouter*)hkMemoryRouter_getInstance();
         Allocator705* allocator = reinterpret_cast<Allocator705*>(holder->m_heap);
-        _ReadWriteBarrier();
         count = 0;
         if (!(capacity & 0x80000000))
         {
@@ -23048,7 +23046,6 @@ void C70940Obj::bhkCharacterController_ChangeSize(float afTime)
         }
         else
         {
-            _ReadWriteBarrier();
             float candidate = *static_cast<volatile float*>(&step) + value;
             if (candidate >= GetCurrent())
             {
@@ -23275,7 +23272,7 @@ struct ResourceC73
     virtual void v094();
     virtual void v098();
     virtual void SetProperty(PropertyC73*);
-    volatile long m_lRefs;
+    long m_lRefs;
     void* pvHandle;
     int unk0c;
     int unk10;
@@ -26560,7 +26557,7 @@ struct P103Transform
 struct P103Quaternion
 {
     __m128 value;
-    __declspec(noinline) void setMul(const __m128* a, const __m128* b);
+    void setMul(const __m128* a, const __m128* b);
 };
 extern __m128 DAT_010c71e0;
 extern const float DAT_01011d78, DAT_01012068, DAT_01012054;
@@ -26569,7 +26566,7 @@ extern __m128 DAT_010c44d0;
 extern __m128 DAT_010c4c00;
 extern __m128 DAT_010c4c10;
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) __declspec(noalias) void P103Quaternion::setMul(const __m128* a, const __m128* b)
+__declspec(noalias) void P103Quaternion::setMul(const __m128* a, const __m128* b)
 {
     P103Quaternion left = *(const P103Quaternion*)a;
     P103Quaternion right = *(const P103Quaternion*)b;

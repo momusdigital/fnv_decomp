@@ -53,7 +53,7 @@ class NiNodeBooleanState_levelupmenu
 public:
     NiPointer<NiNode> pData;
 
-    __declspec(noinline) bool QReadyToLevelUp();
+    bool QReadyToLevelUp();
     void CharacterProgression_FinishLevelUp();
 };
 #include "../../../../include/StatsMenu.h"

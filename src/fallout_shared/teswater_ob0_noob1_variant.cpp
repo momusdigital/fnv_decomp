@@ -1,7 +1,5 @@
 
-// src/fallout_shared/teswater_ob0_noob1_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob0 /GF (unit src/fallout_shared/teswater.cpp lists /MT /Od /Oy- /GS /EHsc /Gy /Ob1 /GF). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/teswater_ob0_noob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 void* __cdecl operator new(unsigned int uiSize);

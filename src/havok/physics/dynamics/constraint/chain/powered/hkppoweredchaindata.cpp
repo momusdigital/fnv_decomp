@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp
 
 #include "../../../../../../../include/hkpPoweredChainData.h"
 #include "../../../../../../../include/hkMemoryRouter.h"
@@ -281,7 +280,7 @@ struct S00e3b810_Dst
 
 // @fnv 0x00e3b810
 // src: HAVOK_LIB 0x00e3b810
-static __declspec(noinline) void hk1dAngularVelocityMotorCommitJacobianInMotorInfo(const S00e3b810_Src* src, S00e3b810_Dst* d, S00e3b810_Out* out,
+static void hk1dAngularVelocityMotorCommitJacobianInMotorInfo(const S00e3b810_Src* src, S00e3b810_Dst* d, S00e3b810_Out* out,
                                               const float* s)
 {
     out->m_uiX = src->m_uiZ * s[1];

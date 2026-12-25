@@ -17,8 +17,7 @@
 #include "../../../include/bhkWorldObject.h"
 #include "../../../include/bhkFilter.h"
 
-// src/fallout/magic/telekinesiseffect.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/telekinesiseffect.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/magic/telekinesiseffect.cpp
 
 // A trivial aggregate keeps the deletion flag on the stack while the effect
 // pointer uses ECX, matching the original deleting-destructor ABI.

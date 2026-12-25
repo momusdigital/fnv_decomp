@@ -1,6 +1,5 @@
 
-// src/fallout_shared/bgsequiptype_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00479570: the skeleton of src/fallout_shared/bgsequiptype.cpp
-// that unit declares it this way.
+// src/fallout_shared/bgsequiptype_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/BGSMenuIcon.h"
 #include "../../include/BaseFormComponent.h"

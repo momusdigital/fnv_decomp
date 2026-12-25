@@ -1,6 +1,5 @@
 
-// src/havok/common/base/container/string/hkstringptr.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstringptr.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstringptr.cpp
 
 #include "../../../../../../include/hkOstream.h"
 #include "../../../../../../include/hkStreamWriter.h"
@@ -50,8 +49,8 @@ static __declspec(noinline) void writeString(hkStreamWriter* sb, const char* s)
         sb->write("(null)", 6);
 }
 
-volatile int g_wcc0;
-volatile int g_scc0;
+int g_wcc0;
+int g_scc0;
 void CallTarget_cc0080()
 {
     hkStreamWriter* w = (hkStreamWriter*)g_wcc0;

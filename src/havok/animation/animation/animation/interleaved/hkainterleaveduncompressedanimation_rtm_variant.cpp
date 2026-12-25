@@ -1,11 +1,9 @@
 #include "../../../../../../include/hkArray.h"
 #define FNV_HAVOK_SHARED_ARRAYS
-// src/havok/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.cpp
 #include "../../../../../../include/hkaInterleavedUncompressedAnimation.h"
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
@@ -42,7 +40,7 @@ struct S00e3fb60_Anim : public hkaInterleavedUncompressedAnimation
     void hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks(float time, const short* tracks, int numTracks, float* floatTracksOut);
 };
 // src: HAVOK_LIB 0x00e2f7c0
-__declspec(noinline) void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
+void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
 {
     unsigned int numPoses = m_transforms.m_iElementCount / m_iNumTransformTracks;
     float f = (time / m_duration) * (float)(numPoses - 1);

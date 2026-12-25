@@ -6,8 +6,7 @@
 #define FNV64_HKVECTOR4_OWN_MUL4_consthkVector4
 #include "../../include/hkArray.h"
 
-// src/staging/blk_00e00000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/hkMemoryAllocator.h"
@@ -2606,19 +2605,19 @@ FUN_00e00fb0::FUN_00e00fb0(int flag)
 {
     *(void* volatile*)&m_vptr = &DAT_010305a8;
     if (flag != 0)
-        *(volatile unsigned int*)&m_0c = 0;
+        *(unsigned int*)&m_0c = 0;
     *(void* volatile*)&m_10 = &DAT_010c6fb0;
     *(void* volatile*)&m_vptr = &DAT_010cc364;
     *(void* volatile*)&m_10 = &DAT_010cc344;
     if (flag != 0)
     {
-        *(volatile unsigned int*)&m_0c = 7;
-        *(volatile unsigned char*)&m_15 = 3;
+        *(unsigned int*)&m_0c = 7;
+        *(unsigned char*)&m_15 = 3;
     }
     *(void* volatile*)&m_vptr = &DAT_010e8e94;
     *(void* volatile*)&m_10 = &DAT_010e8e74;
     if (flag != 0)
-        *(volatile unsigned int*)&m_0c = 7;
+        *(unsigned int*)&m_0c = 7;
 }
 
 struct VirtualSlotObject
@@ -4066,7 +4065,7 @@ void __cdecl ReverseBytesInGroupsOfFour(unsigned char* p);
 // @fnv 0x00e05e20
 void __cdecl SwapHeaderBytesAndAdvance(unsigned char* pBuffer)
 {
-    volatile unsigned char* vp = (volatile unsigned char*)pBuffer;
+    volatile unsigned char* vp = (unsigned char*)pBuffer;
     unsigned char a = pBuffer[0x1b];
     unsigned char b = pBuffer[0x18];
     vp[0x18] = a;
@@ -4110,7 +4109,7 @@ void __cdecl SwapQuadBytes(unsigned char* pData)
 // src: HAVOK_LIB 0x00e05eb0
 void __cdecl hkpSaveContactPointsEndianUtil_swapEndianType(unsigned char* pBuffer)
 {
-    volatile unsigned char* v = (volatile unsigned char*)pBuffer;
+    volatile unsigned char* v = (unsigned char*)pBuffer;
     unsigned int a;
     unsigned char b;
     a = pBuffer[7];
@@ -7364,7 +7363,7 @@ struct S_e05_obj
 // Gets two objects via m4(arg) and m4(value), calls FUN_00d46d80 on the second with the first, and returns whether the resulting byte is non-zero.
 // @fnv 0x00e050c0
 // src: GUESS 0x00e050c0 (confidence: low)
-static __declspec(noinline) bool Object_ProcessAndReturnValue_00e050c0(S_e05_obj* obj, int arg, int value)
+static bool Object_ProcessAndReturnValue_00e050c0(S_e05_obj* obj, int arg, int value)
 {
     int slot;
     S_e05_res* first = obj->m4(arg);
@@ -7472,7 +7471,7 @@ struct S00e0bf50_Acc
 // Adds each float and unsigned short field of src to the corresponding field of dst, accumulating values in place.
 // @fnv 0x00e0bf50
 // src: HAVOK_LIB 0x00e0bf50
-static __declspec(noinline) void hkMakeSum(S00e0bf50_Acc* dst, S00e0bf50_Acc* src)
+static void hkMakeSum(S00e0bf50_Acc* dst, S00e0bf50_Acc* src)
 {
     {
         float t = src->m_00;
@@ -7632,7 +7631,7 @@ struct Mgr00e04e10
 // Calls obj->v10 with a and b, then FUN_00d46d80 on the b result with the a result as key; returns whether the byte it returns is non-zero.
 // @fnv 0x00e04e10
 // src: GUESS 0x00e04e10 (confidence: low)
-static __declspec(noinline) bool __cdecl hkClass_isSuperClass_UpdateState_00e04e10(Slot00e04e10* obj, int a, int b)
+static bool __cdecl hkClass_isSuperClass_UpdateState_00e04e10(Slot00e04e10* obj, int a, int b)
 {
     void* pKey = obj->v10(a);
     Mgr00e04e10* m = (Mgr00e04e10*)obj->v10(b);
@@ -8228,7 +8227,6 @@ inline Scalar hkVector4::dot3ScalarCall(const hkVector4& other) const
 
 inline Scalar hkVector4::getSimdAtScalarCall(int component) const
 {
-    _ReadWriteBarrier();
     switch (component)
     {
     case 0:

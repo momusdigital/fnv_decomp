@@ -1,11 +1,8 @@
 #define FNV64_HKVECTOR4_OWN_COPY   // this unit defines its own hkVector4 copy form
 
-// src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/staging/blk_00dc0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00dc0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00dc0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/hkMemoryRouter.h"
 #include "../../include/hkBool.h"
@@ -135,7 +132,7 @@ extern __m128 DAT_010c44d0;
 
 // @fnv 0x00dd2fd0
 // src: GUESS 0x00dd2fd0 (confidence: low)
-static __declspec(noinline) void hkSimdReal_ComputeValues_00dd2fd0(hkSimdReal* self, __m128* out, __m128* a1, __m128* a2)
+static void hkSimdReal_ComputeValues_00dd2fd0(hkSimdReal* self, __m128* out, __m128* a1, __m128* a2)
 {
     __m128 d = _mm_sub_ps(*a1, self->m_vValue);
     __m128 r = _mm_rcp_ps(d);

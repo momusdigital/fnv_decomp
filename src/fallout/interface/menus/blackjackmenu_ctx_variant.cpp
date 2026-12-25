@@ -16,10 +16,9 @@
 #include "../../../../include/Tile.h"
 #include "../../../../include/TESContainer.h"
 
-// blackjackmenu_ctx_variant.cpp: context variant of src/fallout/interface/menus/blackjackmenu.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/fallout/interface/menus/blackjackmenu.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
-// src/fallout/interface/menus/blackjackmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/blackjackmenu.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/blackjackmenu.cpp
 struct FUN_007316f0_shell
 {
     void ClearField();

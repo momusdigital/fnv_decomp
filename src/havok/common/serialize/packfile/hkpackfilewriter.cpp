@@ -1,6 +1,5 @@
 
-// src/havok/common/serialize/packfile/hkpackfilewriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/hkpackfilewriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/hkpackfilewriter.cpp
 
 #include "../../../../../include/hkMemoryRouter.h"
 #include "../../../../../include/hkArray.h"
@@ -189,7 +188,7 @@ struct FUN_00dbdb10_buf
 {
     int unk00;
     int unk04;
-    volatile int unk08;
+    int unk08;
     int unk0C;
     int unk10;
     int unk14;

@@ -94,7 +94,7 @@ class BipedAnim
 {
   public:
     void QueueBipedParts(IO_TASK_PRIORITY aePriority, NiPointer<QueuedHelmet>& aspQueuedHelmet,
-                      QueuedFile* apParent);  // declared for the original code (decl_variants.py) public:
+                      QueuedFile* apParent);  // declared for the original code public:
     NiNode* root;
     BipedAnimBone bone[5];
     BipedAnimObject object[20];

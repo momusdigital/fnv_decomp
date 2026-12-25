@@ -1,11 +1,8 @@
 #include "../../include/NiTArray.h"
 
-// src/staging/blk_00cc0000_o2_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00ccc440: the skeleton of src/staging/blk_00cc0000_o2.cpp
-// with declarations corrected to what the original code does (unit: struct MM { void Deallocate(void*); }; -> struct MM { void Deallocate(void*); void* Allocate(unsigned ). Move the function to its real unit once
-// that unit declares it this way.
+// src/staging/blk_00cc0000_o2_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00cc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00cc0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/AutoMemContext.h"
 #include "../../include/NiStream.h"
 // bhkConstraintBaseSI_blk_00cc0000_o2_decl_variant: local type (was include/bhkConstraintBaseSI.h, which had no evidence of one real class); its methods are 0x00c8a230 hkConstraintCinfo::LoadBinary, 0x00c8a330 hkConstraintCinfo::LoadMotor (no shared hkConstraintCinfo header yet)
@@ -1869,18 +1866,18 @@ extern float DAT_01013974;
 extern float DAT_0101e2bc;
 struct FUN_00cc2f40_cls
 {
-    volatile unsigned int m_00;
-    volatile unsigned int m_04;
-    volatile unsigned int m_08;
+    unsigned int m_00;
+    unsigned int m_04;
+    unsigned int m_08;
     unsigned int unk0C;
-    volatile float m_10;
-    volatile float m_14;
-    volatile float m_18;
-    volatile float m_1c;
-    volatile float m_20;
-    volatile float m_24;
-    volatile float m_28;
-    volatile float m_2c;
+    float m_10;
+    float m_14;
+    float m_18;
+    float m_1c;
+    float m_20;
+    float m_24;
+    float m_28;
+    float m_2c;
     float m_30;
     float m_34;
     float m_38;
@@ -5439,22 +5436,22 @@ struct FUN_00ccabf0_Param
 };
 struct FUN_00ccabf0_Data
 {
-    volatile unsigned int unk00;
-    volatile unsigned int unk04;
-    volatile unsigned int unk08;
-    volatile unsigned int unk0c;
-    volatile unsigned int unk10;
-    volatile unsigned int unk14;
-    volatile unsigned int unk18;
-    volatile unsigned int unk1c;
-    volatile unsigned int unk20;
-    volatile unsigned int unk24;
-    volatile unsigned int unk28;
-    volatile unsigned int unk2c;
-    volatile unsigned int unk30;
-    volatile unsigned int unk34;
-    volatile unsigned int unk38;
-    volatile unsigned int unk3c;
+    unsigned int unk00;
+    unsigned int unk04;
+    unsigned int unk08;
+    unsigned int unk0c;
+    unsigned int unk10;
+    unsigned int unk14;
+    unsigned int unk18;
+    unsigned int unk1c;
+    unsigned int unk20;
+    unsigned int unk24;
+    unsigned int unk28;
+    unsigned int unk2c;
+    unsigned int unk30;
+    unsigned int unk34;
+    unsigned int unk38;
+    unsigned int unk3c;
 };
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long value);
 struct FUN_00ccabf0_class
@@ -5851,22 +5848,22 @@ class CCB350Object : public CCB350Base
 };
 struct FUN_00ccb3e0_Data
 {
-    volatile unsigned int unk00;
-    volatile unsigned int unk04;
-    volatile unsigned int unk08;
-    volatile unsigned int unk0C;
-    volatile unsigned int unk10;
-    volatile unsigned int unk14;
-    volatile unsigned int unk18;
-    volatile unsigned int unk1C;
-    volatile unsigned int unk20;
-    volatile unsigned int unk24;
-    volatile unsigned int unk28;
-    volatile unsigned int unk2C;
-    volatile unsigned int unk30;
-    volatile unsigned int unk34;
-    volatile unsigned int unk38;
-    volatile unsigned int unk3C;
+    unsigned int unk00;
+    unsigned int unk04;
+    unsigned int unk08;
+    unsigned int unk0C;
+    unsigned int unk10;
+    unsigned int unk14;
+    unsigned int unk18;
+    unsigned int unk1C;
+    unsigned int unk20;
+    unsigned int unk24;
+    unsigned int unk28;
+    unsigned int unk2C;
+    unsigned int unk30;
+    unsigned int unk34;
+    unsigned int unk38;
+    unsigned int unk3C;
 };
 struct FUN_00ccb3e0_Class
 {
@@ -6151,7 +6148,7 @@ struct FNVRefVTable
 struct FNVRefObj
 {
     FNVRefVTable* m_ppVirtualMethodTable;
-    volatile long m_refcount;
+    long m_refcount;
 };
 struct FNVHolder
 {
@@ -7590,7 +7587,7 @@ struct ManagedReference
 {
     virtual void unused();
     virtual void destroy();
-    volatile long references;
+    long references;
 };
 struct ResourceRecord
 {
@@ -8468,20 +8465,20 @@ struct SolverBuffers
 };
 struct FUN_00cdb2a0_cls
 {
-    volatile unsigned int m_i00;
-    volatile unsigned int m_i04;
-    volatile unsigned int m_i08;
-    volatile unsigned int m_i0c;
-    volatile unsigned int m_i10;
-    volatile unsigned int m_i14;
-    volatile unsigned int m_i18;
-    volatile unsigned int m_i1c;
-    volatile unsigned int m_i20;
-    volatile unsigned int m_i24;
-    volatile unsigned int m_i28;
-    volatile unsigned int m_i2c;
-    volatile unsigned int m_i30;
-    volatile unsigned int m_i34;
+    unsigned int m_i00;
+    unsigned int m_i04;
+    unsigned int m_i08;
+    unsigned int m_i0c;
+    unsigned int m_i10;
+    unsigned int m_i14;
+    unsigned int m_i18;
+    unsigned int m_i1c;
+    unsigned int m_i20;
+    unsigned int m_i24;
+    unsigned int m_i28;
+    unsigned int m_i2c;
+    unsigned int m_i30;
+    unsigned int m_i34;
 
     void InitBuffers(unsigned int a1, unsigned int a2, unsigned int a3);
     FUN_00cdb2a0_cls* hkaPose_hkaPose(unsigned int a1, unsigned int a2, unsigned int a3);
@@ -12642,7 +12639,7 @@ struct FUN_00cd3410_ArrayFields
 struct FUN_00cd3410
 {
     void* volatile m_pVtable;            // 0x00
-    volatile float m_fEarlyOutDistance;  // 0x04
+    float m_fEarlyOutDistance;  // 0x04
     int m_unk08;                         // 0x08
     int m_unk0c;                         // 0x0c
     void* m_pHits;                       // 0x10
@@ -12650,7 +12647,7 @@ struct FUN_00cd3410
     int m_iHitsCapFlags;                 // 0x18
     int m_unk1c;                         // 0x1c
     ContactPointPair m_kHits[8];         // 0x20 (8 * 112 = 0x380)
-    volatile unsigned int m_3a0;         // 0x3a0
+    unsigned int m_3a0;         // 0x3a0
     FUN_00cd3410_ArrayFields m_a1;                    // 0x3a4
     FUN_00cd3410_ArrayFields m_a2;                    // 0x3b0
     FUN_00cd3410_ArrayFields m_a3;                    // 0x3bc
@@ -12771,7 +12768,7 @@ class hkObjCC01
 extern "C" int __cdecl hkString_snprintf(char* dst, int maxlen, const char* fmt, ...);
 extern "C" int __cdecl hkString_strLen(const char* s);
 // src: HAVOK_LIB 0x00cc0080
-static __declspec(noinline) void writeString(hkStreamWriter* sb, const char* s)
+static void writeString(hkStreamWriter* sb, const char* s)
 {
     if (s)
     {
@@ -12921,7 +12918,7 @@ struct RefObjC
 {
     virtual ~RefObjC();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -12941,7 +12938,7 @@ template <class T> struct LargeArrayC
     unsigned int m_uiESize;
     unsigned int m_uiGrowBy;
     void SetSize(unsigned int uiMaxSize);
-    __declspec(noinline) void SetAt(unsigned int uiIndex, const T& element)
+    void SetAt(unsigned int uiIndex, const T& element)
     {
         if (uiIndex >= m_uiSize)
         {

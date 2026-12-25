@@ -1,4 +1,4 @@
-// Source layout: PlayerCharacter. PC corrections are in generate_headers.py.
+// Source layout: PlayerCharacter.
 #ifndef FNV_PLAYERCHARACTER_H
 #define FNV_PLAYERCHARACTER_H
 

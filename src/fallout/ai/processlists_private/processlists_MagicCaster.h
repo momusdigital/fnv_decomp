@@ -1,4 +1,4 @@
-// Source layout: MagicCaster. PC corrections are in generate_headers.py.
+// Source layout: MagicCaster.
 #ifndef FNV_MAGICCASTER_H
 #define FNV_MAGICCASTER_H
 

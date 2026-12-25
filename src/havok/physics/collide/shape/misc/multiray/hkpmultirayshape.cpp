@@ -1,6 +1,5 @@
 
-// src/havok/physics/collide/shape/misc/multiray/hkpmultirayshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/misc/multiray/hkpmultirayshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/misc/multiray/hkpmultirayshape.cpp
 
 // Keep this unit's original intrinsic representation; the CRT union's byte arrays add /GS instrumentation.
 // Exe 0x00e3c800 CalculateAabb: retain this LocalM128 view; the CRT type does not preserve this unit.

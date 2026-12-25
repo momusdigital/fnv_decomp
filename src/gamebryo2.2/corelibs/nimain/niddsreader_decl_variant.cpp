@@ -1,6 +1,4 @@
-// src/gamebryo2.2/corelibs/nimain/niddsreader_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00a8c6e0: the skeleton of src/gamebryo2.2/corelibs/nimain/niddsreader.cpp
-// with declarations corrected to what the original code does (niddsreader_decls.h: NiPixelFormat += bool operator!=(const NiPixelFormat& other) const;). Move the function to its real unit once
-// that unit declares it this way.
+// src/gamebryo2.2/corelibs/nimain/niddsreader_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../../include/NiBMPReader.h"
 #include "../../../../include/NiImageReader.h"

@@ -1,9 +1,7 @@
 // the shared NiTArray first: NiNode.h then takes it (its own copy is only for units without one)
 #include "../../include/NiTArray.h"
 
-// src/fallout_shared/tesnpc_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x006047c0: the skeleton of src/fallout_shared/tesnpc.cpp
-// with declarations corrected to what the original code does (TESNPC += void FUN_006047c0(TESObjectREFR* pRef, bool b1, bool b2, bool b3, bool b4);). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/tesnpc_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Shared headers use the Windows types.
 #define WIN32_LEAN_AND_MEAN

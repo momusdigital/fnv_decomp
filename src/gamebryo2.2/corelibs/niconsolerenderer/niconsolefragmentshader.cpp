@@ -163,7 +163,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 void* __thiscall NiFragmentShaderInstanceDescriptor::FUN_00e8d540(unsigned int flags)
 {
     if ((int)m_pDescriptorData != EmptyFS)
-        InterlockedDecrement((long volatile*)((int)m_pDescriptorData - 8));
+        InterlockedDecrement((long*)((int)m_pDescriptorData - 8));
     *(int*)this = (int)&DAT_010efeb4;
     if (flags & 1)
         g_memoryManager._DeallocateAlias(this);

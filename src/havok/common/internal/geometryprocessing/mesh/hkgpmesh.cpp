@@ -197,8 +197,7 @@ inline Pair::Pair(int aa, int bb) : a(aa), b(bb) {}
 inline void* Pair::operator new(unsigned int, void* p) throw() { return p; }
 
 // SSE_DECLARATIONS_DEFER_TO_SDK
-// src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/mesh/hkgpmesh.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/mesh/hkgpmesh.cpp
 
 struct FUN_00e12140_cls {
     void hkgpMesh_setPartIdsAsPlaneIndices();
@@ -2072,7 +2071,7 @@ struct FUN_00d9c110_object {
 };
 struct FUN_00e1b750 {
     int* vtable;
-    short unk04; volatile short active06;
+    short unk04; short active06;
     volatile int f08, f0c, f10, f14, f18; int unk1c;
     volatile int f20, f24, f28, f2c, f30; int unk34;
     int* ptr38;
@@ -2184,7 +2183,7 @@ float FUN_00e22270_Class::hkgpMeshInternals_TriangleOverlap_addLeaf(InputPacket*
  values.second.copy(group->second);
  values.third.copy(group->third);
  flags |= !!hkGeometryProcessing_checkTrianglesIntersection(&output,&values);
- volatile float outcome;
+ float outcome;
  if(flags) outcome=0.0f; else outcome=1.0f;
  return outcome;
 }
@@ -3812,7 +3811,7 @@ void FUN_00e24760_cls::ClearAndFreeBuffer()
     if ((flags & 0x80000000u) == 0) {
         alloc->Free(m_pData, (flags & 0x3fffffffu) * 4);
     }
-    *(volatile unsigned int*)&m_0C = 0x80000000u;
+    *(unsigned int*)&m_0C = 0x80000000u;
     *(void* volatile*)&m_pData = 0;
 }
 }  // namespace fnv_00e24760
@@ -4232,7 +4231,7 @@ void* FUN_00e227f0_cls::ComputeValues_00e227f0(BufferAddress138 bufferAddress) {
     b = s->m_10;
     L[5] = b->m_10;
     t = _mm_shuffle_ps(b->m_30, b->m_30, 0x55);
-    void* result=reinterpret_cast<void*>(static_cast<const volatile unsigned int&>(bufferAddress));
+    void* result=reinterpret_cast<void*>(static_cast<const unsigned int&>(bufferAddress));
     t = _mm_shuffle_ps(t, t, 0);
     t = _mm_mul_ps(t, b->m_20);
     _mm_store_ps(&L[5].x, _mm_add_ps(t, _mm_load_ps(&L[5].x)));
@@ -6402,10 +6401,10 @@ static __forceinline float SceneDot3(const SceneVec* a, const SceneVec* b) {
 }
 
 static __forceinline void SceneCopyBone(volatile SceneVec* dst, const SceneBone* b) {
-    *(volatile unsigned int*)&dst->x = *(const unsigned int*)&b->m_10.x;
-    *(volatile unsigned int*)&dst->y = *(const unsigned int*)&b->m_10.y;
-    *(volatile unsigned int*)&dst->z = *(const unsigned int*)&b->m_10.z;
-    *(volatile unsigned int*)&dst->w = *(const unsigned int*)&b->m_10.w;
+    *(unsigned int*)&dst->x = *(const unsigned int*)&b->m_10.x;
+    *(unsigned int*)&dst->y = *(const unsigned int*)&b->m_10.y;
+    *(unsigned int*)&dst->z = *(const unsigned int*)&b->m_10.z;
+    *(unsigned int*)&dst->w = *(const unsigned int*)&b->m_10.w;
 }
 
 // Picks the candidate (two per bone for three bones) with the largest dot product against v, storing it in out with its index encoded in w.
@@ -8368,12 +8367,12 @@ struct BoundsMesh {
     int unke8,unkec,unkf0,unkf4,unkf8,unkfc;
     unsigned char badGeometry,unk101,unk102,unk103;
     float edgeThreshold,areaThreshold;
-    __declspec(noinline) bool ValidateTriangleAndComputePlane(const __m128*,const __m128*,const __m128*,__m128*,bool);
-    __declspec(noinline) bool UpdateTriangleNormal(MeshPlaneTriangle*);
+    bool ValidateTriangleAndComputePlane(const __m128*,const __m128*,const __m128*,__m128*,bool);
+    bool UpdateTriangleNormal(MeshPlaneTriangle*);
 
 
     void UpdateFields_00e11ca0(__m128*);
-    __declspec(noinline) void ResetNodeVectors();
+    void ResetNodeVectors();
     void ScaleMeshVerticesAndUpdateStatistics(__m128* p);
     void BuildHull();
     float hkgpMesh_normalize(__m128* trs, __m128* scl, float baseScale);
@@ -9944,7 +9943,6 @@ void hkgpMesh::locate(const MeshPoint* x, MeshResult* location)
         location->m_dir = *(hkVec4*)&DAT_01267e30;
         location->m_bary = *(hkVec4*)&DAT_01267e30;
         location->m_fHitFraction = 3.40282e+38f;
-        _ReadWriteBarrier();
         location->m_kHitFlags = false;
         location->m_bHasHit = MeshHit();
     }
@@ -10073,7 +10071,7 @@ __m128 K = _mm_shuffle_ps(t,t,0);
                 setTransformedPos_00c7f640(transform, &a);
                 Ex_Scratch obj;
                 obj.FUN_00e22ca0();
-                ((Ex_Target*)(*(volatile unsigned int*)&classifier))->locate(&a, &obj);
+                ((Ex_Target*)(*(unsigned int*)&classifier))->locate(&a, &obj);
                 if ((int)obj.m_44 == (int)removeInside) {
                     RemoveTriangle(node);
                 }
@@ -10338,7 +10336,7 @@ struct SplitEdge : SplitCore<SplitEdge, SplitFace> {
 };
 
 struct ConvexHullBuilder : public FUN_00e19cf0_cls {
-    __declspec(noinline) bool UpdateTriangleNormal(SplitFace* t);
+    bool UpdateTriangleNormal(SplitFace* t);
     SplitEdge hkgpMesh_splitEdge(SplitEdge edge, void* vertex, bool updatePlanes);
 };
 
@@ -10743,14 +10741,14 @@ struct CutMesh {
     CutVec plane;
     int unk100;
     float tolerance;
-    __declspec(noinline) int ProcessEntries_00e11990(const CutVec&, int);
+    int ProcessEntries_00e11990(const CutVec&, int);
     void hkgpMesh_removeOrphanVertices();
     void ReleaseSubobject();
     void hkgpMesh_segregateVerticesBasedOnPartId();
     int* hkgpMesh_cut(int* result, const CutVec& p, bool splitSides);
 };
 // src: GUESS 0x00e11990 (confidence: low)
-__declspec(noinline) int CutMesh::ProcessEntries_00e11990(const CutVec& p,int channel) {
+int CutMesh::ProcessEntries_00e11990(const CutVec& p,int channel) {
     bool positive=false, negative=false;
     for(CutVertex* v=vertices.head;v;v=v->next) {
         __m128 product=_mm_mul_ps(v->position.quad(),p.quad());
@@ -11061,7 +11059,7 @@ void S00e22640_Arr::hkArrayBase_struct_hkgpMeshBase_Edge_append(void* allocator,
 }
 
 __forceinline int delayValue(int value,int) {return value;}
-__forceinline int delayValue(int value) {_ReadWriteBarrier();return value;}
+__forceinline int delayValue(int value) {return value;}
 
 struct Face;
 struct LayerVertex {
@@ -11746,24 +11744,24 @@ struct TriE275 : TriBase<Vert*> {
  unsigned int m_ppLinks[3]; unsigned short edges:3,root:1,region:12; unsigned short sets;
  __forceinline Vert*& vertex(int i) { return m_vtx[i]; }
 __forceinline void corners(Vert* const& a,Vert* const& b,Vert* const& c) {m_vtx[0]=a;m_vtx[1]=b;m_vtx[2]=c;}
-TriE275() {} __declspec(noinline) TriE275& hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_Triangle(const TriE275& value);};
+TriE275() {} TriE275& hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_Triangle(const TriE275& value);};
 struct VBlock { Vert items[32]; Vert* free; int used; };
 struct VPool { VBlock** blocks; int count,capacity; Vert* head; int numUsed,uid;
  VBlock* hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_allocateNewPool();
- __declspec(noinline) Vert* hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_allocate(const Vert& k=Vert()); };
+ Vert* hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_allocate(const Vert& k=Vert()); };
 struct TBlock { TriE275 items[32]; TriE275* free; int used; };
 struct TPool {
     TBlock** blocks; int count,capacity; TriE275* head; int numUsed,uid;
-    TBlock* hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_allocateNewPool(); __declspec(noinline) TriE275* hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_allocate(const TriE275& k=TriE275());
+    TBlock* hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_allocateNewPool(); TriE275* hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_32_struct_hkContainerHeapAllocator_allocate(const TriE275& k=TriE275());
 };
 // src: HAVOK_LIB 0x00e23080
-__declspec(noinline) TriE275& TriE275::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_Triangle(const TriE275& value) {
+TriE275& TriE275::hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Triangle_Triangle(const TriE275& value) {
  m_vtx[0]=value.m_vtx[0];m_vtx[1]=value.m_vtx[1];m_vtx[2]=value.m_vtx[2];
  m_ppLinks[0]=value.m_ppLinks[0];m_ppLinks[1]=value.m_ppLinks[1];m_ppLinks[2]=value.m_ppLinks[2];
  edges=value.edges;root=value.root;region=value.region;sets=value.sets;return *this;
 }
 // src: HAVOK_LIB 0x00e247c0
-__declspec(noinline) Vert* VPool::hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_allocate(const Vert& value) {
+Vert* VPool::hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpAbstractMeshDefinitions_List_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_struct_hkgpTriangulatorBase_VertexBase_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_Item_struct_hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_allocate(const Vert& value) {
  VBlock* block;
  if(count && blocks[0]->free) block=blocks[0]; else block=hkGeometryProcessing_PoolAllocator_struct_hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_Vertex_32_struct_hkContainerHeapAllocator_allocateNewPool();
  Vert* item=block->free;block->free=(Vert*)item->unk0;++block->used;
@@ -14455,7 +14453,7 @@ struct ThisCls {
 
 
 // src: GUESS 0x00e27b50 (confidence: low)
-__declspec(noinline) void BigObj::UpdateState_00e27b50(const LocalVec4& dmin,const LocalVec4& dmax,float angle,bool margin) {
+void BigObj::UpdateState_00e27b50(const LocalVec4& dmin,const LocalVec4& dmax,float angle,bool margin) {
     m_iValueBeforeForwardMatrix=margin?1:0;
     float span=float(32767-2*m_iValueBeforeForwardMatrix);
     float sn=(float)sin(angle);
@@ -14818,7 +14816,6 @@ if(va==q)continue;hkgpMesh_replaceVertex(*(SlotToken*)&va,*(SlotToken*)&q);
                         RecPoint* next = &x[(pVertexPos + 1) % segmentRing->m_iArrayLength].point;
                         Out26010 result51 = slotPtr.hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_insertEdge(x[pVertexPos].point.x, x[pVertexPos].point.y, next->x, next->y, 1, 0);
                         
-                        _ReadWriteBarrier();
                         if (result51.m_00 != 0)
                         {
                             *res = 6;
@@ -17479,12 +17476,12 @@ ConstraintResult* ConstraintMesh::hkgpTriangulatorType_struct_hkgpTriangulatorBa
 
 
 // src: GUESS 0x00e22c80 (confidence: low)
-__declspec(noinline) ConstraintResult* ConstraintResult::ComputeValue_00e22c80(unsigned s, ConstraintEdge* e) {status=s;edge=*e;return this;}
+ConstraintResult* ConstraintResult::ComputeValue_00e22c80(unsigned s, ConstraintEdge* e) {status=s;edge=*e;return this;}
 
 
 
 // src: XBOX_RETAIL_PDB 0x00e25cd0 (was HAVOK_LIB)
-__declspec(noinline) void ConstraintMesh::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setEdgeData(ConstraintEdge* edge,const int* input) {
+void ConstraintMesh::hkgpTriangulatorType_hkgpTriangulatorBase_VertexBase_hkgpTriangulatorBase_TriangleBase_hkgpTriangulatorBase_DefaultEdgeData_hkContainerHeapAllocator_hkContainerHeapAllocator_1_setEdgeData(ConstraintEdge* edge,const int* input) {
 
     if(!links) hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_createEdgeDataHashTable();
 
@@ -17825,8 +17822,8 @@ struct __declspec(align(16)) BigSolver : SolverRef {
     __declspec(nothrow) HoleQuery LocatePoint(int cx, int cy) throw();
     __declspec(nothrow) int hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_partition() throw();
     __declspec(nothrow) void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_conformEdges() throw();
-    __declspec(nothrow) __declspec(noinline) int CheckLinks() throw();
-    __declspec(nothrow) __declspec(noinline) void *LookupPairResult(void *edge) throw();
+    __declspec(nothrow) int CheckLinks() throw();
+    __declspec(nothrow) void *LookupPairResult(void *edge) throw();
     __declspec(nothrow) void hkgpTriangulatorType_struct_hkgpTriangulatorBase_VertexBase_struct_hkgpTriangulatorBase_TriangleBase_struct_hkgpTriangulatorBase_DefaultEdgeData_struct_hkContainerHeapAllocator_struct_hkContainerHeapAllocator_1_reset(int) throw();
     __forceinline OptVec4 projectWorld(const OptVec4&) const;
     __forceinline TEnt quantizeWorld(const OptVec4&) const;
@@ -19156,9 +19153,9 @@ struct E17F40Hull {
     __declspec(nothrow) void ReleaseSubobject();
     __declspec(nothrow) void hkgpMesh_setVerticesTag(int);
     __declspec(nothrow) void hkgpMesh_collapseEdge(CollapseEdge,bool);
-    __declspec(noinline) __declspec(nothrow) void SetFlag100_00e11500(const CollapsePosition*,const CollapsePosition*);
-    __declspec(noinline) __declspec(nothrow) void SetField100(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*);
-    __declspec(noinline) __declspec(nothrow) bool ValidateTriangleAndComputePlane(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*,CollapsePosition*,bool);
+    __declspec(nothrow) void SetFlag100_00e11500(const CollapsePosition*,const CollapsePosition*);
+    __declspec(nothrow) void SetField100(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*);
+    __declspec(nothrow) bool ValidateTriangleAndComputePlane(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*,CollapsePosition*,bool);
     __declspec(noinline) __declspec(nothrow) bool hkgpMesh_setPlane(const volatile CollapseTriangle*,CollapsePosition*,bool);
     void hkgpMesh_simplify(float* config);
 };

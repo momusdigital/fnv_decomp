@@ -16,8 +16,7 @@ extern int DAT_010c8914;
 
 // SSE_DECLARATIONS_DEFER_TO_SDK
 #include <windows.h>
-// src/staging/blk_00ca0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ca0000_o2.cpp: functions whose original source file is not known yet
 
 // Keep the legacy support templates distinct from the shared scene graph templates.
 #include "../../include/layout_support.h"
@@ -49,7 +48,7 @@ __forceinline AutoMemContext::~AutoMemContext()
 
 __forceinline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 
@@ -2279,7 +2278,7 @@ struct RefEntryObject
 {
     virtual void Unknown();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void IncRefCount()
     {
         InterlockedIncrement(&referenceCount);
@@ -6082,7 +6081,7 @@ static inline char* CB0AD0AllocateChars(int iCount)
 // src: HAVOK_LIB 0x00cb0ad0
 // pdb: strNdup | hkStringPtr.obj | retail, object-file gap fill, high
 // pdb params: src, maxlen
-static __declspec(noinline) char* strNdup(const char* pcSrc, int maxlen)
+static char* strNdup(const char* pcSrc, int maxlen)
 {
     int iLen = hkString_strLen((int)pcSrc);
     if (iLen > maxlen)
@@ -6103,9 +6102,9 @@ char* CB0AD0Dup(const char* pcSrc, int iMaxChars)
 struct FUN_00cb0ed0_rect
 {
     volatile int m_fMinimumU;
-    volatile int m_fMinimumV;
-    volatile int m_fMaximumU;
-    volatile int m_fMaximumV;
+    int m_fMinimumV;
+    int m_fMaximumU;
+    int m_fMaximumV;
     volatile bool m_bValueAt0C;
 };
 
@@ -6540,7 +6539,7 @@ struct RefCountedStandIn
 {
     virtual void Unk0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 struct ArgStandIn
@@ -7260,9 +7259,9 @@ struct FUN_00cbe820_cls
 FUN_00cbe820_cls* FUN_00cbe820_cls::hkpHingeConstraintData_Atoms_Atoms()
 {
     float one = 1.0f;
-    *(volatile short*)&m_00 = 2;
+    *(short*)&m_00 = 2;
     _ReadWriteBarrier();
-    *(volatile short*)&m_90 = 0xc;
+    *(short*)&m_90 = 0xc;
     _ReadWriteBarrier();
     float* pOne = &one;
     m_94 = 5;
@@ -7908,7 +7907,7 @@ struct RefCounted
 {
     virtual ~RefCounted();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -11649,7 +11648,7 @@ struct CbobRouter
 // src: HAVOK_LIB 0x00cb0aa0
 // pdb: strDup | hkStringPtr.obj | retail, upstream name already matches, high
 // pdb params: src
-static __declspec(noinline) void* strDup(char* s)
+static void* strDup(char* s)
 {
     unsigned int count = (unsigned int)(hkString_strLen((int)s) + 1);
     CbobRouter* router = (CbobRouter*)hkMemoryRouter_getInstance();
@@ -12421,7 +12420,7 @@ extern int DAT_01268358;
 extern "C" void __cdecl hkMemoryRouter_easyFree(void*, void*);
 extern "C" void __cdecl CopyIfNonEmpty(char*, const char*, int);
 // src: HAVOK_LIB 0x00cb0ad0
-static __declspec(noinline) char* strNdup(char* text, int count)
+static char* strNdup(char* text, int count)
 {
     int length = hkString_strLen((int)text);
     if (length > count)
@@ -12432,7 +12431,7 @@ static __declspec(noinline) char* strNdup(char* text, int count)
     return result;
 }
 // src: HAVOK_LIB 0x00cb0aa0
-static __declspec(noinline) void* strDup(char* text)
+static void* strDup(char* text)
 {
     int length = hkString_strLen((int)text) + 1;
     void* result = AllocateWithHeader(hkMemoryRouter_getInstance()->allocator, length);
@@ -12984,7 +12983,7 @@ struct ChainDest
 // Copies two vectors, stores the end node of each chain in dst, and writes the second chain's m_04 values to dst->m_50 followed by -1.
 // @fnv 0x00cbd700
 // src: COMMUNITY 0x00cbd700
-static __declspec(noinline) void setHit(ChainSource* src, ChainDest* dst)
+static void setHit(ChainSource* src, ChainDest* dst)
 {
     dst->m_00 = src->m_00;
     dst->m_10 = src->m_10;
@@ -13974,7 +13973,6 @@ static __forceinline void S00cb8590_swapAll(S00cb8590_Out* p)
     p->unk30 = _byteswap_ulong(p->unk30);
     _ReadWriteBarrier();
     p->unk34 = _byteswap_ulong(p->unk34);
-    _ReadWriteBarrier();
 }
 
 // Calls FUN_00c86790 on the object; unless its unk1e5 is 1, byte-swaps the ten 32-bit fields at 0x10-0x34 of the vfn2d result.
@@ -14270,7 +14268,7 @@ struct ContextCB
     int size;
 };
 
-static __declspec(noinline) void CopyCB(OutputCB* dest, const InputCB* src)
+static void CopyCB(OutputCB* dest, const InputCB* src)
 {
     dest->point = src->point;
     *(LocalM128*)&dest->x = *(LocalM128 const*)&src->x;
@@ -14942,7 +14940,6 @@ void Owner9bd0::hkMalleableConstraintCinfo_CloneData(Rec9bd0* apData, Key9bd0 ar
         rec = new Rec9bd0;
     void* coll = c->coll;
     int k = *(volatile int*)&arCloneData.value;
-    _ReadWriteBarrier();
     Item9bd0* pItem = coll ? bhkConstraintManager_Clone(coll, k) : 0;
     if (pItem)
     {
@@ -14964,7 +14961,7 @@ struct ColorOutput
 
 // Converts HSV color components to RGB, writing the result to pR, pG, and out1, with a special case for zero saturation.
 // @fnv 0x00cabcd0
-static __declspec(noinline) void HsvToRgb(float* apRed, float afHue, float afSaturation, float afValue, float* apGreen,
+static void HsvToRgb(float* apRed, float afHue, float afSaturation, float afValue, float* apGreen,
                                           float* apBlue)
 {
     (void)apBlue;
@@ -15038,7 +15035,7 @@ static inline float hkFloor(float x)
     return (float)floor((double)x);
 }
 
-static __declspec(noinline) void S00cabcd0_HSV(float* b, float h, float s, float v, float* g, float* r)
+static void S00cabcd0_HSV(float* b, float h, float s, float v, float* g, float* r)
 {
     float* const* pb = &b;
     volatile float* vp = b;
@@ -15120,7 +15117,7 @@ void __cdecl hkMemoryRouter_easyFree(void*, void*);
 extern "C" void __cdecl CopyIfNonEmpty(void*, int, int);
 extern int DAT_01268358;
 // src: HAVOK_LIB 0x00cb0ad0
-static __declspec(noinline) void* strNdup(char* s, int maxlen)
+static void* strNdup(char* s, int maxlen)
 {
     int len = hkString_strLen((int)s);
     if (len > maxlen)
@@ -15139,7 +15136,7 @@ struct StringSlot
 // src: HAVOK_LIB 0x00cb0b10
 // pdb: assign | hkStringPtr.obj | retail, object-file gap fill, high
 // pdb params: ptr, src, len
-static __declspec(noinline) void assign_00cb0b10(StringSlot ptr, char* apString, int len)
+static void assign_00cb0b10(StringSlot ptr, char* apString, int len)
 {
     unsigned int* slot = ptr.p;
     unsigned int cur = *slot;
@@ -15515,7 +15512,7 @@ struct ExtraArray
         m_pBase = 0;
         unk00 = (int)&DAT_010c7600;
     }
-    __declspec(noinline) void SetSize(unsigned int uiMaxSize)
+    void SetSize(unsigned int uiMaxSize)
     {
         if (uiMaxSize == unk08)
             return;
@@ -15547,7 +15544,7 @@ struct ExtraArray
     }
     void ClearRecords();
 // src: XBOX_PDB 0x00ca49a0
-    __declspec(noinline) void NiTLargeArray_hkNiTriStripsData_NiTMallocInterface_hkNiTriStripsData_SetAt(unsigned int uiIndex, const S_00ca49a0_Elem& element)
+    void NiTLargeArray_hkNiTriStripsData_NiTMallocInterface_hkNiTriStripsData_SetAt(unsigned int uiIndex, const S_00ca49a0_Elem& element)
     {
         if (uiIndex >= m_uiESize)
         {

@@ -1,7 +1,6 @@
 #include "../../include/hkArray.h"
 
-// src/staging/blk_00c80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c80000_o2.cpp: functions whose original source file is not known yet
 
 // The original translation unit of FUN_00c929e0 never included <xmmintrin.h> (its inline helpers change that function's
 // code): the SIMD type is declared here as xmmintrin.h declares it, and the shared headers then leave xmmintrin out.
@@ -5511,7 +5510,7 @@ struct RefCountedEntry
 {
     virtual void UnusedVirtual();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 struct Record
@@ -7310,7 +7309,7 @@ FUN_00c9ea90::FUN_00c9ea90(int aiValue) : FUN_00c9ea90_Base(aiValue, 2)
 {
     char* self = (char*)this;
     *(volatile int*)(self + 0x8c) = 0;
-    *(volatile int*)(self + 0x90) = 0;
+    *(int*)(self + 0x90) = 0;
     *(volatile unsigned int*)(self + 0x94) = 0x80000000u;
     *(volatile int*)(self + 0x98) = 0;
     *(volatile int*)(self + 0x9c) = 0;
@@ -9100,11 +9099,11 @@ struct AllocTagScopeC9A
 
 inline void ObstacleData::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 inline void ObstacleData::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 
@@ -9112,7 +9111,7 @@ inline void ObstacleData::DecRefCount()
 
 void __cdecl FreeNodeC9A(void* pvNode);
 
-template <class T> __declspec(noinline) void BSSimpleList<T>::Remove(const T& kItem)
+template <class T> void BSSimpleList<T>::Remove(const T& kItem)
 {
     for (BSSimpleList* pkNode = this; pkNode->m_pkNext; pkNode = pkNode->m_pkNext)
     {
@@ -15601,13 +15600,13 @@ struct S00c90090_Ptr
     S00c90090_Ptr(NiRefObject* q) : p(q)
     {
         if (p)
-            InterlockedIncrement((long volatile*)&p->m_uiRefCount);
+            InterlockedIncrement((long*)&p->m_uiRefCount);
     }
     ~S00c90090_Ptr()
     {
         if (p)
         {
-            if (!InterlockedDecrement((long volatile*)&p->m_uiRefCount))
+            if (!InterlockedDecrement((long*)&p->m_uiRefCount))
                 p->DeleteThis();
         }
     }
@@ -15836,7 +15835,7 @@ struct FUN_00d065e0_class
 };
 
 // src: HAVOK_LIB 0x00c927c0
-static __declspec(noinline) void enumerateAllEntitiesInWorld(void* p, void* sys)
+static void enumerateAllEntitiesInWorld(void* p, void* sys)
 {
     volatile int sink = 0;
     char* s = (char*)hkMemoryRouter_getInstance();
@@ -16227,7 +16226,7 @@ void __cdecl Object_ComputeValue_00c9e3e0(void)
 }
 
 #include <stdlib.h>
-__declspec(noinline) bool __fastcall FilterHasSelectedLayer(bhkFilter* filter);
+bool __fastcall FilterHasSelectedLayer(bhkFilter* filter);
 
 extern unsigned __int64 selected_target_masks[];
 
@@ -16289,7 +16288,7 @@ bool bhkCollisionFilter_IsCollisionEnabled(unsigned int aInfoA, unsigned int aIn
     return Mask135(cachedA, cachedB);
 }
 
-__declspec(noinline) bool __fastcall FilterHasSelectedLayer(bhkFilter* filter)
+bool __fastcall FilterHasSelectedLayer(bhkFilter* filter)
 {
     unsigned int layer = filter->value & 127;
     return layer == 8 || layer == 29;

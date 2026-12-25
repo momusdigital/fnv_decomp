@@ -1,10 +1,7 @@
 
-// src/havok/common/base/container/string/hkstring_od_oy_noo2_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /GS /EHsc /Gy /Oy- (unit src/havok/common/base/container/string/hkstring.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/container/string/hkstring_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/base/container/string/hkstring.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstring.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstring.cpp
 #include "../../../../../../include/BSAudio.h"
 #include "../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../include/hkBool.h"

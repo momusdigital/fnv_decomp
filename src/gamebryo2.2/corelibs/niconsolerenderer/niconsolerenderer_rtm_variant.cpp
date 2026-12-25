@@ -108,7 +108,7 @@ public:
  virtual ~GraphicsRenderer() throw();
  GraphicsRenderer() throw();
  unsigned int pad[7]; unsigned int count; unsigned int pad24; RendererPacketEntry** entries;
- __declspec(noinline) bool HasPendingPackets();
+ bool HasPendingPackets();
  static const char* NiXenonRenderer_GetD3DFormatString(_D3DFORMAT);
  char remaining[0xb80-44];
  static GraphicsRenderer* Create(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int);
@@ -539,8 +539,8 @@ struct RefObject
 	virtual void Unk00();
 	virtual void Unk04();
 	unsigned int m_uiRefCount;
-	void IncRefCount() { InterlockedIncrement((long volatile*)&m_uiRefCount); }
-	void DecRefCount() { if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0) Unk04(); }
+	void IncRefCount() { InterlockedIncrement((long*)&m_uiRefCount); }
+	void DecRefCount() { if (InterlockedDecrement((long*)&m_uiRefCount) == 0) Unk04(); }
 };
 struct FUN_00e6e6e0_shell
 {
@@ -3724,7 +3724,7 @@ struct RendererBridge {
     void InitFormats();
     bool InitializeRendererResources();
 };
-extern "C" __declspec(dllimport) long __stdcall fnv_InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall fnv_InterlockedDecrement(long*);
 extern char NiRenderedCubeMap_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012708e4 (old: DAT_012708e4/g_012708e4/g_sentinel_012708e4)
 class PktRefCounted {
 public:
@@ -20508,7 +20508,7 @@ void __cdecl cb_e79d00();
 void __cdecl cb_e79f40();
 void __cdecl cb_e7a0a0();
 void __cdecl cb_e7cd40();
-struct CallbackArray { void* vtable; int* data; unsigned short capacity,size,used,grow; __declspec(noinline) void SetAt(unsigned int, int&); };
+struct CallbackArray { void* vtable; int* data; unsigned short capacity,size,used,grow; void SetAt(unsigned int, int&); };
 void CallbackArray::SetAt(unsigned int index,int& value) {
  if(index>=size) {size=(unsigned short)(index+1);if(value!=0)++used;}
  else if(value!=0) {if(data[index]==0)++used;}
@@ -23223,7 +23223,7 @@ typedef InitPoint Vec;extern "C++" unsigned char DAT_0126efd8[118] __asm__("_DAT
 typedef InitPoint Vec;extern "C" unsigned char DAT_0126efd8[118];
 #endif
 
-struct Ref {virtual void slot0();virtual void Destroy();volatile long count;};struct Ptr {Ref* object;void Clear(){Ref* old=object;if(old){if(!InterlockedDecrement(&old->count))old->Destroy();object=0;}}};
+struct Ref {virtual void slot0();virtual void Destroy();long count;};struct Ptr {Ref* object;void Clear(){Ref* old=object;if(old){if(!InterlockedDecrement(&old->count))old->Destroy();object=0;}}};
 
 struct State {unsigned int values[22];void Clear(){for(int j=0;j<22;++j)values[j]=0;}};
 

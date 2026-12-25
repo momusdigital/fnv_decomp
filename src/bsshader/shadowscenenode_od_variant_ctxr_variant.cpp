@@ -1,7 +1,6 @@
 
 // shadowscenenode_od_variant_ctxr_variant.cpp: rename variant for 0x006056f0 (integration 2026-10-30): the unit's skeleton with strncmp renamed, whose names are bound elsewhere.
-// src/bsshader/shadowscenenode_od_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/bsshader/shadowscenenode.cpp functions whose prologue its flags cannot
-// produce (ebp frame in an /O2 unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/bsshader/shadowscenenode_od_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // The copied point constructor binds to 0x00416870, NiPoint3 in other units.
 #include "../../include/NiPoint3.h"
 #include "../../include/Setting.h"

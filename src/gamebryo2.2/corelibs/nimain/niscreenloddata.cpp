@@ -540,7 +540,7 @@ struct S_00a95cc0_Foo
     int unk20;
     float unk24;
     volatile int unk28;
-    volatile int unk2c;
+    int unk2c;
 };
 
 struct S_00aa09a0_Foo

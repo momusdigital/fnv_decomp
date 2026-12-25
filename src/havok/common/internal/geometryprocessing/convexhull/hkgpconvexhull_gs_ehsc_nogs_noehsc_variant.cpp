@@ -125,12 +125,9 @@ public:
 #include "../../../../../../include/hkSimdReal.h"
 #include "../../../../../../include/hkVector4.h"
 #include <string.h>
-// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp
 struct FUN_00d74dd0_Class {
     void* m_00;
     void* m_04;
@@ -934,12 +931,12 @@ class FUN_00d74d40_cls
 public:
     unsigned char m_00;
     float m_04;
-    volatile unsigned char m_08;
-    volatile unsigned char m_09;
-    volatile unsigned char m_0a;
-    volatile unsigned char m_0b;
-    volatile unsigned char m_0c;
-    volatile unsigned char m_0d;
+    unsigned char m_08;
+    unsigned char m_09;
+    unsigned char m_0a;
+    unsigned char m_0b;
+    unsigned char m_0c;
+    unsigned char m_0d;
 
     FUN_00d74d40_cls* hkgpConvexHull_BuildConfig_BuildConfig();
 };
@@ -2398,11 +2395,11 @@ struct PointNode {
 struct HullAccess {
     int unk00,unk04;
     Impl* data;
-    __declspec(noinline) int EvaluateValue_00d75050();
-    __declspec(noinline) PointNode* GetUnk24_00d75060();
-    __declspec(noinline) Vec4* Hkgpconvexhull_GetPayloadAddress(PointNode* node);
-    __declspec(noinline) PointNode* Object_ReadPointedValue_00d75120(PointNode* node);
-    __declspec(noinline) Vec4* GetCellPosition_Thunk(Vec4* out, PointNode* node);
+    int EvaluateValue_00d75050();
+    PointNode* GetUnk24_00d75060();
+    Vec4* Hkgpconvexhull_GetPayloadAddress(PointNode* node);
+    PointNode* Object_ReadPointedValue_00d75120(PointNode* node);
+    Vec4* GetCellPosition_Thunk(Vec4* out, PointNode* node);
 };
 // src: GUESS 0x00d75050 (confidence: low)
 __declspec(noinline) int HullAccess::EvaluateValue_00d75050() { return data->u28; }
@@ -5488,7 +5485,7 @@ static __forceinline LocalM128 dotThree(LocalM128 a, LocalM128 b)
 }
 
 // src: GUESS 0x00d7a810 (confidence: low)
-__declspec(noinline) float S_00d827b0_Owner::ProcessEntries_00d7a810(S_00d827b0_Param* p, S_00d827b0_Xf* xf, hkVector4* out)
+float S_00d827b0_Owner::ProcessEntries_00d7a810(S_00d827b0_Param* p, S_00d827b0_Xf* xf, hkVector4* out)
 {
     float best = DAT_0104da4c;
     for (int i=0; i<p->count; ++i) {
@@ -5526,7 +5523,7 @@ __declspec(noinline) float S_00d827b0_Owner::ProcessEntries_00d7a810(S_00d827b0_
 }
 
 // src: GUESS 0x00d74c70 (confidence: low)
-extern "C" __declspec(noinline) void __cdecl Hkgpconvexhull_ComputeValues_00d74c70(hkVector4* v, float t, S_00d827b0_Xf* out)
+extern "C" void __cdecl Hkgpconvexhull_ComputeValues_00d74c70(hkVector4* v, float t, S_00d827b0_Xf* out)
 {
     float scale=t-1.0f;
     LocalM128 s=_mm_load_ss(&scale);
@@ -6313,7 +6310,7 @@ struct HullImpl {
     HullVec m_vE0;
     int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4;
     int m_iDimension;
-    __declspec(noinline) int ProcessEntries_00d7a200(const HullVec&,float,int*,float*) const;
+    int ProcessEntries_00d7a200(const HullVec&,float,int*,float*) const;
     int hkgpConvexHullImpl_build(const HullVec*,int,bool,const HullImpl*);
     int AllocateStorage_00d83430(const HullVec& plane,FUN_00d76ca0** pos,FUN_00d76ca0** neg,float thickness) const;
 };
@@ -6322,11 +6319,11 @@ inline float HullFabsf(float f) { return ::fabsf(f); }
 extern "C" void _ReadBarrier();
 extern "C" void _WriteBarrier();
 inline float StageHigh(float f,float& dst){dst=(float)fabs((double)f); _ReadWriteBarrier(); return dst;}
-inline float StageLow(float f,float& dst){dst=(float)fabs((double)f); _ReadWriteBarrier(); double result=dst; _ReadWriteBarrier(); dst=result; _ReadWriteBarrier(); return dst;}
+inline float StageLow(float f,float& dst){dst=(float)fabs((double)f);  double result=dst; _ReadWriteBarrier(); dst=result;  return dst;}
 template<class T> inline T HullMin(T a,T b) { return a<b?a:b; }
 template<class T> inline T HullMax(T a,T b) { return a>b?a:b; }
 // src: GUESS 0x00d7a200 (confidence: low)
-__declspec(noinline) int HullImpl::ProcessEntries_00d7a200(const HullVec& plane,float eps,int* counts,float* bounds) const {
+int HullImpl::ProcessEntries_00d7a200(const HullVec& plane,float eps,int* counts,float* bounds) const {
  float localBounds[2];
  if(!bounds) bounds=localBounds;
  counts[0]=counts[1]=0;

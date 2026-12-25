@@ -1,10 +1,7 @@
 
-// src/fallout_shared/tesland_od_variant_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00534ad0: the skeleton of src/fallout_shared/tesland_od_variant.cpp
-// with declarations corrected to what the original code does (unit: struct TESForm { void Revert(unsigned int); }; -> struct TESForm { virtual ~TESForm(); void Revert(unsigned in). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/tesland_od_variant_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/tesland_od_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/tesland.cpp functions whose prologue its flags cannot
-// produce (ebp frame in an /O2 unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/tesland_od_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "tesland_decls.h"
 #include "../../include/AutoMemContext.h"
 #include "../../include/BGSQuestObjective.h"
@@ -47,7 +44,6 @@ inline bool NiPoint3::operator==(const NiPoint3& other) const
 #include "../../include/ShadowSceneNode.h"
 #include "../../include/NiTimeController.h"
 #include "../../include/TESObjectREFR.h"
-#pragma optimize("",off)
 int TruncateFloatToInt(float value);
 void __cdecl Deallocate(void*);
 struct FUN_00533260_holder {

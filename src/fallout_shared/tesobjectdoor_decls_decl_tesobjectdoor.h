@@ -784,7 +784,7 @@ class TESObjectDOOR : public TESBoundAnimObject,
                       public BGSOpenCloseForm
 {
   public:
-    ~TESObjectDOOR();  // declared for the original code (decl_variants.py)
+    ~TESObjectDOOR();  // declared for the original code
 
   public:
     char magicForms[4];

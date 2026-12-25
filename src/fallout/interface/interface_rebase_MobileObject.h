@@ -1,4 +1,4 @@
-// Source layout: MobileObject. PC corrections are in generate_headers.py.
+// Source layout: MobileObject.
 #ifndef FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_MOBILEOBJECT_H
 #define FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_MOBILEOBJECT_H
 #include "interface_rebase_layout_support.h"

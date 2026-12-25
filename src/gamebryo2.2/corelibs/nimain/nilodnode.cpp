@@ -13,8 +13,7 @@
 #include "../../../../include/NiLODData.h"
 #include "../../../../include/NiCullingProcess.h"
 
-// src/gamebryo2.2/corelibs/nimain/nilodnode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nilodnode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nilodnode.cpp
 
 inline unsigned int LODGetFileVersion(const NiStream* stream)
 {
@@ -123,13 +122,13 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)
+    if (InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
         DeleteThis();
 }
 
 inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement(reinterpret_cast<long volatile*>(&m_uiRefCount));
+    InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
 }
 // Replaces m_sp with p, releasing the old object and incrementing the new one's reference count when they differ.
 // @fnv 0x00a99340
@@ -203,7 +202,7 @@ void NiLODNode::CopyMembers_00a99390(NiSwitchNode* pkDest, CloningProcess& kClon
         NiRefObject* pOld = reinterpret_cast<NiRefObject*>(static_cast<NiLODNode*>(pkDest)->m_spLODData.m_pObject);
         if (pOld)
         {
-            if (InterlockedDecrement(reinterpret_cast<long volatile*>(&pOld->m_uiRefCount)) == 0)
+            if (InterlockedDecrement(reinterpret_cast<long*>(&pOld->m_uiRefCount)) == 0)
                 pOld->DeleteThis();
             static_cast<NiLODNode*>(pkDest)->m_spLODData.m_pObject = 0;
         }

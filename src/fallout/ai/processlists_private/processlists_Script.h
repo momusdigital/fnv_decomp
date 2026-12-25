@@ -1,4 +1,4 @@
-// Source layout: Script. PC corrections are in generate_headers.py.
+// Source layout: Script.
 #ifndef FNV_SCRIPT_H
 #define FNV_SCRIPT_H
 

@@ -2061,7 +2061,7 @@ TexRecord* __cdecl CreateDynamicTexture(TexOwner* owner)
 
     volatile unsigned char ucDeviceFlag = dev->m_6f5;
 
-    if (pRecord->CreateSurf_00e90340(owner, *(volatile unsigned int*)&ucDeviceFlag) == 0)
+    if (pRecord->CreateSurf_00e90340(owner, *(unsigned int*)&ucDeviceFlag) == 0)
     {
         if (pRecord != 0)
         {
@@ -2301,7 +2301,7 @@ struct RefObj
 {
     virtual ~RefObj();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -5961,7 +5961,7 @@ struct SourceFields
 struct ResourceFields
 {
     unsigned u00;
-    volatile long refs;
+    long refs;
     unsigned u08;
     unsigned u0c;
     unsigned sampler;

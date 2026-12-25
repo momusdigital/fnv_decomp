@@ -1,12 +1,9 @@
 #define FNV64_HKVECTOR4_OWN_DEFAULT
 
 
-// src/fallout_shared/teswater_o2_variant_od_oy_noo2_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /GS /EHsc /Gy /Ob1 /GF /Oy- (unit src/fallout_shared/teswater_o2_variant.cpp lists /MT /O2 /GS /EHsc /Gy /Ob1 /GF). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/teswater_o2_variant_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/teswater_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/teswater.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/teswater_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../include/NiRenderer.h"
 #include "../../include/NiPoint3.h"
 // LocalPoint3Ext: unit-local copy of the former shared stand-in NiPoint3_ext. Same layout as NiPoint3; with NiPoint3, 0x004ecef0 (NiPoint3.h's inline constructor/Dot change its code) does not match.

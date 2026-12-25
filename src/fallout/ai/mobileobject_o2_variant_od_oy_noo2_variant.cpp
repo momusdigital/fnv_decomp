@@ -1,10 +1,7 @@
 
-// src/fallout/ai/mobileobject_o2_variant_od_oy_noo2_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /GS /EHsc /Gy /Oy- (unit src/fallout/ai/mobileobject_o2_variant.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout/ai/mobileobject_o2_variant_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/ai/mobileobject_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/ai/mobileobject.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout/ai/mobileobject_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../../include/NiPoint3.h"
 // In-class bodies of the former Point stand-in.
 __forceinline NiPoint3::NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz)
@@ -51,9 +48,9 @@ struct UnkRet
 struct UnkHolder
 {
     char _0[12];
-    volatile int mC;
-    volatile int m10;
-    volatile int m14;
+    int mC;
+    int m10;
+    int m14;
     UnkRet* hkMemoryRouter_getInstance();
     void UpdateState_00c72210();
 };

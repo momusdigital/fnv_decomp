@@ -1,5 +1,5 @@
 
-// bgsmusictype_ctx_variant.cpp: context variant of src/fallout_shared/bgsmusictype.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/fallout_shared/bgsmusictype.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
 #define FNV_TESFILE_H  // the shared TESFile below replaces layout_support.h's stub
 #include "../../include/NiFile.h"

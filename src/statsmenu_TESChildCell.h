@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/TESChildCell.h
-// Source layout: TESChildCell. PC corrections are in generate_headers.py.
+// Source layout: TESChildCell.
 #ifndef FNV_TESCHILDCELL_H
 #define FNV_TESCHILDCELL_H
 

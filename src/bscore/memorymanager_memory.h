@@ -1,4 +1,4 @@
-// Source layout: MemoryManager. PC corrections are in generate_headers.py.
+// Source layout: MemoryManager.
 #ifndef FNV_MEMORYMANAGER_H
 #define FNV_MEMORYMANAGER_H
 

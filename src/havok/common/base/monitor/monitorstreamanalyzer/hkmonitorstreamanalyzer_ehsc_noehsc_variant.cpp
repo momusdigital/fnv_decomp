@@ -24,13 +24,10 @@ inline bool NiPoint3::operator==(const NiPoint3& other) const
     return other.x == x && other.y == y && other.z == z;
 }
 
-// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp
 // Returns the smaller of the two float arguments.
 // @fnv 0x00e0c260
 // src: GAMEBRYO_LIB 0x00e0c260
@@ -875,7 +872,7 @@ extern "C" int __cdecl hkString_strCmp(int a, unsigned int b);
 // src: HAVOK_LIB 0x00e0c690
 // pdb: findChildWithHint | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: mainNode, childName, childId
-static __declspec(noinline) unsigned char findChildWithHint(unsigned int mainNode, int* childName, FUN_00e0c690_owner* childId)
+static unsigned char findChildWithHint(unsigned int mainNode, int* childName, FUN_00e0c690_owner* childId)
 {
     unsigned int* pa = &mainNode;
     int idx = *childName;
@@ -1131,7 +1128,7 @@ int __cdecl hkString_strCmp(int a, int b);
 // src: HAVOK_LIB 0x00e0cbe0
 // pdb: hkFindNextChildByName | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: node, childName, oldChild
-static __declspec(noinline) int __cdecl hkFindNextChildByName(S_00e0cbe0_Owner* node, S_00e0cbe0_Entry* childName, int oldChild)
+static int __cdecl hkFindNextChildByName(S_00e0cbe0_Owner* node, S_00e0cbe0_Entry* childName, int oldChild)
 {
     int index;
     int* pvalue = &oldChild;
@@ -1367,7 +1364,7 @@ extern volatile int g_e0c1c0_stride;
 extern unsigned int* volatile g_e0c1c0_out;
 // @fnv 0x00e0c1c0
 // src: HAVOK_LIB 0x00e0c1c0
-static __declspec(noinline) void drawDigit(unsigned int idx, int stride, unsigned int* out)
+static void drawDigit(unsigned int idx, int stride, unsigned int* out)
 {
     unsigned int* entry = (unsigned int*)((unsigned int* volatile*)DAT_011bdea0)[idx];
     int stride4 = stride * 4;
@@ -1404,7 +1401,7 @@ struct S00e0c210_Obj
     int unk00;
 };
 // src: HAVOK_LIB 0x00e0c1c0
-static __declspec(noinline) void drawDigit(S00e0c210_Obj* self, int digit, int* out)
+static void drawDigit(S00e0c210_Obj* self, int digit, int* out)
 {
     int** pout = &out;
     self->unk00 = digit;
@@ -1415,7 +1412,7 @@ static __declspec(noinline) void drawDigit(S00e0c210_Obj* self, int digit, int* 
 // src: HAVOK_LIB 0x00e0c210
 // pdb: drawNumber | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: nr, currentY, outputPixelWidth, texture
-static __declspec(noinline) void __cdecl drawNumber(int value, S00e0c210_Obj* self, int* out)
+static void __cdecl drawNumber(int value, S00e0c210_Obj* self, int* out)
 {
     int place = 1000;
     int* cur = out;
@@ -1647,7 +1644,7 @@ struct NameArg
 // src: HAVOK_LIB 0x00e0cb80
 // pdb: hkFindChildByName | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: node, childName, searchAnyChild
-static __declspec(noinline) RecEntry* hkFindChildByName(RecBox* node, NameArg childName, bool searchAnyChild)
+static RecEntry* hkFindChildByName(RecBox* node, NameArg childName, bool searchAnyChild)
 {
     const char* n = childName.unk00;
     for (int i = 0; i < node->unk34; ++i)
@@ -2502,7 +2499,7 @@ void __cdecl hkBuildSizePerName(FUN_00e0d000*, ReportMap*);
 // pdb: printStatisticsByType | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: outstream, rootNode, maxImportance
 // pdb locals: stats, map
-static __declspec(noinline) void printStatisticsByType(FUN_00e0d000* outstream, float threshold, void* maxImportance)
+static void printStatisticsByType(FUN_00e0d000* outstream, float threshold, void* maxImportance)
 {
     ReportArray nodes;
     {
@@ -2514,7 +2511,7 @@ static __declspec(noinline) void printStatisticsByType(FUN_00e0d000* outstream, 
         while (map.valid(it))
         {
             ReportNode* item = map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(it);
-            int count = *(volatile int*)&nodes.size;
+            int count = *(int*)&nodes.size;
             ReportNode** data = *(ReportNode * * volatile*)&nodes.data;
             data[count] = item;
             ++nodes.size;
@@ -2738,8 +2735,8 @@ static void __cdecl drawNumber(int value, int y, int width, int* texture)
     int offset = 0;
     for (int divisor = 1000; divisor >= 1; divisor /= 10)
     {
-        int digit = (*(volatile int*)&value / divisor) % 10;
-        drawDigit(digit, y, *(volatile int*)&width, texture + offset);
+        int digit = (*(int*)&value / divisor) % 10;
+        drawDigit(digit, y, *(int*)&width, texture + offset);
         offset += 7;
     }
 }
@@ -3035,7 +3032,7 @@ struct SampleNode
 };
 
 // src: HAVOK_LIB 0x00e0cec0
-static __declspec(noinline) void outputStatsForFrame(SampleNode* root, float startTime, float timeInc, int maxFrames,
+static void outputStatsForFrame(SampleNode* root, float startTime, float timeInc, int maxFrames,
                                               SampleArray<SampleNode*>& timerNodesAtTicks, int absoluteTimeIndex)
 {
     SampleNode* firstChild = root->m_children[0];

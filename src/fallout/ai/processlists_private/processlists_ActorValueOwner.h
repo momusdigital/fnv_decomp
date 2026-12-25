@@ -1,4 +1,4 @@
-// Source layout: ActorValueOwner. PC corrections are in generate_headers.py.
+// Source layout: ActorValueOwner.
 #ifndef FNV_ACTORVALUEOWNER_H
 #define FNV_ACTORVALUEOWNER_H
 

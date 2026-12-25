@@ -1,8 +1,7 @@
 #include "../../../../../../include/hkArrayBase.h"
 #include "../../../../../../include/hkArray.h"
 
-// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp
 
 #include "../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../include/hkMonitorStreamAnalyzer.h"
@@ -1057,7 +1056,7 @@ extern "C" int __cdecl hkString_strCmp(int a, unsigned int b);
 // src: HAVOK_LIB 0x00e0c690
 // pdb: findChildWithHint | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: mainNode, childName, childId
-static __declspec(noinline) unsigned char findChildWithHint(unsigned int mainNode, int* childName, FUN_00e0c690_owner* childId)
+static unsigned char findChildWithHint(unsigned int mainNode, int* childName, FUN_00e0c690_owner* childId)
 {
     unsigned int* pa = &mainNode;
     int idx = *childName;
@@ -1323,7 +1322,7 @@ int __cdecl hkString_strCmp(int a, int b);
 // src: HAVOK_LIB 0x00e0cbe0
 // pdb: hkFindNextChildByName | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: node, childName, oldChild
-static __declspec(noinline) int __cdecl hkFindNextChildByName(S_00e0cbe0_Owner* node, S_00e0cbe0_Entry* childName, int oldChild)
+static int __cdecl hkFindNextChildByName(S_00e0cbe0_Owner* node, S_00e0cbe0_Entry* childName, int oldChild)
 {
     int index;
     int* piValue = &oldChild;
@@ -1554,7 +1553,7 @@ extern unsigned int* volatile g_e0c1c0_out;
 
 // @fnv 0x00e0c1c0
 // src: HAVOK_LIB 0x00e0c1c0
-static __declspec(noinline) void drawDigit(unsigned int aiIndex, int stride, unsigned int* out)
+static void drawDigit(unsigned int aiIndex, int stride, unsigned int* out)
 {
     unsigned int* entry = (unsigned int*)((unsigned int* volatile*)DAT_011bdea0)[aiIndex];
     int stride4 = stride * 4;
@@ -1847,7 +1846,7 @@ struct NameArg
 // src: HAVOK_LIB 0x00e0cb80
 // pdb: hkFindChildByName | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: node, childName, searchAnyChild
-static __declspec(noinline) RecEntry* hkFindChildByName(RecBox* node, NameArg childName, bool searchAnyChild)
+static RecEntry* hkFindChildByName(RecBox* node, NameArg childName, bool searchAnyChild)
 {
     const char* n = childName.unk00;
     for (int i = 0; i < node->unk34; ++i)
@@ -1860,7 +1859,7 @@ static __declspec(noinline) RecEntry* hkFindChildByName(RecBox* node, NameArg ch
         return node->unk30[0];
     return 0;
 }
-volatile int g_in_name;
+int g_in_name;
 RecBox* volatile g_in_box;
 void* volatile g_out;
 void* volatile g_out2;
@@ -1896,7 +1895,7 @@ __forceinline FUN_00e0d000*& childAt(FUN_00e0d000* parent, int i)
 // src: HAVOK_LIB 0x00e0d100
 // pdb: createNewNode | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: parent, name, type, wantNodeReuse
-static __declspec(noinline) FUN_00e0d000* createNewNode(FUN_00e0d000* parent, NameArg name, IntArg type,
+static FUN_00e0d000* createNewNode(FUN_00e0d000* parent, NameArg name, IntArg type,
                                                        BoolArg wantNodeReuse)
 {
     const char* key = name.value;
@@ -2216,7 +2215,7 @@ struct SearchKey
 };
 int __cdecl hkString_strCmp(const char*, const char*);
 // src: HAVOK_LIB 0x00e0cb80
-static __declspec(noinline) TimerObj* hkFindChildByName(TimerObj* node, SearchKey childName, S_Flag searchAnyChild)
+static TimerObj* hkFindChildByName(TimerObj* node, SearchKey childName, S_Flag searchAnyChild)
 {
     for (int i = 0; i < node->m_children.m_iElementCount; ++i)
     {
@@ -2302,7 +2301,7 @@ void __cdecl hkBuildSizePerName(void* node, TypeMap* map);
 int __cdecl hkCompareInfosBySize(const TypeItem*, const TypeItem*);
 void __cdecl hkAlgorithm_quickSortRecursive_hkMonitorStreamAnalyzerPrintByTypeInfo_bool_cdecl_hkMonitorStreamAnalyzerPrintByTypeInfo_const_hkMonitorStreamAnalyzerPrintByTypeInfo_const(TypeItem** data, int lo, int hi, int(__cdecl* compare)(const TypeItem*, const TypeItem*));
 // src: HAVOK_LIB 0x00e0fc50
-static __declspec(noinline) void printStatisticsByType(void* outstream, void* rootNode, float maxImportance)
+static void printStatisticsByType(void* outstream, void* rootNode, float maxImportance)
 {
     TypeMap map;
     S_Flag flag;
@@ -3344,7 +3343,7 @@ void __cdecl hkBuildSizePerName(FUN_00e0d000*, ReportMap*);
 // pdb: printStatisticsByType | hkMonitorStreamAnalyzer.obj | retail, upstream name already matches, high
 // pdb params: outstream, rootNode, maxImportance
 // pdb locals: stats, map
-static __declspec(noinline) void printStatisticsByType(FUN_00e0d000* outstream, float threshold, void* maxImportance)
+static void printStatisticsByType(FUN_00e0d000* outstream, float threshold, void* maxImportance)
 {
     ReportArray nodes;
     {
@@ -3648,7 +3647,7 @@ struct NodeInitializer
 };
 
 // src: HAVOK_LIB 0x00e0cb80
-static __declspec(noinline) FUN_00e0d000* hkFindChildByName(FUN_00e0d000* node, const char* childName, S_Flag searchAnyChild)
+static FUN_00e0d000* hkFindChildByName(FUN_00e0d000* node, const char* childName, S_Flag searchAnyChild)
 {
     for (int n = 0; n < node->childCount; ++n)
     {
@@ -3837,7 +3836,7 @@ static __forceinline void S00e0e4e0_push(S00e0e4e0_PArrLocalForm* out, void* v)
 static void outputStatsForFrame(float root, float startTime, int timeInc, S00e0e4e0_Node* maxFrames, int timerNodesAtTicks, S00e0e4e0_PArrLocalForm* absoluteTimeIndex);
 
 // src: HAVOK_LIB 0x00e0da00
-static __declspec(noinline) int getNodeSampledAtTick(int row, int frameIndex, const S00e0e4e0_NodeArr& tick, int height, float maxX,
+static int getNodeSampledAtTick(int row, int frameIndex, const S00e0e4e0_NodeArr& tick, int height, float maxX,
                                              float frameTime, S00e0e4e0_Info* absoluteFrameStartTimes)
 {
     float step = maxX / height;
@@ -3927,7 +3926,7 @@ struct BoolArg
     }
 };
 // src: HAVOK_LIB 0x00e0d100
-static __declspec(noinline) __declspec(nothrow) FUN_00e0d000* createNewNode(FUN_00e0d000* parent, const char* name,
+static __declspec(nothrow) FUN_00e0d000* createNewNode(FUN_00e0d000* parent, const char* name,
                                                                            hkMonitorStreamAnalyzer::Node::NodeType type, BoolArg wantNodeReuse)
 {
     const char* const* pn = &name;

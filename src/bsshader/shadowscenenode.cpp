@@ -1164,8 +1164,8 @@ void __fastcall ShadowSceneLight_SetCastShadow(ShadowSceneLight* light, int, boo
 namespace fnv_00b9dda0 {
 extern "C"
 {
-    __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-    __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+    __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+    __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 }
 
 extern const NiRTTI g_011f5ec4_arg1;
@@ -4494,7 +4494,7 @@ void* AllocObject(unsigned int uiSize);
 template <class T> class SSPointerList
 {
   public:
-    __declspec(noinline) void AddTail(const T& element)
+    void AddTail(const T& element)
     {
         NiTListItem<T>* pkNode = new NiTListItem<T>;
         pkNode->m_element = element;
@@ -4994,7 +4994,7 @@ class List_b9fcc0
 
     RefPtr_b9fcc0 FUN_00b9fcc0(const FirstOwner& r);
 
-    __declspec(noinline) RefPtr_b9fcc0 FUN_00b9efa0(void*& p);
+    RefPtr_b9fcc0 FUN_00b9efa0(void*& p);
     RefPtr_b9fcc0 PopFront();
     RefPtr_b9fcc0 PopBack();
     void ReleaseRefCountedNode(Node* node);
@@ -5363,13 +5363,13 @@ extern int __cdecl Object_ComputeValue_00b5a980(int*, int*);
 class ShadowSceneUpdater : public ShadowSceneNode
 {
   public:
-    __declspec(noinline) void RemoveLightFromNode(RefPtr_b9fcc0&, void*&);
+    void RemoveLightFromNode(RefPtr_b9fcc0&, void*&);
     void FUN_00b5d270(ShadowSceneLight*);
     unsigned int NiNode_OnVisible(void*);
     unsigned int ShadowSceneNode_PreOnVisible(ParamObj*);
 };
 void __fastcall UpdateSceneLight(ShadowSceneLight*, int, void*);
-__declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& p)
+RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& p)
 {
     Node* node = static_cast<Node*>(p);
     if (node == m_pFirstNode)
@@ -5395,7 +5395,7 @@ __declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& p)
     return item;
 }
 
-__declspec(noinline) void ShadowSceneUpdater::RemoveLightFromNode(RefPtr_b9fcc0& value, void*& position)
+void ShadowSceneUpdater::RemoveLightFromNode(RefPtr_b9fcc0& value, void*& position)
 {
     LightContext* context = reinterpret_cast<LightContext*>(reinterpret_cast<int>(pBSPortalGraph));
     ShadowSceneLight* item = value;
@@ -7110,7 +7110,7 @@ extern BlendDirection DAT_011f99c8[100];
 class ShadowSceneBlender : public ShadowSceneNode
 {
   public:
-    __declspec(noinline) ShadowSceneLight* GetListItemAt(unsigned int);
+    ShadowSceneLight* GetListItemAt(unsigned int);
     unsigned ShadowSceneNode_GetAverageLightPos(const NiPoint3&, const NiPoint3&, NiPoint3&);
 };
 __declspec(noinline) ShadowSceneLight* ShadowSceneBlender::GetListItemAt(unsigned index)

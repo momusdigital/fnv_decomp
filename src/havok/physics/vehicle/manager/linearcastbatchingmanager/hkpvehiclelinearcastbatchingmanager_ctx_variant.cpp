@@ -1,8 +1,7 @@
 
-// hkpvehiclelinearcastbatchingmanager_ctx_variant.cpp: context variant of src/havok/physics/vehicle/manager/linearcastbatchingmanager/hkpvehiclelinearcastbatchingmanager.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/havok/physics/vehicle/manager/linearcastbatchingmanager/hkpvehiclelinearcastbatchingmanager.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
-// src/havok/physics/vehicle/manager/linearcastbatchingmanager/hkpvehiclelinearcastbatchingmanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/manager/linearcastbatchingmanager/hkpvehiclelinearcastbatchingmanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/manager/linearcastbatchingmanager/hkpvehiclelinearcastbatchingmanager.cpp
 #include "havok/hkpVehicleLinearCastBatchingManager.h"
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
@@ -48,7 +47,6 @@ struct FUN_00e42fe0_impl
 
     int __thiscall GetTotalVehicleCount();
 };
-extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -147,7 +145,6 @@ static __forceinline void S00e43320_timerB(const char *name, volatile DWORD &tic
 	if (reinterpret_cast<char*>(pRec) < pBuf->m_capacityMinus16.m_storage)
 	{
 		pRec->m_commandAndMonitor = name;
-		_ReadWriteBarrier();
 		tick = (DWORD)__rdtsc();
 		pRec->m_time0 = tick;
 		pBuf->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
@@ -160,7 +157,6 @@ static __forceinline void S00e43320_timer(const char *name)
 	if (reinterpret_cast<char*>(pRec) < pBuf->m_capacityMinus16.m_storage)
 	{
 		pRec->m_commandAndMonitor = name;
-		_ReadWriteBarrier();
 		volatile DWORD tick = (DWORD)__rdtsc();
 		pRec->m_time0 = tick;
 		pBuf->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
@@ -190,7 +186,6 @@ struct S00e43320_Mgr
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern float DAT_0104da4c;
 extern float DAT_01013ea4;
 

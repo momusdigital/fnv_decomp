@@ -1,4 +1,3 @@
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include <xmmintrin.h>
 struct __declspec(align(16)) FUN_00d72030_cls

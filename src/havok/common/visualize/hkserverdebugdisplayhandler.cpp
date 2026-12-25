@@ -1,7 +1,6 @@
 #include "../../../../include/hkArray.h"
 
-// src/havok/common/visualize/hkserverdebugdisplayhandler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkserverdebugdisplayhandler.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkserverdebugdisplayhandler.cpp
 
 #define FNV_VEC4_SIMD
 #include "../../../../include/Vec4.h"
@@ -202,7 +201,7 @@ typedef hkArray<const char*> DD9D70StringArray;
 // src: HAVOK_LIB 0x00dd9d70
 // pdb: _getGeometryByteSize | hkServerDebugDisplayHandler.obj | retail, upstream name already matches, high
 // pdb params: geometries
-static __declspec(noinline) int _getGeometryByteSize(const DD9D70StringArray& geometries)
+static int _getGeometryByteSize(const DD9D70StringArray& geometries)
 {
     int size = 4;
     for (int i = 0; i < geometries.m_iElementCount; i++)

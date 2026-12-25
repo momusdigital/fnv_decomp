@@ -1,11 +1,8 @@
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit defines its own form
 
-// src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp
 #include "../../../../../../../include/hkSimdReal.h"
 #include "../../../../../../../include/hkVector4.h"
 
@@ -383,7 +380,7 @@ static __forceinline __m128 Dot3_3vs3(const __m128& a0, const __m128& b0, const 
 // pdb note: debug build links it to hkGskManifold_convertFacePoint
 // pdb params: work, feature, out
 // pdb locals: dots
-static __declspec(noinline) int Object_ProcessAndReturnValue_00dad720(S_00dad720_Rec* rec, S_00dad720_Vec* vecs, S_00dad720_Out* out)
+static int Object_ProcessAndReturnValue_00dad720(S_00dad720_Rec* rec, S_00dad720_Vec* vecs, S_00dad720_Out* out)
 {
     const __m128& pa = *(__m128*)((char*)vecs + rec->m_kPointA);
     const __m128& pb = *(__m128*)((char*)vecs + rec->m_kPointB);
@@ -414,10 +411,10 @@ static __declspec(noinline) int Object_ProcessAndReturnValue_00dad720(S_00dad720
     }
     return 1;
 }
-volatile int g_rec;
-volatile int g_vecs;
+int g_rec;
+int g_vecs;
 extern volatile int g_out;
-volatile int g_res;
+int g_res;
 void CallTarget_dad720()
 {
     S_00dad720_Out* o = (S_00dad720_Out*)g_out;
@@ -506,7 +503,7 @@ struct TriangleClosestPointInfo
 // pdb note: debug build links it to hkGskManifold_convertEdgeEdge
 // pdb params: work, feature, out
 // pdb locals: dots
-static __declspec(noinline) int Object_ProcessAndReturnValue_00dad860(const MeshVertexBasisData& work, const AlignedPairData& point,
+static int Object_ProcessAndReturnValue_00dad860(const MeshVertexBasisData& work, const AlignedPairData& point,
                                              TriangleClosestPointInfo& out)
 {
     const hkVector4& a0 = work.getVertexA(point.m_vert0);
@@ -618,7 +615,6 @@ void __fastcall hkGskManifold_garbageCollect(int unused, S_00dae220_Set* set)
     }
 }
 
-extern "C" void _ReadWriteBarrier(void);
 
 struct ContactManifold
 {
@@ -771,7 +767,6 @@ int hkGskManifold_addPoint(ContactManifold* manifold, void* bodyA, void* bodyB, 
             }
             vertices[index] = vertex;
             ++manifold->unk0;
-            _ReadWriteBarrier();
             selected += 0x10;
         }
     foundA:
@@ -815,7 +810,7 @@ int hkGskManifold_addPoint(ContactManifold* manifold, void* bodyA, void* bodyB, 
 
 // Compact the shared vertex table and re-encode every contact's offsets.
 // src: COMMUNITY 0x00dae220
-static __declspec(noinline) void __fastcall hkGskManifold_garbageCollect(int, ContactManifold* set)
+static void __fastcall hkGskManifold_garbageCollect(int, ContactManifold* set)
 {
     __declspec(align(16)) unsigned int usedWords[4];
     _mm_store_ps(reinterpret_cast<float*>(usedWords), _mm_setzero_ps());

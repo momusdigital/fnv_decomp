@@ -1,4 +1,3 @@
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 float __cdecl atan2_004b5570(float, float);
 

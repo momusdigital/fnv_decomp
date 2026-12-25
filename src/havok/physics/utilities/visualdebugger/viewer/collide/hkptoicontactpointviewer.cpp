@@ -1,6 +1,5 @@
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkptoicontactpointviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkptoicontactpointviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkptoicontactpointviewer.cpp
 
 #include "../../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../../include/hkMemoryRouter.h"
@@ -531,7 +530,7 @@ __forceinline LocalM128 splat(float s) {
 // pdb: hkToiContactPointViewer_displayArrow | hkpToiContactPointViewer.obj | retail, upstream name already matches, high
 // pdb params: handler, from, dir, color, id, tag
 // pdb locals: p1, p0, to, ort
-static __declspec(noinline) void hkToiContactPointViewer_displayArrow(Handler* handler, hkVector4* from, hkVector4* dir, int color, int id, int tag) {
+static void hkToiContactPointViewer_displayArrow(Handler* handler, hkVector4* from, hkVector4* dir, int color, int id, int tag) {
     float lenSq;
 
     _mm_store_ss(&lenSq, lengthSquared3(dir->v));

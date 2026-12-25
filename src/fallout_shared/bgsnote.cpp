@@ -37,7 +37,6 @@ template <class T> struct BGSNoteReference
 };
 bool __cdecl IsChunkTypeIcon(int);
 extern "C" void* __cdecl _alloca(size_t);
-#pragma intrinsic(_alloca)
 
 // @fnv 0x005e8240
 void BGSNote::ResetFormData()

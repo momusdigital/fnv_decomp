@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/MagicTarget.h
-// Source layout: MagicTarget. PC corrections are in generate_headers.py.
+// Source layout: MagicTarget.
 #ifndef FNV_MAGICTARGET_H
 #define FNV_MAGICTARGET_H
 

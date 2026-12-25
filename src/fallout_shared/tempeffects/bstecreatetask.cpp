@@ -1,7 +1,6 @@
 #include "../../../include/NiTask.h"
 
-// src/fallout_shared/tempeffects/bstecreatetask.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/tempeffects/bstecreatetask.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/tempeffects/bstecreatetask.cpp
 
 extern char const* const g_011d6a18_arg1;
 

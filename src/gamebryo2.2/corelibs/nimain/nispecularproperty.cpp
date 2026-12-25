@@ -3,8 +3,7 @@
 #include "../../../../include/NiSpecularProperty.h"
 #include "../../../../include/NiCullingProperty.h"
 
-// src/gamebryo2.2/corelibs/nimain/nispecularproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nispecularproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nispecularproperty.cpp
 
 extern int DAT_010a02e4;
 inline NiSpecularProperty::NiSpecularProperty() throw()
@@ -61,9 +60,9 @@ void __fastcall NiSpecularProperty_GetViewerStrings(NiSpecularProperty* property
 
     unsigned char ucSpecFlag = (unsigned char)property->m_uFlags;
     ucSpecFlag &= 1;
-    *(volatile unsigned char*)&item = ucSpecFlag;
-    unsigned int result = NiGetViewerString("m_bSpec", *(volatile unsigned int*)&item);
-    *(volatile unsigned int*)&item = result;
+    *(unsigned char*)&item = ucSpecFlag;
+    unsigned int result = NiGetViewerString("m_bSpec", *(unsigned int*)&item);
+    *(unsigned int*)&item = result;
 
     count = list->m_0a;
     if (count >= list->m_08)

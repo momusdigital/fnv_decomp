@@ -1,4 +1,3 @@
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 void __cdecl NiGlobalStringTable_DecRefCount(void*);
 void __cdecl NiGlobalStringTable_IncRefCount(int const&);

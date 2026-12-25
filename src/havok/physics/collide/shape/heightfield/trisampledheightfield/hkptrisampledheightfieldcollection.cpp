@@ -1,6 +1,5 @@
 
-// src/havok/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldcollection.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldcollection.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldcollection.cpp
 
 // Keep the unit's minimal SIMD type: the CRT's additional byte arrays change /GS code generation.
 #define _INCLUDED_MM2
@@ -207,7 +206,7 @@ struct FUN_00d26700
     int m_1c;
     volatile float m_f;  // +0x20
     volatile int m_uiX;  // +0x24
-    volatile int m_uiY;  // +0x28
+    int m_uiY;  // +0x28
     volatile int m_uiZ;  // +0x2c
     LocalM128 m_v;          // +0x30
 

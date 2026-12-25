@@ -58,8 +58,7 @@ public:
     static bool IsSaveLoadActive();
 };
 
-// src/fallout/interface/menus/computersmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/computersmenu.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/computersmenu.cpp
 
 
 // Stores apTile into the tile slot at index aiID when aiID is in [0, 0x10).
@@ -571,7 +570,7 @@ unsigned int __cdecl gm_GetTickCount();
 // Keep local statics linkable for rebinding while retaining the original out-of-line code.
 // @fnv 0x007585a0
 // pdb: ComputersMenu::FlashCursor | ComputersMenu.obj | debug, call graph, high
-__declspec(noinline) inline void ComputersMenu::UpdateBlink()
+inline void ComputersMenu::UpdateBlink()
 {
     static unsigned int nextTick = 0;
     static float interval = tile40->FUN_00a011b0(GetTileValueID("_blink_interval", -1));
@@ -2105,7 +2104,7 @@ Tile* __cdecl Tile_GetTileByName(Tile* apTarget, const char* apName);
 // @fnv 0x0075abd0
 // pdb: ListBox<TERMINAL_MENU_ITEM *>::UpdateHighlightBoxPos | ComputersMenu.obj | retail, call graph, high
 // pdb locals: phighlightY, pselectedHeight, hlBox, tmp
-__declspec(dllexport) __declspec(noinline) inline void HighlightList_computersmenu::UpdateHighlight()
+__declspec(dllexport) inline void HighlightList_computersmenu::UpdateHighlight()
 {
     static const char* highlightY = Tile_AddUserTrait("_highlight_y", -1);
     static const char* selectedHeight = Tile_AddUserTrait("_selected_height", -1);

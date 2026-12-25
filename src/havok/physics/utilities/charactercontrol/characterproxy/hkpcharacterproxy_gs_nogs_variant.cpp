@@ -3,12 +3,9 @@
 #include "../../../../../../include/hkpCdPointCollector.h"
 
 
-// src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy_gs_nogs_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp
 struct FUN_00cad480_Class
 {
     void __thiscall hkpCharacterProxy_fireContactAdded(void* point);
@@ -139,7 +136,7 @@ struct FUN_00cad6f0_class
     int unk78;
     int unk7c;
     void** items;
-    volatile int itemCount;
+    int itemCount;
     void __thiscall RemoveItem(void* item);
 };
 struct FUN_00cade20_Class
@@ -323,8 +320,8 @@ struct FUN_00cacf10_cls
 };
 struct ArgminState
 {
-    volatile float best;
-    volatile int idx;
+    float best;
+    int idx;
 };
 // Stand-in model for the object whose method RemoveTarget is being rebuilt.
 // Layout is taken from the original disassembly, not from the pack's unit file.
@@ -402,7 +399,7 @@ struct BhkProxy
     int unk7c;
     int unk80;
     BhkTarget** m_ids;
-    volatile int m_idcount;
+    int m_idcount;
 
     void RemoveTarget(BhkTarget* entity);
 };

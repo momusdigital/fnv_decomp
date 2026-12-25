@@ -48,8 +48,7 @@ extern "C" void _ReadWriteBarrier(void);
 inline void hkVector4::operator=(const hkVector4& v) { m_vComponents = v.m_vComponents; }
 inline hkVector4::hkVector4(const hkVector4& v) { m_vComponents = v.m_vComponents; }
 
-// src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp
 
 struct S_00d0c6d0_Body {
     int unk0;
@@ -2668,7 +2667,7 @@ struct ThisFull {
     void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(BodyL*, void*);
 };
 
-union StepArg { Param* step; volatile unsigned int tick; };
+union StepArg { Param* step; unsigned int tick; };
 // Calls vcall8 on queued elements, stores the step parameters in the context, then loops items calling FUN_00d0d3f0, then FUN_00d0d8b0 and FUN_00d01650.
 // @fnv 0x00d0ef40
 // src: HAVOK_LIB 0x00d0ef40
@@ -2676,7 +2675,7 @@ union StepArg { Param* step; volatile unsigned int tick; };
 // pdb params: stepInfoIn
 void __fastcall hkpContinuousSimulation_collideInternal(ThisFull* th, void* edx_unused, StepArg arg)
 {
-    volatile unsigned int tA;
+    unsigned int tA;
     TickWrite<0>(DAT_010cc64c, tA);
     if (th->m_28 != 0) {
         for (int i = th->m_34 - 1; i >= 0; --i) {
@@ -4650,7 +4649,7 @@ void __stdcall hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(Sourc
 
     if (exportFinished) {
         Trace((unsigned char*)&DAT_010cd3d8);
-        volatile unsigned char* flag=(volatile unsigned char*)exportFinished;
+        volatile unsigned char* flag=(unsigned char*)exportFinished;
         while (*flag!=1 && *flag!=2) {}
         Trace((unsigned char*)&DAT_010c41f8);
     }
@@ -4745,7 +4744,6 @@ static __forceinline void WriteClock(const char* name) {
     if (s->m_kRayEnd < s->m_capacityEnd) {
         TimerCommandD0* h = (TimerCommandD0*)s->m_kRayEnd;
         h->m_name = name;
-        _ReadWriteBarrier();
         unsigned int ticks;
         __asm {
             rdtsc
@@ -4879,8 +4877,8 @@ public:
     __forceinline T* expandByUnchecked(int n) {int old=size;size=old+n;return data+old;}
     __forceinline void removeAt(int i) {--size;if(size!=i)copyOne(data+i,data+size);}
     __declspec(nothrow) void splice(Alloc&,int,int,const T*,int);
-    __declspec(noinline) __declspec(nothrow) void Search(Alloc&,int,const T*,int) throw();
-    __declspec(noinline) __declspec(nothrow) void CallWithFlag(Alloc&,int,const T&) throw();
+    __declspec(nothrow) void Search(Alloc&,int,const T*,int) throw();
+    __declspec(nothrow) void CallWithFlag(Alloc&,int,const T&) throw();
 
 };
 template<class T> __declspec(nothrow) void ListBase<T>::splice(Alloc& a,int at,int erased,const T* source,int n) {
@@ -5084,7 +5082,7 @@ __forceinline void restoreState(hkMotionState* m) {
     LocalM128 z=_mm_mul_ps(_mm_shuffle_ps(center,center,0xaa),m->m_transform.m_row2);
     m->m_transform.m_row3=_mm_sub_ps(m->m_kSweptTransform.m_vCenterOfMass1.m_vComponents,_mm_add_ps(_mm_add_ps(y,x),z));
 }
-__declspec(noinline) __declspec(nothrow) void PartitionMotionPairs(List<SchemaRecord>& a,int& cursor,int n) throw() {
+__declspec(nothrow) void PartitionMotionPairs(List<SchemaRecord>& a,int& cursor,int n) throw() {
     for(int i=a.GetLogicalSize()-n;i<a.GetLogicalSize();++i) {
         Constraint* c=a[i].m_pHavokConstraint;
         if(c->getEntityA()->isFixedOrKeyframed() || c->getEntityB()->isFixedOrKeyframed()) {
@@ -5094,7 +5092,7 @@ __declspec(noinline) __declspec(nothrow) void PartitionMotionPairs(List<SchemaRe
     }
 }
 // src: HAVOK_LIB 0x00d0c6d0
-__declspec(noinline) __declspec(nothrow) void hkLs_toiActivateConstraintsLinkingActivatedEntities(List<SchemaRecord>& constraintStatus,int& firstNonActiveConstraintStatus,StateTable& entityState) throw() {
+__declspec(nothrow) void hkLs_toiActivateConstraintsLinkingActivatedEntities(List<SchemaRecord>& constraintStatus,int& firstNonActiveConstraintStatus,StateTable& entityState) throw() {
     for(int i=firstNonActiveConstraintStatus;i<constraintStatus.GetLogicalSize();++i) {
         Constraint* c=constraintStatus[i].m_pHavokConstraint;
         if(entityState[c->getEntityA()->m_usStorageIndex]==16 && entityState[c->getEntityB()->m_usStorageIndex]==16) {
@@ -5130,7 +5128,7 @@ struct SolveRecord { SolveConstraint* constraint; void* schema; float depth; };
 struct SolveViolation { SolveConstraint* constraint; const SolvePoint* point; const void* properties; };
 extern "C" __declspec(nothrow) int __cdecl hkVector4_ProcessEntries_00d9f6f0(void*,void*,void*,int,float*) throw();
 extern "C" __declspec(nothrow) int __cdecl hkLs_areVelocitiesOk(float,SolveRecord*,float*,int,void*) throw();
-__declspec(noinline) __declspec(nothrow) BoolFlag hkLs_toiCheckFinalValidityOfCriticalConstraints(Resources& originalResources,const List<SchemaRecord>& originalRecords,ProcessInput& scene,List<Violation>* originalViolations) // src: XBOX_RETAIL_PDB 0x00d0ceb0
+__declspec(nothrow) BoolFlag hkLs_toiCheckFinalValidityOfCriticalConstraints(Resources& originalResources,const List<SchemaRecord>& originalRecords,ProcessInput& scene,List<Violation>* originalViolations) // src: XBOX_RETAIL_PDB 0x00d0ceb0
 {
     void* world=&originalResources;
     void* matrices=const_cast<List<SchemaRecord>*>(&originalRecords);
@@ -6090,7 +6088,7 @@ void __cdecl integrateSolveBodies(BigObj&,Times&,const void*,Owner*const*,int);
 void __cdecl restoreSolveTransforms(Island*,SolverFlagView&,SolverState&);
 
 // src: XBOX_PDB 0x00d0f300
-__declspec(noinline) int __cdecl hkLs_localizedSolveToi(const EventQuery& toiResources,SolverState& solverResources,Entry70& event,PhaseObj& toiResourceMgr,Arg0* world,PtrArr& activeEntities,SolverFlagView& entityState,float rotateNormal)
+int __cdecl hkLs_localizedSolveToi(const EventQuery& toiResources,SolverState& solverResources,Entry70& event,PhaseObj& toiResourceMgr,Arg0* world,PtrArr& activeEntities,SolverFlagView& entityState,float rotateNormal)
 {
     SolverFlagView flags(entityState.begin(),0);
     SolveStateView& resources=(SolveStateView&)solverResources;

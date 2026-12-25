@@ -1,10 +1,7 @@
 
-// src/havok/animation/ragdoll/utils/hkaragdollutils_gs_nogs_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/animation/ragdoll/utils/hkaragdollutils.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/ragdoll/utils/hkaragdollutils_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp
 #include <new>
 
 #include "../../../../../include/hkErrStream.h"
@@ -167,7 +164,7 @@ struct Owner390
 // pdb: _accessConstraintPivotB | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: constraint
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) void* _accessConstraintPivotB(Owner390* constraint)
+static void* _accessConstraintPivotB(Owner390* constraint)
 {
     Constraint390* data = constraint->data;
     switch (data->GetType())

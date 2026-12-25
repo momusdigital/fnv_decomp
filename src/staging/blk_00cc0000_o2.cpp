@@ -442,8 +442,7 @@ inline void* MemoryManager::Allocate(unsigned int size)
     return reinterpret_cast<MemoryManagerAllocHelper*>(this)->Allocate(size);
 }
 
-// src/staging/blk_00cc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00cc0000_o2.cpp: functions whose original source file is not known yet
 
 void __fastcall ReleaseOstreamOwner(hkReferencedObject* owner);
 extern "C" void* DAT_010c9314;
@@ -3233,7 +3232,7 @@ class NodeA_cls : public NodeRoot_cls {
 public:
     int unk04;
     int unk08;
-    volatile int m_0c;
+    int m_0c;
     NodeA_cls() : NodeRoot_cls() {
         m_0c = 0;
         g_ctorCount1 += 1;
@@ -3431,18 +3430,18 @@ extern float DAT_01013974;
 extern float DAT_0101e2bc;
 
 struct FUN_00cc2f40_cls {
-    volatile unsigned int m_00;
-    volatile unsigned int m_04;
-    volatile unsigned int m_08;
+    unsigned int m_00;
+    unsigned int m_04;
+    unsigned int m_08;
     unsigned int unk0C;
     volatile float m_10;
-    volatile float m_14;
-    volatile float m_18;
-    volatile float m_1c;
-    volatile float m_20;
-    volatile float m_24;
-    volatile float m_28;
-    volatile float m_2c;
+    float m_14;
+    float m_18;
+    float m_1c;
+    float m_20;
+    float m_24;
+    float m_28;
+    float m_2c;
     float m_30;
     float m_34;
     float m_38;
@@ -5026,7 +5025,7 @@ class NodeA_cls : public NodeRoot_cls {
 public:
     int unk04;
     int unk08;
-    volatile int m_0c;
+    int m_0c;
     NodeA_cls() : NodeRoot_cls() {
         m_0c = 0;
         g_ctorCount1 += 1;
@@ -5255,9 +5254,9 @@ FUN_00cc4500_cls* FUN_00cc4500_cls::hkAngularDashpotActionCinfo_hkAngularDashpot
     m_04 = 0;
     m_08 = 0;
     *(volatile float*)&m_10 = zero;
-    *(volatile float*)&m_14 = zero;
-    *(volatile float*)&m_18 = zero;
-    *(volatile float*)&m_1c = zero;
+    *(float*)&m_14 = zero;
+    *(float*)&m_18 = zero;
+    *(float*)&m_1c = zero;
     m_20 = DAT_0101e2bc;
     m_24 = DAT_01013ea4;
     m_10 = DAT_012683b0;
@@ -8587,10 +8586,10 @@ struct FUN_00ccabf0_Param {
 };
 
 struct FUN_00ccabf0_Data {
-    volatile unsigned int unk00;
-    volatile unsigned int unk04;
-    volatile unsigned int unk08;
-    volatile unsigned int unk0c;
+    unsigned int unk00;
+    unsigned int unk04;
+    unsigned int unk08;
+    unsigned int unk0c;
     volatile unsigned int unk10;
     volatile unsigned int unk14;
     volatile unsigned int unk18;
@@ -9285,10 +9284,10 @@ void CCB350Object::bhkPlaneShape_LoadBinary(NiStream* arStream)
 }
 
 struct FUN_00ccb3e0_Data {
-    volatile unsigned int unk00;
-    volatile unsigned int unk04;
-    volatile unsigned int unk08;
-    volatile unsigned int unk0C;
+    unsigned int unk00;
+    unsigned int unk04;
+    unsigned int unk08;
+    unsigned int unk0C;
     volatile unsigned int unk10;
     volatile unsigned int unk14;
     volatile unsigned int unk18;
@@ -10429,7 +10428,7 @@ struct FNVRefVTable {
 };
 struct FNVRefObj {
     FNVRefVTable* m_ppVirtualMethodTable;
-    volatile long m_refcount;
+    long m_refcount;
 };
 struct FNVHolder {
     void* m_ppVirtualMethodTable;
@@ -10678,7 +10677,7 @@ void FUN_00ccd1d0_cls::bhkCylinderShape_CopyCinfo(void* arInfo) {
     }
     ((bhkLimitedHingeVector_blk_00cc0000_o2*)(o + 0x20))->SetQuaternionComponentsFromVector((const float*)b);
 
-    volatile float r;
+    float r;
     if (this != 0 && m_pInner != 0) {
         r = m_pInner->FUN_00d571a0();
     } else {
@@ -11164,9 +11163,9 @@ struct TransformRecord {
     float m_translationY;
     float m_translationZ;
     float m_translationW;
-    volatile float m_rotationW;
-    volatile float m_rotationX;
-    volatile float m_rotationY;
+    float m_rotationW;
+    float m_rotationX;
+    float m_rotationY;
     volatile float m_rotationZ;
     float m_other;
 };
@@ -12224,7 +12223,7 @@ extern __declspec(thread) int gThreadAllocState;
 struct ManagedReference {
     virtual void unused();
     virtual void destroy();
-    volatile long references;
+    long references;
 };
 struct ResourceRecord {
     void* unk00;
@@ -14044,7 +14043,7 @@ void __fastcall SetLocalPose(hkaPose* pose, int, void** p) {
         pose->m_pBoneFlags[i] = 2;
     }
     pose->m_bPoseInitialized = true;
-    *(volatile unsigned char*)&pose->m_bPoseFlag.m_cBooleanValue = 0;
+    *(unsigned char*)&pose->m_bPoseFlag.m_cBooleanValue = 0;
 }
 
 
@@ -14063,7 +14062,7 @@ void __fastcall SetModelPose(hkaPose* pose, int, int* p)
             ++i;
         } while (i < count);
     }
-    *(volatile unsigned char*)&pose->m_bPoseInitialized.m_cBooleanValue = zero;
+    *(unsigned char*)&pose->m_bPoseInitialized.m_cBooleanValue = zero;
     *(volatile unsigned char*)&pose->m_bPoseFlag.m_cBooleanValue = 1;
 }
 
@@ -14204,17 +14203,17 @@ void SolverBuffers::InitBuffers(int mode, int unused, int arg)
 }
 
 struct FUN_00cdb2a0_cls {
-    volatile unsigned int m_i00;
-    volatile unsigned int m_i04;
-    volatile unsigned int m_i08;
-    volatile unsigned int m_i0c;
+    unsigned int m_i00;
+    unsigned int m_i04;
+    unsigned int m_i08;
+    unsigned int m_i0c;
     volatile unsigned int m_i10;
-    volatile unsigned int m_i14;
-    volatile unsigned int m_i18;
+    unsigned int m_i14;
+    unsigned int m_i18;
     volatile unsigned int m_i1c;
-    volatile unsigned int m_i20;
-    volatile unsigned int m_i24;
-    volatile unsigned int m_i28;
+    unsigned int m_i20;
+    unsigned int m_i24;
+    unsigned int m_i28;
     volatile unsigned int m_i2c;
     volatile unsigned int m_i30;
     volatile unsigned int m_i34;
@@ -18264,12 +18263,12 @@ void __cdecl bhkExtraData_ProcessClone(void)
 struct RefObjC {
     virtual ~RefObjC();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 
-template <class T, class TAlloc> inline __declspec(noinline) void NiTLargeArray<T, TAlloc>::SetAt(unsigned int uiIndex, const T& element)
+template <class T, class TAlloc> inline void NiTLargeArray<T, TAlloc>::SetAt(unsigned int uiIndex, const T& element)
 {
         if (uiIndex >= m_uiSize) {
             m_uiSize = uiIndex + 1;
@@ -19366,7 +19365,7 @@ struct S_00cc5b90_Node
 };
 struct S_00cc5b90_Scope
 {
-    volatile int savedState;
+    int savedState;
     S_00cc5b90_Scope()
     {
         int* currentState = reinterpret_cast<int*>(
@@ -19796,7 +19795,7 @@ struct T { char pad[0x20]; unsigned short m_20; };
 // pdb: getAnyNonFixedIsland | hkpWorldAgentUtil.obj | debug, upstream name already matches, high
 // pdb params: islandA, islandB
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) T* getAnyNonFixedIsland(T* islandA, T* islandB)
+static T* getAnyNonFixedIsland(T* islandA, T* islandB)
 {
     T* r = islandA;
     if (islandA->m_20 == 0xffff && islandB->m_20 != 0xffff)
@@ -21887,301 +21886,301 @@ extern float DAT_0104da48;
 
 struct CdfSubObject
 {
-    volatile unsigned char m_00;
+    unsigned char m_00;
     void FindFloatTableIndex(float* value);
 };
 
 class CdfObject
 {
 public:
-    volatile unsigned short m_00; // +0x0
-    volatile unsigned char unk02; // +0x2
-    volatile unsigned char unk03; // +0x3
-    volatile unsigned char unk04; // +0x4
-    volatile unsigned char unk05; // +0x5
-    volatile unsigned char unk06; // +0x6
-    volatile unsigned char unk07; // +0x7
-    volatile unsigned char unk08; // +0x8
-    volatile unsigned char unk09; // +0x9
-    volatile unsigned char unk0a; // +0xa
-    volatile unsigned char unk0b; // +0xb
-    volatile unsigned char unk0c; // +0xc
-    volatile unsigned char unk0d; // +0xd
-    volatile unsigned char unk0e; // +0xe
-    volatile unsigned char unk0f; // +0xf
-    volatile unsigned char unk10; // +0x10
-    volatile unsigned char unk11; // +0x11
-    volatile unsigned char unk12; // +0x12
-    volatile unsigned char unk13; // +0x13
-    volatile unsigned char unk14; // +0x14
-    volatile unsigned char unk15; // +0x15
-    volatile unsigned char unk16; // +0x16
-    volatile unsigned char unk17; // +0x17
-    volatile unsigned char unk18; // +0x18
-    volatile unsigned char unk19; // +0x19
-    volatile unsigned char unk1a; // +0x1a
-    volatile unsigned char unk1b; // +0x1b
-    volatile unsigned char unk1c; // +0x1c
-    volatile unsigned char unk1d; // +0x1d
-    volatile unsigned char unk1e; // +0x1e
-    volatile unsigned char unk1f; // +0x1f
-    volatile unsigned char unk20; // +0x20
-    volatile unsigned char unk21; // +0x21
-    volatile unsigned char unk22; // +0x22
-    volatile unsigned char unk23; // +0x23
-    volatile unsigned char unk24; // +0x24
-    volatile unsigned char unk25; // +0x25
-    volatile unsigned char unk26; // +0x26
-    volatile unsigned char unk27; // +0x27
-    volatile unsigned char unk28; // +0x28
-    volatile unsigned char unk29; // +0x29
-    volatile unsigned char unk2a; // +0x2a
-    volatile unsigned char unk2b; // +0x2b
-    volatile unsigned char unk2c; // +0x2c
-    volatile unsigned char unk2d; // +0x2d
-    volatile unsigned char unk2e; // +0x2e
-    volatile unsigned char unk2f; // +0x2f
-    volatile unsigned char unk30; // +0x30
-    volatile unsigned char unk31; // +0x31
-    volatile unsigned char unk32; // +0x32
-    volatile unsigned char unk33; // +0x33
-    volatile unsigned char unk34; // +0x34
-    volatile unsigned char unk35; // +0x35
-    volatile unsigned char unk36; // +0x36
-    volatile unsigned char unk37; // +0x37
-    volatile unsigned char unk38; // +0x38
-    volatile unsigned char unk39; // +0x39
-    volatile unsigned char unk3a; // +0x3a
-    volatile unsigned char unk3b; // +0x3b
-    volatile unsigned char unk3c; // +0x3c
-    volatile unsigned char unk3d; // +0x3d
-    volatile unsigned char unk3e; // +0x3e
-    volatile unsigned char unk3f; // +0x3f
-    volatile unsigned char unk40; // +0x40
-    volatile unsigned char unk41; // +0x41
-    volatile unsigned char unk42; // +0x42
-    volatile unsigned char unk43; // +0x43
-    volatile unsigned char unk44; // +0x44
-    volatile unsigned char unk45; // +0x45
-    volatile unsigned char unk46; // +0x46
-    volatile unsigned char unk47; // +0x47
-    volatile unsigned char unk48; // +0x48
-    volatile unsigned char unk49; // +0x49
-    volatile unsigned char unk4a; // +0x4a
-    volatile unsigned char unk4b; // +0x4b
-    volatile unsigned char unk4c; // +0x4c
-    volatile unsigned char unk4d; // +0x4d
-    volatile unsigned char unk4e; // +0x4e
-    volatile unsigned char unk4f; // +0x4f
-    volatile unsigned char unk50; // +0x50
-    volatile unsigned char unk51; // +0x51
-    volatile unsigned char unk52; // +0x52
-    volatile unsigned char unk53; // +0x53
-    volatile unsigned char unk54; // +0x54
-    volatile unsigned char unk55; // +0x55
-    volatile unsigned char unk56; // +0x56
-    volatile unsigned char unk57; // +0x57
-    volatile unsigned char unk58; // +0x58
-    volatile unsigned char unk59; // +0x59
-    volatile unsigned char unk5a; // +0x5a
-    volatile unsigned char unk5b; // +0x5b
-    volatile unsigned char unk5c; // +0x5c
-    volatile unsigned char unk5d; // +0x5d
-    volatile unsigned char unk5e; // +0x5e
-    volatile unsigned char unk5f; // +0x5f
-    volatile unsigned char unk60; // +0x60
-    volatile unsigned char unk61; // +0x61
-    volatile unsigned char unk62; // +0x62
-    volatile unsigned char unk63; // +0x63
-    volatile unsigned char unk64; // +0x64
-    volatile unsigned char unk65; // +0x65
-    volatile unsigned char unk66; // +0x66
-    volatile unsigned char unk67; // +0x67
-    volatile unsigned char unk68; // +0x68
-    volatile unsigned char unk69; // +0x69
-    volatile unsigned char unk6a; // +0x6a
-    volatile unsigned char unk6b; // +0x6b
-    volatile unsigned char unk6c; // +0x6c
-    volatile unsigned char unk6d; // +0x6d
-    volatile unsigned char unk6e; // +0x6e
-    volatile unsigned char unk6f; // +0x6f
-    volatile unsigned char unk70; // +0x70
-    volatile unsigned char unk71; // +0x71
-    volatile unsigned char unk72; // +0x72
-    volatile unsigned char unk73; // +0x73
-    volatile unsigned char unk74; // +0x74
-    volatile unsigned char unk75; // +0x75
-    volatile unsigned char unk76; // +0x76
-    volatile unsigned char unk77; // +0x77
-    volatile unsigned char unk78; // +0x78
-    volatile unsigned char unk79; // +0x79
-    volatile unsigned char unk7a; // +0x7a
-    volatile unsigned char unk7b; // +0x7b
-    volatile unsigned char unk7c; // +0x7c
-    volatile unsigned char unk7d; // +0x7d
-    volatile unsigned char unk7e; // +0x7e
-    volatile unsigned char unk7f; // +0x7f
-    volatile unsigned char unk80; // +0x80
-    volatile unsigned char unk81; // +0x81
-    volatile unsigned char unk82; // +0x82
-    volatile unsigned char unk83; // +0x83
-    volatile unsigned char unk84; // +0x84
-    volatile unsigned char unk85; // +0x85
-    volatile unsigned char unk86; // +0x86
-    volatile unsigned char unk87; // +0x87
-    volatile unsigned char unk88; // +0x88
-    volatile unsigned char unk89; // +0x89
-    volatile unsigned char unk8a; // +0x8a
-    volatile unsigned char unk8b; // +0x8b
-    volatile unsigned char unk8c; // +0x8c
-    volatile unsigned char unk8d; // +0x8d
-    volatile unsigned char unk8e; // +0x8e
-    volatile unsigned char unk8f; // +0x8f
-    volatile unsigned short m_90; // +0x90
+    unsigned short m_00; // +0x0
+    unsigned char unk02; // +0x2
+    unsigned char unk03; // +0x3
+    unsigned char unk04; // +0x4
+    unsigned char unk05; // +0x5
+    unsigned char unk06; // +0x6
+    unsigned char unk07; // +0x7
+    unsigned char unk08; // +0x8
+    unsigned char unk09; // +0x9
+    unsigned char unk0a; // +0xa
+    unsigned char unk0b; // +0xb
+    unsigned char unk0c; // +0xc
+    unsigned char unk0d; // +0xd
+    unsigned char unk0e; // +0xe
+    unsigned char unk0f; // +0xf
+    unsigned char unk10; // +0x10
+    unsigned char unk11; // +0x11
+    unsigned char unk12; // +0x12
+    unsigned char unk13; // +0x13
+    unsigned char unk14; // +0x14
+    unsigned char unk15; // +0x15
+    unsigned char unk16; // +0x16
+    unsigned char unk17; // +0x17
+    unsigned char unk18; // +0x18
+    unsigned char unk19; // +0x19
+    unsigned char unk1a; // +0x1a
+    unsigned char unk1b; // +0x1b
+    unsigned char unk1c; // +0x1c
+    unsigned char unk1d; // +0x1d
+    unsigned char unk1e; // +0x1e
+    unsigned char unk1f; // +0x1f
+    unsigned char unk20; // +0x20
+    unsigned char unk21; // +0x21
+    unsigned char unk22; // +0x22
+    unsigned char unk23; // +0x23
+    unsigned char unk24; // +0x24
+    unsigned char unk25; // +0x25
+    unsigned char unk26; // +0x26
+    unsigned char unk27; // +0x27
+    unsigned char unk28; // +0x28
+    unsigned char unk29; // +0x29
+    unsigned char unk2a; // +0x2a
+    unsigned char unk2b; // +0x2b
+    unsigned char unk2c; // +0x2c
+    unsigned char unk2d; // +0x2d
+    unsigned char unk2e; // +0x2e
+    unsigned char unk2f; // +0x2f
+    unsigned char unk30; // +0x30
+    unsigned char unk31; // +0x31
+    unsigned char unk32; // +0x32
+    unsigned char unk33; // +0x33
+    unsigned char unk34; // +0x34
+    unsigned char unk35; // +0x35
+    unsigned char unk36; // +0x36
+    unsigned char unk37; // +0x37
+    unsigned char unk38; // +0x38
+    unsigned char unk39; // +0x39
+    unsigned char unk3a; // +0x3a
+    unsigned char unk3b; // +0x3b
+    unsigned char unk3c; // +0x3c
+    unsigned char unk3d; // +0x3d
+    unsigned char unk3e; // +0x3e
+    unsigned char unk3f; // +0x3f
+    unsigned char unk40; // +0x40
+    unsigned char unk41; // +0x41
+    unsigned char unk42; // +0x42
+    unsigned char unk43; // +0x43
+    unsigned char unk44; // +0x44
+    unsigned char unk45; // +0x45
+    unsigned char unk46; // +0x46
+    unsigned char unk47; // +0x47
+    unsigned char unk48; // +0x48
+    unsigned char unk49; // +0x49
+    unsigned char unk4a; // +0x4a
+    unsigned char unk4b; // +0x4b
+    unsigned char unk4c; // +0x4c
+    unsigned char unk4d; // +0x4d
+    unsigned char unk4e; // +0x4e
+    unsigned char unk4f; // +0x4f
+    unsigned char unk50; // +0x50
+    unsigned char unk51; // +0x51
+    unsigned char unk52; // +0x52
+    unsigned char unk53; // +0x53
+    unsigned char unk54; // +0x54
+    unsigned char unk55; // +0x55
+    unsigned char unk56; // +0x56
+    unsigned char unk57; // +0x57
+    unsigned char unk58; // +0x58
+    unsigned char unk59; // +0x59
+    unsigned char unk5a; // +0x5a
+    unsigned char unk5b; // +0x5b
+    unsigned char unk5c; // +0x5c
+    unsigned char unk5d; // +0x5d
+    unsigned char unk5e; // +0x5e
+    unsigned char unk5f; // +0x5f
+    unsigned char unk60; // +0x60
+    unsigned char unk61; // +0x61
+    unsigned char unk62; // +0x62
+    unsigned char unk63; // +0x63
+    unsigned char unk64; // +0x64
+    unsigned char unk65; // +0x65
+    unsigned char unk66; // +0x66
+    unsigned char unk67; // +0x67
+    unsigned char unk68; // +0x68
+    unsigned char unk69; // +0x69
+    unsigned char unk6a; // +0x6a
+    unsigned char unk6b; // +0x6b
+    unsigned char unk6c; // +0x6c
+    unsigned char unk6d; // +0x6d
+    unsigned char unk6e; // +0x6e
+    unsigned char unk6f; // +0x6f
+    unsigned char unk70; // +0x70
+    unsigned char unk71; // +0x71
+    unsigned char unk72; // +0x72
+    unsigned char unk73; // +0x73
+    unsigned char unk74; // +0x74
+    unsigned char unk75; // +0x75
+    unsigned char unk76; // +0x76
+    unsigned char unk77; // +0x77
+    unsigned char unk78; // +0x78
+    unsigned char unk79; // +0x79
+    unsigned char unk7a; // +0x7a
+    unsigned char unk7b; // +0x7b
+    unsigned char unk7c; // +0x7c
+    unsigned char unk7d; // +0x7d
+    unsigned char unk7e; // +0x7e
+    unsigned char unk7f; // +0x7f
+    unsigned char unk80; // +0x80
+    unsigned char unk81; // +0x81
+    unsigned char unk82; // +0x82
+    unsigned char unk83; // +0x83
+    unsigned char unk84; // +0x84
+    unsigned char unk85; // +0x85
+    unsigned char unk86; // +0x86
+    unsigned char unk87; // +0x87
+    unsigned char unk88; // +0x88
+    unsigned char unk89; // +0x89
+    unsigned char unk8a; // +0x8a
+    unsigned char unk8b; // +0x8b
+    unsigned char unk8c; // +0x8c
+    unsigned char unk8d; // +0x8d
+    unsigned char unk8e; // +0x8e
+    unsigned char unk8f; // +0x8f
+    unsigned short m_90; // +0x90
     volatile unsigned char m_92; // +0x92
-    volatile unsigned char unk93; // +0x93
+    unsigned char unk93; // +0x93
     unsigned short m_94; // +0x94
     unsigned short m_96; // +0x96
-    volatile unsigned char unk98; // +0x98
-    volatile unsigned char unk99; // +0x99
-    volatile unsigned char unk9a; // +0x9a
-    volatile unsigned char unk9b; // +0x9b
-    volatile unsigned char unk9c; // +0x9c
-    volatile unsigned char unk9d; // +0x9d
-    volatile unsigned char unk9e; // +0x9e
-    volatile unsigned char unk9f; // +0x9f
-    volatile unsigned char unka0; // +0xa0
-    volatile unsigned char unka1; // +0xa1
-    volatile unsigned char unka2; // +0xa2
-    volatile unsigned char unka3; // +0xa3
-    volatile unsigned char unka4; // +0xa4
-    volatile unsigned char unka5; // +0xa5
-    volatile unsigned char unka6; // +0xa6
-    volatile unsigned char unka7; // +0xa7
-    volatile unsigned char unka8; // +0xa8
-    volatile unsigned char unka9; // +0xa9
-    volatile unsigned char unkaa; // +0xaa
-    volatile unsigned char unkab; // +0xab
-    volatile unsigned char unkac; // +0xac
-    volatile unsigned char unkad; // +0xad
-    volatile unsigned char unkae; // +0xae
-    volatile unsigned char unkaf; // +0xaf
-    volatile unsigned char unkb0; // +0xb0
-    volatile unsigned char unkb1; // +0xb1
-    volatile unsigned char unkb2; // +0xb2
-    volatile unsigned char unkb3; // +0xb3
-    volatile unsigned char unkb4; // +0xb4
-    volatile unsigned char unkb5; // +0xb5
-    volatile unsigned char unkb6; // +0xb6
-    volatile unsigned char unkb7; // +0xb7
-    volatile unsigned char unkb8; // +0xb8
-    volatile unsigned char unkb9; // +0xb9
-    volatile unsigned char unkba; // +0xba
-    volatile unsigned char unkbb; // +0xbb
-    volatile unsigned char unkbc; // +0xbc
-    volatile unsigned char unkbd; // +0xbd
-    volatile unsigned char unkbe; // +0xbe
-    volatile unsigned char unkbf; // +0xbf
-    volatile unsigned char unkc0; // +0xc0
-    volatile unsigned char unkc1; // +0xc1
-    volatile unsigned char unkc2; // +0xc2
-    volatile unsigned char unkc3; // +0xc3
-    volatile unsigned char unkc4; // +0xc4
-    volatile unsigned char unkc5; // +0xc5
-    volatile unsigned char unkc6; // +0xc6
-    volatile unsigned char unkc7; // +0xc7
-    volatile unsigned char unkc8; // +0xc8
-    volatile unsigned char unkc9; // +0xc9
-    volatile unsigned char unkca; // +0xca
-    volatile unsigned char unkcb; // +0xcb
-    volatile unsigned char unkcc; // +0xcc
-    volatile unsigned char unkcd; // +0xcd
-    volatile unsigned char unkce; // +0xce
-    volatile unsigned char unkcf; // +0xcf
-    volatile unsigned char unkd0; // +0xd0
-    volatile unsigned char unkd1; // +0xd1
-    volatile unsigned char unkd2; // +0xd2
-    volatile unsigned char unkd3; // +0xd3
-    volatile unsigned char unkd4; // +0xd4
-    volatile unsigned char unkd5; // +0xd5
-    volatile unsigned char unkd6; // +0xd6
-    volatile unsigned char unkd7; // +0xd7
-    volatile unsigned char unkd8; // +0xd8
-    volatile unsigned char unkd9; // +0xd9
-    volatile unsigned char unkda; // +0xda
-    volatile unsigned char unkdb; // +0xdb
-    volatile unsigned char unkdc; // +0xdc
-    volatile unsigned char unkdd; // +0xdd
-    volatile unsigned char unkde; // +0xde
-    volatile unsigned char unkdf; // +0xdf
-    volatile unsigned short m_e0; // +0xe0
+    unsigned char unk98; // +0x98
+    unsigned char unk99; // +0x99
+    unsigned char unk9a; // +0x9a
+    unsigned char unk9b; // +0x9b
+    unsigned char unk9c; // +0x9c
+    unsigned char unk9d; // +0x9d
+    unsigned char unk9e; // +0x9e
+    unsigned char unk9f; // +0x9f
+    unsigned char unka0; // +0xa0
+    unsigned char unka1; // +0xa1
+    unsigned char unka2; // +0xa2
+    unsigned char unka3; // +0xa3
+    unsigned char unka4; // +0xa4
+    unsigned char unka5; // +0xa5
+    unsigned char unka6; // +0xa6
+    unsigned char unka7; // +0xa7
+    unsigned char unka8; // +0xa8
+    unsigned char unka9; // +0xa9
+    unsigned char unkaa; // +0xaa
+    unsigned char unkab; // +0xab
+    unsigned char unkac; // +0xac
+    unsigned char unkad; // +0xad
+    unsigned char unkae; // +0xae
+    unsigned char unkaf; // +0xaf
+    unsigned char unkb0; // +0xb0
+    unsigned char unkb1; // +0xb1
+    unsigned char unkb2; // +0xb2
+    unsigned char unkb3; // +0xb3
+    unsigned char unkb4; // +0xb4
+    unsigned char unkb5; // +0xb5
+    unsigned char unkb6; // +0xb6
+    unsigned char unkb7; // +0xb7
+    unsigned char unkb8; // +0xb8
+    unsigned char unkb9; // +0xb9
+    unsigned char unkba; // +0xba
+    unsigned char unkbb; // +0xbb
+    unsigned char unkbc; // +0xbc
+    unsigned char unkbd; // +0xbd
+    unsigned char unkbe; // +0xbe
+    unsigned char unkbf; // +0xbf
+    unsigned char unkc0; // +0xc0
+    unsigned char unkc1; // +0xc1
+    unsigned char unkc2; // +0xc2
+    unsigned char unkc3; // +0xc3
+    unsigned char unkc4; // +0xc4
+    unsigned char unkc5; // +0xc5
+    unsigned char unkc6; // +0xc6
+    unsigned char unkc7; // +0xc7
+    unsigned char unkc8; // +0xc8
+    unsigned char unkc9; // +0xc9
+    unsigned char unkca; // +0xca
+    unsigned char unkcb; // +0xcb
+    unsigned char unkcc; // +0xcc
+    unsigned char unkcd; // +0xcd
+    unsigned char unkce; // +0xce
+    unsigned char unkcf; // +0xcf
+    unsigned char unkd0; // +0xd0
+    unsigned char unkd1; // +0xd1
+    unsigned char unkd2; // +0xd2
+    unsigned char unkd3; // +0xd3
+    unsigned char unkd4; // +0xd4
+    unsigned char unkd5; // +0xd5
+    unsigned char unkd6; // +0xd6
+    unsigned char unkd7; // +0xd7
+    unsigned char unkd8; // +0xd8
+    unsigned char unkd9; // +0xd9
+    unsigned char unkda; // +0xda
+    unsigned char unkdb; // +0xdb
+    unsigned char unkdc; // +0xdc
+    unsigned char unkdd; // +0xdd
+    unsigned char unkde; // +0xde
+    unsigned char unkdf; // +0xdf
+    unsigned short m_e0; // +0xe0
     volatile unsigned char m_e2; // +0xe2
-    volatile unsigned char unke3; // +0xe3
+    unsigned char unke3; // +0xe3
     volatile unsigned char m_e4; // +0xe4
-    volatile unsigned char unke5; // +0xe5
-    volatile unsigned char unke6; // +0xe6
-    volatile unsigned char unke7; // +0xe7
-    volatile unsigned char unke8; // +0xe8
-    volatile unsigned char unke9; // +0xe9
-    volatile unsigned char unkea; // +0xea
-    volatile unsigned char unkeb; // +0xeb
+    unsigned char unke5; // +0xe5
+    unsigned char unke6; // +0xe6
+    unsigned char unke7; // +0xe7
+    unsigned char unke8; // +0xe8
+    unsigned char unke9; // +0xe9
+    unsigned char unkea; // +0xea
+    unsigned char unkeb; // +0xeb
     volatile unsigned short m_ec; // +0xec
     volatile unsigned char m_ee; // +0xee
-    volatile unsigned char unkef; // +0xef
-    volatile unsigned char unkf0; // +0xf0
-    volatile unsigned char unkf1; // +0xf1
-    volatile unsigned char unkf2; // +0xf2
-    volatile unsigned char unkf3; // +0xf3
-    volatile unsigned char unkf4; // +0xf4
-    volatile unsigned char unkf5; // +0xf5
-    volatile unsigned char unkf6; // +0xf6
-    volatile unsigned char unkf7; // +0xf7
-    volatile unsigned char unkf8; // +0xf8
-    volatile unsigned char unkf9; // +0xf9
-    volatile unsigned char unkfa; // +0xfa
-    volatile unsigned char unkfb; // +0xfb
-    volatile unsigned char unkfc; // +0xfc
-    volatile unsigned char unkfd; // +0xfd
-    volatile unsigned char unkfe; // +0xfe
-    volatile unsigned char unkff; // +0xff
+    unsigned char unkef; // +0xef
+    unsigned char unkf0; // +0xf0
+    unsigned char unkf1; // +0xf1
+    unsigned char unkf2; // +0xf2
+    unsigned char unkf3; // +0xf3
+    unsigned char unkf4; // +0xf4
+    unsigned char unkf5; // +0xf5
+    unsigned char unkf6; // +0xf6
+    unsigned char unkf7; // +0xf7
+    unsigned char unkf8; // +0xf8
+    unsigned char unkf9; // +0xf9
+    unsigned char unkfa; // +0xfa
+    unsigned char unkfb; // +0xfb
+    unsigned char unkfc; // +0xfc
+    unsigned char unkfd; // +0xfd
+    unsigned char unkfe; // +0xfe
+    unsigned char unkff; // +0xff
     volatile unsigned short m_100; // +0x100
-    volatile unsigned char m_102; // +0x102
-    volatile unsigned char unk103; // +0x103
-    volatile unsigned char unk104; // +0x104
-    volatile unsigned char unk105; // +0x105
-    volatile unsigned char m_106; // +0x106
-    volatile unsigned char unk107; // +0x107
-    volatile unsigned char unk108; // +0x108
-    volatile unsigned char unk109; // +0x109
-    volatile unsigned char unk10a; // +0x10a
-    volatile unsigned char unk10b; // +0x10b
-    volatile unsigned char unk10c; // +0x10c
-    volatile unsigned char unk10d; // +0x10d
-    volatile unsigned char unk10e; // +0x10e
-    volatile unsigned char unk10f; // +0x10f
-    volatile unsigned char unk110; // +0x110
-    volatile unsigned char unk111; // +0x111
-    volatile unsigned char unk112; // +0x112
-    volatile unsigned char unk113; // +0x113
+    unsigned char m_102; // +0x102
+    unsigned char unk103; // +0x103
+    unsigned char unk104; // +0x104
+    unsigned char unk105; // +0x105
+    unsigned char m_106; // +0x106
+    unsigned char unk107; // +0x107
+    unsigned char unk108; // +0x108
+    unsigned char unk109; // +0x109
+    unsigned char unk10a; // +0x10a
+    unsigned char unk10b; // +0x10b
+    unsigned char unk10c; // +0x10c
+    unsigned char unk10d; // +0x10d
+    unsigned char unk10e; // +0x10e
+    unsigned char unk10f; // +0x10f
+    unsigned char unk110; // +0x110
+    unsigned char unk111; // +0x111
+    unsigned char unk112; // +0x112
+    unsigned char unk113; // +0x113
     unsigned short m_114; // +0x114
     unsigned char m_116; // +0x116
-    volatile unsigned char unk117; // +0x117
-    volatile unsigned char unk118; // +0x118
-    volatile unsigned char unk119; // +0x119
+    unsigned char unk117; // +0x117
+    unsigned char unk118; // +0x118
+    unsigned char unk119; // +0x119
     volatile unsigned char m_11a; // +0x11a
-    volatile unsigned char unk11b; // +0x11b
-    volatile unsigned char unk11c; // +0x11c
-    volatile unsigned char unk11d; // +0x11d
-    volatile unsigned char unk11e; // +0x11e
-    volatile unsigned char unk11f; // +0x11f
-    volatile unsigned char unk120; // +0x120
-    volatile unsigned char unk121; // +0x121
-    volatile unsigned char unk122; // +0x122
-    volatile unsigned char unk123; // +0x123
-    volatile unsigned char unk124; // +0x124
-    volatile unsigned char unk125; // +0x125
-    volatile unsigned char unk126; // +0x126
-    volatile unsigned char unk127; // +0x127
+    unsigned char unk11b; // +0x11b
+    unsigned char unk11c; // +0x11c
+    unsigned char unk11d; // +0x11d
+    unsigned char unk11e; // +0x11e
+    unsigned char unk11f; // +0x11f
+    unsigned char unk120; // +0x120
+    unsigned char unk121; // +0x121
+    unsigned char unk122; // +0x122
+    unsigned char unk123; // +0x123
+    unsigned char unk124; // +0x124
+    unsigned char unk125; // +0x125
+    unsigned char unk126; // +0x126
+    unsigned char unk127; // +0x127
     unsigned short m_128; // +0x128
     volatile unsigned char m_12a; // +0x12a
     CdfSubObject m_12b; // +0x12b
@@ -22353,7 +22352,7 @@ inline ExtraMember_blk_00cc0000_o2::ExtraMember_blk_00cc0000_o2() { unk14=0; cou
 struct NameRef {
  char* name;
  NameRef(const char* n) { name=FUN_00a5b690(n); }
- ~NameRef() throw() { if ((unsigned int)name!=DAT_0109b220) InterlockedDecrement((long volatile*)(name-8)); }
+ ~NameRef() throw() { if ((unsigned int)name!=DAT_0109b220) InterlockedDecrement((long*)(name-8)); }
 };
 struct FUN_00cc1d80 : FUN_00a7b2e0 {
  ExtraMember_blk_00cc0000_o2 member;
@@ -23655,7 +23654,7 @@ __forceinline void hkQuaternion::SetConjugate(const hkQuaternion& q)
     QuaternionVector(*this).m_vComponents = _mm_xor_ps(QuaternionVector(q).m_vComponents, DAT_010c4c00);
 }
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternion& b)
+void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternion& b)
 {
     struct RawVector { LocalM128 value; };
     RawVector storage;

@@ -1,10 +1,7 @@
 
-// src/staging/blk_00e20000_o2_decl_variant.cpp - declaration variant unit created 2026-10-27 by decl_variants.py for paused function 0x00e315a0: the skeleton of src/staging/blk_00e20000_o2.cpp
-// with declarations corrected to what the original code does (unit: int __cdecl FUN_00e315a0(unsigned char a1, unsigned int a2, -> void __cdecl FUN_00e315a0(unsigned char a1, unsigned int a2,). Move the function to its real unit once
-// that unit declares it this way.
+// src/staging/blk_00e20000_o2_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00e20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e20000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/hkMemoryRouter.h"
 #include "../../include/hkMemoryAllocator.h"
@@ -1166,8 +1163,8 @@ struct Base_b4888
 {
     unsigned int unk00;
     unsigned short unk04;
-    volatile unsigned short m_06;
-    volatile unsigned int m_08;
+    unsigned short m_06;
+    unsigned int m_08;
 
     Base_b4888()
     {

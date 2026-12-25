@@ -1,9 +1,7 @@
-// src/fallout/ai/playercharacter_o2_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout/ai/playercharacter_o2_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/fallout/ai/playercharacter_o2_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/fallout/ai/playercharacter_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/ai/playercharacter.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout/ai/playercharacter_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "PlayerCharacter.h"
 #include "../../../include/NiPoint3.h"
 struct FUN_00c6fd20_class
@@ -986,7 +984,7 @@ struct ControllerOwner : ControllerPrefix, ParticleController
     const ParticleVectorLocal_00c6f500* bhkCharacterProxy_GethkLinearVelocity() const;
 };
 extern const float DAT_01267bcc;
-__declspec(noinline) void Particle::UpdateMaxVelocity(NiPoint3* direction, float timeStep)
+void Particle::UpdateMaxVelocity(NiPoint3* direction, float timeStep)
 {
     ParticleVectorLocal_00c6f500 proposed;
     proposed.At(0) = direction->x * DAT_01267bcc;
@@ -1001,7 +999,7 @@ __declspec(noinline) void Particle::UpdateMaxVelocity(NiPoint3* direction, float
     }
 }
 float __cdecl HK2NI(float);
-__declspec(noinline) void __cdecl FUN_00458620(NiPoint3* result, const ParticleVectorLocal_00c6f500* value)
+void __cdecl FUN_00458620(NiPoint3* result, const ParticleVectorLocal_00c6f500* value)
 {
     result->x = HK2NI(float(ScalarValue((_mm_load_ss)(&value->At(0)))));
     result->y = HK2NI(float(ScalarValue((_mm_load_ss)(&value->At(1)))));
@@ -1012,7 +1010,7 @@ __declspec(noinline) void __cdecl FUN_00458620(NiPoint3* result, const ParticleV
 // pdb: bhkCharacterController::characterInteractionCallback | bhkCharacterController.obj | retail, vtable slot, high
 // pdb params: __formal, apOtherProxy, arContact
 // pdb locals: mod, pcc, ip, isizeType, vel, flen, normal, velocity, fdor, toContact, freduce, headOnCheck, fheadOn, curDirection, fspeed, fscale, sideTest
-__declspec(noinline) void __fastcall bhkCharacterListener_characterInteractionCallback_0(ParticleController* self, void*, unsigned int mode, Source* source,
+void __fastcall bhkCharacterListener_characterInteractionCallback_0(ParticleController* self, void*, unsigned int mode, Source* source,
                                                   const ParticleVectorLocal_00c6f500* transform)
 {
     ControllerOwner* owner;

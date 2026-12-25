@@ -1,6 +1,5 @@
 
-// src/havok/common/base/memory/allocator/freelist/hkfreelist.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hkfreelist.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hkfreelist.cpp
 
 #include "../../../../../../../include/hkBool.h"
 #include "../../../../../../../include/hkFreeListAllocator.h"
@@ -44,11 +43,11 @@ class hkFreeList
     int m_totalNumElements; // src: XBOX_RETAIL_PDB +0x2c (old: m_numElements)
     hkFreeListAllocatorServer* m_memoryServer; // src: XBOX_RETAIL_PDB +0x30 (old: m_blockServer)
 
-    __declspec(noinline) int _freeBlocks(Block* cur);
+    int _freeBlocks(Block* cur);
     __declspec(noinline) void freeAllMemory();
     void freeAllFreeBlocks();
     void CollectFreeNodes(Block** blocks, int unused);
-    __declspec(noinline) void _init(int, int, int, int);
+    void _init(int, int, int, int);
     void init_00dd7510(int, int, int, int);
     bool* ValidateFreeList(bool* result);
     unsigned int _calcNumFreeElements();
@@ -57,7 +56,7 @@ class hkFreeList
     void freeSmallFreeBlocks(unsigned int minSize);
     void calculateStatistics(FreeListStatistics* stats);
     void ResetFreeList();
-    __declspec(noinline) void _walkMemoryBlockList(Block*, FreeBlockWalkCallback, int, void*);
+    void _walkMemoryBlockList(Block*, FreeBlockWalkCallback, int, void*);
     int findGarbage();
     void walkMemory_00dd78f0(hkMemoryWalkCallback callback, int pool, void* param);
     void* AllocateElement();

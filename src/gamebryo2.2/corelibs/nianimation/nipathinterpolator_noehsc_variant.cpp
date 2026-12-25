@@ -9,12 +9,12 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 
 inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement(reinterpret_cast<long volatile*>(&m_uiRefCount));
+    InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
 }
 
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)
+    if (InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
         DeleteThis();
 }
 

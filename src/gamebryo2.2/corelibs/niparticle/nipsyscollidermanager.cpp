@@ -1,5 +1,4 @@
-// src/gamebryo2.2/corelibs/niparticle/nipsyscollidermanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsyscollidermanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsyscollidermanager.cpp
 
 #include "../../../../include/NiObject.h"
 #include "../../../../include/NiPSysCollider.h"
@@ -73,11 +72,11 @@ void NiPSysColliderManager::CloneCollider(NiPSysColliderManager* pkDest, Cloning
         NiPSysCollider* pkOld = pkDest->m_spColliders;
         if (pkOld != pkClone)
         {
-            if (pkOld && InterlockedDecrement(reinterpret_cast<long volatile*>(&pkOld->m_uiRefCount)) == 0)
+            if (pkOld && InterlockedDecrement(reinterpret_cast<long*>(&pkOld->m_uiRefCount)) == 0)
                 pkOld->DeleteThis();
             pkDest->m_spColliders = pkClone;
             if (pkClone)
-                InterlockedIncrement(reinterpret_cast<long volatile*>(&pkClone->m_uiRefCount));
+                InterlockedIncrement(reinterpret_cast<long*>(&pkClone->m_uiRefCount));
         }
     }
 }
@@ -105,12 +104,12 @@ void NiPSysColliderManager::LinkObject(NiStream& kStream)
     {
         if (pOldObject)
         {
-            if (InterlockedDecrement(reinterpret_cast<long volatile*>(&pOldObject->m_uiRefCount)) == 0)
+            if (InterlockedDecrement(reinterpret_cast<long*>(&pOldObject->m_uiRefCount)) == 0)
                 pOldObject->DeleteThis();
         }
         m_spColliders = static_cast<NiPSysCollider*>(pNewObject);
         if (pNewObject)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&pNewObject->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&pNewObject->m_uiRefCount));
     }
 }
 
@@ -143,7 +142,7 @@ void* NiPSysColliderManager::ReleaseCollider(unsigned int flag)
     NiPSysCollider* p = m_spColliders;
     if (p != 0)
     {
-        if (InterlockedDecrement(reinterpret_cast<long volatile*>(&p->m_uiRefCount)) == 0)
+        if (InterlockedDecrement(reinterpret_cast<long*>(&p->m_uiRefCount)) == 0)
             p->DeleteThis();
     }
     reinterpret_cast<NiPSysPositionModifier*>(this)->NiPSysPositionModifier::~NiPSysPositionModifier();

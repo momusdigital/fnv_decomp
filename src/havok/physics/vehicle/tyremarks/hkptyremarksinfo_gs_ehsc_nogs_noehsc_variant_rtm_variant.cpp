@@ -1,12 +1,8 @@
-// src/havok/physics/vehicle/tyremarks/hkptyremarksinfo_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/vehicle/tyremarks/hkptyremarksinfo_gs_ehsc_nogs_noehsc_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/vehicle/tyremarks/hkptyremarksinfo_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/vehicle/tyremarks/hkptyremarksinfo_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/vehicle/tyremarks/hkptyremarksinfo.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/havok/physics/vehicle/tyremarks/hkptyremarksinfo.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/tyremarks/hkptyremarksinfo.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/vehicle/tyremarks/hkptyremarksinfo_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/tyremarks/hkptyremarksinfo.cpp
 #include "../../../../../include/V4.h"
 #include "../../../../../include/hkpTyremarksWheel.h"
 #include "../../../../../include/hkArray.h"
@@ -21,7 +17,7 @@ struct __declspec(align(16)) hkpTyremark
 {
     hkpTyremarkV m_kPointA, m_kPointB;
 };
-__declspec(noinline) hkpTyremark* __thiscall hkpTyremarksWheel::ComputeIndex(int index)
+hkpTyremark* __thiscall hkpTyremarksWheel::ComputeIndex(int index)
 {
     return &m_data[(m_iMaxNumTyremarks + index) % m_numTyremarks];
 }
@@ -367,12 +363,12 @@ __declspec(noinline) Seg* Seg::InitializeFields_00e39e50()
     return this;
 }
 // src: GUESS 0x00e39e80 (confidence: low)
-__declspec(noinline) float Seg::GetUnk1C_00e39e80() const
+float Seg::GetUnk1C_00e39e80() const
 {
     return v1.w;
 }
 // src: XBOX_PDB 0x00e39f50
-__declspec(noinline) void hkpTyremarksWheel::addTyremarkPoint(hkpTyremark* tyremark)
+void hkpTyremarksWheel::addTyremarkPoint(hkpTyremark* tyremark)
 {
     Seg* o = reinterpret_cast<Seg*>(tyremark);
     if (o->GetUnk1C_00e39e80() != 0.0f || reinterpret_cast<Seg*>(m_data)[(m_iMaxNumTyremarks + m_numTyremarks - 1) % m_numTyremarks].GetUnk1C_00e39e80() != 0.0f)

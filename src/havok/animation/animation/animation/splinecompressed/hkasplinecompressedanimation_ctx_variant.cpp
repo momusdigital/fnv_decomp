@@ -1,8 +1,7 @@
 
-// hkasplinecompressedanimation_ctx_variant.cpp: context variant of src/havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
-// src/havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp
 #include "../../../../../../include/hkaSplineCompressedAnimation.h"
 #include "../../../../../../include/hkVector4.h"
 
@@ -44,8 +43,8 @@ int __stdcall S00e340e0_read(const unsigned char* p, float t, unsigned char qt, 
 // The shared header supplies the complete animation layout but not these sampling entry points.
 // This fieldless adapter adds their declarations without duplicating animation storage.
 struct SplineAnimationSampler : hkaSplineCompressedAnimation {
-    __declspec(noinline) void hkaAnimation_getFrameAndDelta(float time, unsigned int& frameOut, float& deltaOut) const;
-    __declspec(noinline) void GetBlockAndTime(unsigned int frame, float delta, int& blockOut, float& blockTimeOut, unsigned char& quantizedTimeOut) const;
+    void hkaAnimation_getFrameAndDelta(float time, unsigned int& frameOut, float& deltaOut) const;
+    void GetBlockAndTime(unsigned int frame, float delta, int& blockOut, float& blockTimeOut, unsigned char& quantizedTimeOut) const;
     __declspec(noinline) void EvaluateSpline(float t, unsigned char qt, unsigned char q, int type, const unsigned char*& data, hkVector4& out) const;
     __declspec(noinline) void ExtractFrame(float t, unsigned char qt, unsigned char q, int type, const unsigned char*& data, hkQuaternion& out) const;
     __declspec(noinline) void sampleScale(float t, unsigned char qt, unsigned char q, int type, const unsigned char*& data, hkVector4& out) const;

@@ -903,7 +903,7 @@ struct LoadedFile : public NiMemObject
     void IncRefCount();
     BSFile* GetFile();
     void* __vecDelDtor(unsigned int);
-    volatile long iRefCount;  // +0: IncRefCount (0x0044b0f0) increments it under the loader lock
+    long iRefCount;  // +0: IncRefCount (0x0044b0f0) increments it under the loader lock
     char* pFileName;
     BSFile* pFile;
     bool bInLoadedFileMap; // src: XBOX_RETAIL_PDB +0xc (old: m_bFirstFlag)
@@ -3126,7 +3126,7 @@ struct LoadedFile : public NiMemObject
     void IncRefCount();
     BSFile* GetFile();
     void* __vecDelDtor(unsigned int);
-    volatile long iRefCount;  // +0: IncRefCount (0x0044b0f0) increments it under the loader lock
+    long iRefCount;  // +0: IncRefCount (0x0044b0f0) increments it under the loader lock
     char* pFileName;
     BSFile* pFile;
     bool m_bFirstFlag;
@@ -3192,7 +3192,7 @@ struct LoadedFile : public NiMemObject
     void IncRefCount();
     BSFile* GetFile();
     void* __vecDelDtor(unsigned int);
-    volatile long iRefCount;  // +0: IncRefCount (0x0044b0f0) increments it under the loader lock
+    long iRefCount;  // +0: IncRefCount (0x0044b0f0) increments it under the loader lock
     char* pFileName;
     BSFile* pFile;
     bool m_bFirstFlag;
@@ -5685,7 +5685,7 @@ struct FUN_0043b410_class
 void FUN_0043b410_class::AtomicAdd(int aiDelta)
 {
     long volatile* p = *(long volatile**)((char*)this + 8);
-    while (BSAtomicCompareExchange((long volatile*)((char*)this + 8), (long)p, (long)p + aiDelta) != (long)p)
+    while (BSAtomicCompareExchange((long*)((char*)this + 8), (long)p, (long)p + aiDelta) != (long)p)
     {
         BSSleep(0);
         p = *(long volatile**)((char*)this + 8);

@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nimain/nirendertargetgroup.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirendertargetgroup.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirendertargetgroup.cpp
 
 #include "../../../../include/NiDepthStencilBuffer.h"
 #include "../../../../include/NiRenderTargetGroup.h"
@@ -156,7 +155,7 @@ struct RenderBuffer
 {
     virtual void Unknown();
     virtual void Destroy();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 extern void* g_NiRenderTargetGroupVTable[];
 // Releases the renderer data, the depth buffer and the four render buffers via refcount decrement, then calls FUN_00a5d3d0.

@@ -5,8 +5,7 @@
 #define FNV64_HKVECTOR4_OWN_ADD4_consthkVector4
 #define FNV64_HKVECTOR4_OWN_MUL4_consthkVector4
 
-// src/havok/common/visualize/shape/hkdisplaycapsule.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycapsule.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycapsule.cpp
 
 #include "../../../../../include/hkBool.h"
 // Retain this unit's intrinsic representation when shared headers include xmmintrin.h.
@@ -98,7 +97,7 @@ static __forceinline void crossProduct(hkVector4& result, const hkVector4& a, co
 // Projects a point onto a Limit cone defined by axis, origin, slope, and positive/negative limits, applying scale and transform constraints.
 // @fnv 0x00d234e0
 // src: GUESS 0x00d234e0 (confidence: medium)
-static __declspec(noinline) void hkVector4_ProjectPointToLimitCone(Limit* apLimit, const hkVector4* point, hkVector4* out, Other* other)
+static void hkVector4_ProjectPointToLimitCone(Limit* apLimit, const hkVector4* point, hkVector4* out, Other* other)
 {
     float slope = apLimit->slope;
     float scale = apLimit->scale;
@@ -274,7 +273,7 @@ static __forceinline LocalM128 prefixColumns(Context* context, Record* a, Record
 // pdb: hkSimplexSolverSolve2d | hkpSimplexSolver.obj | retail, object-file run extension, low
 // pdb params: info, sci0, sci1, velocityIn, velocityOut
 // pdb locals: invAxisLen, axisProjVelocity
-static __declspec(noinline) void hkVector4_ComputeValues_00d23850(Context* context, Record* a, Record* b, VecArg point, hkVector4* out)
+static void hkVector4_ComputeValues_00d23850(Context* context, Record* a, Record* b, VecArg point, hkVector4* out)
 {
     float threshold = DAT_0104da4c;
     hkVector4 raw;
@@ -539,7 +538,7 @@ struct PairWrite
 };
 
 // src: GUESS 0x00d23850 (confidence: low)
-static __declspec(noinline) void hkVector4_ComputeValues_00d23850(IntersectionContext* ctx, PairPlane aw, PairPlane bw, PairRead fw,
+static void hkVector4_ComputeValues_00d23850(IntersectionContext* ctx, PairPlane aw, PairPlane bw, PairRead fw,
                                               PairWrite rw)
 
 {
@@ -668,7 +667,7 @@ struct Wrap_result
 // src: GUESS 0x00d23ca0 (confidence: low)
 // pdb: hkSimplexSolverSolve3d | hkpSimplexSolver.obj | retail, object-file run extension, low
 // pdb params: info, sci0, sci1, sci2, allowResort, velocityIn, velocityOut
-static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(IntersectionContext* ctx, PlaneRecord* apPlaneA, PlaneRecord* apPlaneB,
+static void Object_ProcessAndReturnValue_00d23ca0(IntersectionContext* ctx, PlaneRecord* apPlaneA, PlaneRecord* apPlaneB,
                                               PlaneRecord* apPlaneC, Wrap_reorder reorder, Wrap_fallback fallback,
                                               Wrap_result result)
 {
@@ -816,7 +815,7 @@ struct SimplexInfo
 };
 
 // src: GUESS 0x00d234e0 (confidence: medium)
-static __declspec(noinline) void hkVector4_ProjectPointToLimitCone(const SimplexInfo& other_, const PlaneRecord& self_, const Vec4& point_,
+static void hkVector4_ProjectPointToLimitCone(const SimplexInfo& other_, const PlaneRecord& self_, const Vec4& point_,
                                               Vec4& out_)
 {
     const Limit* self = (const Limit*)&self_;
@@ -913,7 +912,7 @@ static __declspec(noinline) hkBool hkBool_ProcessAndReturnValue_00d23480(const P
 }
 
 // src: GUESS 0x00d23850 (confidence: low)
-static __declspec(noinline) void hkVector4_ComputeValues_00d23850(SimplexInfo& ctx_, const PlaneRecord* a_, const PlaneRecord* b_,
+static void hkVector4_ComputeValues_00d23850(SimplexInfo& ctx_, const PlaneRecord* a_, const PlaneRecord* b_,
                                               const Vec4* fw_, Vec4* rw_)
 {
     IntersectionContext* ctx = (IntersectionContext*)&ctx_;
@@ -986,7 +985,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(SimplexInfo& c
 }
 
 // src: GUESS 0x00d23ca0 (confidence: low)
-static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(SimplexInfo& ctx_, const PlaneRecord* a, const PlaneRecord* b,
+static void Object_ProcessAndReturnValue_00d23ca0(SimplexInfo& ctx_, const PlaneRecord* a, const PlaneRecord* b,
                                               const PlaneRecord* c, int allowResort, const Vec4& fallback, Vec4& result)
 {
     IntersectionContext* ctx = (IntersectionContext*)&ctx_;

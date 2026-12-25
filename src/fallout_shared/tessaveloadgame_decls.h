@@ -4,7 +4,7 @@
 class TESForm
 {
   public:
-    virtual ~TESForm();  // polymorphic: its RTTI is used (rtti_fix.py)
+    virtual ~TESForm();  // polymorphic: its RTTI is used
   public:
     unsigned int GetFormID();
     bool IsTemporary() const;

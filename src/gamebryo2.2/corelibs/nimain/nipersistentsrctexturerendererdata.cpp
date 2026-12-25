@@ -10,8 +10,7 @@
 #include "../../../../include/NiTPointerMap.h"
 #include "../../../../include/NiTMap.h"
 
-// src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp
 
 extern char const* const g_0126f9f8_arg1;
 
@@ -65,11 +64,11 @@ void NiPersistentSrcTextureRendererData::LinkPalette(NiStream& kStream)
     NiPalette* pkOld = m_spPalette;
     if (pkOld != pkPalette)
     {
-        if (pkOld && InterlockedDecrement((long volatile*)&pkOld->m_uiRefCount) == 0)
+        if (pkOld && InterlockedDecrement((long*)&pkOld->m_uiRefCount) == 0)
             pkOld->DeleteThis();
         m_spPalette = pkPalette;
         if (pkPalette)
-            InterlockedIncrement((long volatile*)&pkPalette->m_uiRefCount);
+            InterlockedIncrement((long*)&pkPalette->m_uiRefCount);
     }
 }
 

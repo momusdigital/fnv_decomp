@@ -6,14 +6,12 @@ extern int DAT_010c8914;
 // staging/blk_00ca0000_o2_rtm_variant.cpp: QuaternionLocal_00cb2ca0, AryType, RayCaster_rc1c, VelocityController and more (19 functions)
 #include <xmmintrin.h>
 typedef ::__m128 LocalM128; // Earlier CRT include owns the global intrinsic; only quaternion_simd keeps a local view.
-// src/staging/blk_00ca0000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00ca0000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00ca0000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 // SSE_DECLARATIONS_DEFER_TO_SDK
 #include <windows.h>
-// src/staging/blk_00ca0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ca0000_o2.cpp: functions whose original source file is not known yet
 // BaseCinfo_blk_00ca0000_o2_rtm_variant: local type (was include/BaseCinfo.h, which had no evidence of one real class); no method of it is bound to a named game function
 #include <stddef.h>
 #include "../../include/AutoMemContext.h"
@@ -35,12 +33,12 @@ template <typename TYPE> inline void hkMemoryAllocator::_bufFree(void* p, int nu
 
 inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 
@@ -2711,15 +2709,15 @@ class CAC680Object
 // Rect-like record used by InitRect and its helper.
 struct FUN_00cb0ed0_rect
 {
-    volatile int m_fMinimumU;
-    volatile int m_fMinimumV;
-    volatile int m_fMaximumU;
-    volatile int m_fMaximumV;
-    volatile bool m_bValueAt0C;
+    int m_fMinimumU;
+    int m_fMinimumV;
+    int m_fMaximumU;
+    int m_fMaximumV;
+    bool m_bValueAt0C;
 };
 void __cdecl hkMonitorStream_resize(FUN_00cb0ed0_rect* pRect, int aFlag);
 void __cdecl InitRect(FUN_00cb0ed0_rect* pRect, int nLeft, int nSize);
-static __declspec(noinline) char CB1030ToLower(char c)
+static char CB1030ToLower(char c)
 {
     if (c >= 'A' && c <= 'Z')
         return (char)(c - 'A' + 'a');
@@ -2978,7 +2976,7 @@ struct RefCountedStandIn
 {
     virtual void Unk0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 struct ArgStandIn
 {
@@ -6078,7 +6076,7 @@ struct S00cb87e0_Node
     int unk0C;
     LocalM128 v10;
     LocalM128 v20;
-    volatile float f30;
+    float f30;
     float f34;
     int unk38;
     int unk3C;
@@ -6938,25 +6936,15 @@ struct S00cb8590_cls
 static __forceinline void S00cb8590_swapAll(S00cb8590_Out* p)
 {
     p->unk10 = _byteswap_ulong(p->unk10);
-    _ReadWriteBarrier();
     p->unk14 = _byteswap_ulong(p->unk14);
-    _ReadWriteBarrier();
     p->unk18 = _byteswap_ulong(p->unk18);
-    _ReadWriteBarrier();
     p->unk1c = _byteswap_ulong(p->unk1c);
-    _ReadWriteBarrier();
     p->unk20 = _byteswap_ulong(p->unk20);
-    _ReadWriteBarrier();
     p->unk24 = _byteswap_ulong(p->unk24);
-    _ReadWriteBarrier();
     p->unk28 = _byteswap_ulong(p->unk28);
-    _ReadWriteBarrier();
     p->unk2c = _byteswap_ulong(p->unk2c);
-    _ReadWriteBarrier();
     p->unk30 = _byteswap_ulong(p->unk30);
-    _ReadWriteBarrier();
     p->unk34 = _byteswap_ulong(p->unk34);
-    _ReadWriteBarrier();
 }
 struct FUN_00c868b0_Obj
 {
@@ -7159,7 +7147,7 @@ struct ContextCB
     int capacity;
     int size;
 };
-static __declspec(noinline) void CopyCB(OutputCB* dest, const InputCB* src)
+static void CopyCB(OutputCB* dest, const InputCB* src)
 {
     dest->point = src->point;
     *(LocalM128*)&dest->x = *(LocalM128 const*)&src->x;
@@ -7683,7 +7671,7 @@ static inline float hkFloor(float x)
 {
     return (float)floor((double)x);
 }
-static __declspec(noinline) void S00cabcd0_HSV(float* b, float h, float s, float v, float* g, float* r)
+static void S00cabcd0_HSV(float* b, float h, float s, float v, float* g, float* r)
 {
     float* const* pb = &b;
     volatile float* vp = b;
@@ -7752,7 +7740,7 @@ void __cdecl hkMemoryRouter_easyFree(void*, void*);
 extern "C" void __cdecl CopyIfNonEmpty(void*, int, int);
 extern int DAT_01268358;
 // src: HAVOK_LIB 0x00cb0ad0
-static __declspec(noinline) void* strNdup(char* s, int maxlen)
+static void* strNdup(char* s, int maxlen)
 {
     int len = hkString_strLen((int)s);
     if (len > maxlen)
@@ -7872,7 +7860,7 @@ union HandleKey
 };
 static volatile int g_helperSink;
 // src: HAVOK_LIB 0x00cb0b10
-__declspec(noinline) static int assign_00cb0b10(int ptr, int b, int len)
+static int assign_00cb0b10(int ptr, int b, int len)
 {
     g_helperSink = ptr + b + len;
     return g_helperSink;
@@ -7888,7 +7876,7 @@ struct SelfRef
 };
 static int g_sink;
 // src: HAVOK_LIB 0x00cb0b10
-static __declspec(noinline) void assign_00cb0b10(SelfRef ptr, const char* s, int len)
+static void assign_00cb0b10(SelfRef ptr, const char* s, int len)
 {
     g_sink = (int)s + len;
     *(int*)ptr.p = g_sink;
@@ -7933,7 +7921,7 @@ struct ExtraArray
         m_pBase = 0;
         unk00 = (int)&DAT_010c7600;
     }
-    __declspec(noinline) void Resize(unsigned int capacity)
+    void Resize(unsigned int capacity)
     {
         if (capacity == unk08)
             return;
@@ -7965,7 +7953,7 @@ struct ExtraArray
     }
     void ClearRecords();
 // src: XBOX_PDB 0x00ca49a0
-    __declspec(noinline) void NiTLargeArray_hkNiTriStripsData_NiTMallocInterface_hkNiTriStripsData_SetAt(unsigned int uiIndex, const S_00ca49a0_Elem& element)
+    void NiTLargeArray_hkNiTriStripsData_NiTMallocInterface_hkNiTriStripsData_SetAt(unsigned int uiIndex, const S_00ca49a0_Elem& element)
     {
         if (uiIndex >= m_uiESize)
         {
@@ -11983,7 +11971,7 @@ struct ShapeRef
     virtual void vac();
     virtual void vb0();
     virtual ViewPart* GetView(char*);
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     __forceinline void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -12142,7 +12130,7 @@ struct BodyOwner
     int unk0c;
     int unk10;
     NiPointer<ShapeRef> shape;
-    __declspec(noinline) void Object_DoNothing();
+    void Object_DoNothing();
     __forceinline ShapeRef* GetShape(Body* current)
     {
         if (current)
@@ -12737,7 +12725,7 @@ __declspec(noinline) void copyQuaternionVector(QuaternionVectorLocal_00cb2ca0* o
     out->setQuad(in->getQuad());
 }
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) void QuaternionLocal_00cb2ca0::setMul(const QuaternionLocal_00cb2ca0& a, const QuaternionLocal_00cb2ca0& b)
+void QuaternionLocal_00cb2ca0::setMul(const QuaternionLocal_00cb2ca0& a, const QuaternionLocal_00cb2ca0& b)
 {
     quaternion_simd::LocalM128 u = a.m_vec.getQuad(), v = b.m_vec.getQuad();
     quaternion_simd::LocalM128 cross =
@@ -12953,7 +12941,7 @@ class bhkForceController : public NiTimeController
         m_fHiKeyTime = duration;
         flags = (flags & 0xFFF5) | 5;
         m_fPhase = 0.0f;
-        *(volatile unsigned short*)&m_uiObjectFlags = flags;
+        *(unsigned short*)&m_uiObjectFlags = flags;
         m_fFrequency = 1.0f;
     }
 };

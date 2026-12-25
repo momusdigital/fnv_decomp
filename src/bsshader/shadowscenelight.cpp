@@ -116,7 +116,7 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* object)
     return *this;
 }
 // This unit calls the game's out-of-line type-erased reference assignment helper.
-template <> __declspec(noinline) inline NiPointer<NiRefObject>& NiPointer<NiRefObject>::operator=(NiRefObject* object)
+template <> inline NiPointer<NiRefObject>& NiPointer<NiRefObject>::operator=(NiRefObject* object)
 {
     if (m_pObject != object)
     {
@@ -381,7 +381,7 @@ ShadowSceneLight* __fastcall FUN_00ba00e0(ShadowSceneLight* this_ptr, int /*edx*
 typedef NiTPointerListBase<NiTPointerAllocator<unsigned int>, NiPointer<BSRenderedTexture> > ShadowRefList;
 typedef NiTListItem<NiPointer<BSRenderedTexture> > ShadowRefListItem;
 
-template <> __declspec(noinline) NiPointer<BSRenderedTexture> ShadowRefList::RemoveHead()
+template <> NiPointer<BSRenderedTexture> ShadowRefList::RemoveHead()
 {
     ShadowRefListItem* pkNode = m_pkHead;
     m_pkHead = m_pkHead->m_pkNext;
@@ -395,7 +395,7 @@ template <> __declspec(noinline) NiPointer<BSRenderedTexture> ShadowRefList::Rem
     return element;
 }
 
-template <> __declspec(noinline) NiPointer<BSRenderedTexture> ShadowRefList::RemoveTail()
+template <> NiPointer<BSRenderedTexture> ShadowRefList::RemoveTail()
 {
     ShadowRefListItem* pkNode = m_pkTail;
     m_pkTail = m_pkTail->m_pkPrev;
@@ -754,7 +754,7 @@ void LightView::BSCubeMapCamera_ClickCubeMap()
     DAT_011f9508->SetBackgroundColor(reinterpret_cast<NiVector4*>(&old));
 }
 
-template <> __declspec(noinline) void ShadowRefList::AddTail(const NiPointer<BSRenderedTexture>& item)
+template <> void ShadowRefList::AddTail(const NiPointer<BSRenderedTexture>& item)
 {
     ShadowRefListItem* entry = static_cast<ShadowRefListItem*>(m_kItemCount.Allocate());
     entry->m_element = item;
@@ -1169,7 +1169,7 @@ extern NiRTTI g_011fed88_arg1;
 // pdb params: apTriGeom
 // pdb locals: tempAutoEvent, itype, pshader, pprop, iobjectIter, iprevIter, pshprop, ptrigeom
 // Inline linkage exposes the local static bindings; calls retain the game's out-of-line body.
-__declspec(noinline) inline void ShadowSceneLight::AddGeometry(NiTriBasedGeom* apGeom)
+inline void ShadowSceneLight::AddGeometry(NiTriBasedGeom* apGeom)
 {
     static NiPointer<NiTriBasedGeom> spGeom;
     if (apGeom->m_spShader && apGeom->m_spShader->DynamicCast(&g_011fed88_arg1))

@@ -1,8 +1,7 @@
 namespace sd21cc0 { class Target; int __cdecl Object_Dispatch_Thunk(Target*, int, int); }
 
 
-// src/havok/physics/dynamics/constraint/atom/hkpconstraintatom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/atom/hkpconstraintatom.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/atom/hkpconstraintatom.cpp
 
 #include "../../../../../../include/Transform.h"
 #include "../../../../../../include/hkContactPoint.h"
@@ -423,7 +422,7 @@ void __thiscall Cls_00d21fc0::CopyData_00d21fc0(__m128* a, int b, int c, int d, 
     memcpy(&n, &m_uiValueCount, sizeof(n));
     __m128 nv = _mm_load_ps(&n(0));
     __m128 p = _mm_mul_ps(a[1], nv);
-    int iOut = *(volatile int*)&out;
+    int iOut = *(int*)&out;
     __m128 s = _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p);
     __m128 r = _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), s);
     __m128 t = _mm_sub_ps(nv, _mm_mul_ps(_mm_shuffle_ps(r, r, 0), nv));

@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/constraint/motor/position/hkppositionconstraintmotor.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/motor/position/hkppositionconstraintmotor.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/motor/position/hkppositionconstraintmotor.cpp
 
 #include "havok/hkpPositionConstraintMotor.h"
 #include "../../../../../../../include/hkMemoryRouter.h"

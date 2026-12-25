@@ -1,7 +1,6 @@
 #include "../../../../../../include/hkArray.h"
 
-// src/havok/physics/dynamics/entity/util/hkpentitycallbackutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/util/hkpentitycallbackutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/util/hkpentitycallbackutil.cpp
 
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
@@ -196,7 +195,7 @@ struct Timer833
     unsigned int time0, time1;
 };
 // src: GUESS 0x00cff9b0 (confidence: high)
-static __declspec(noinline) void Hkpentitycallbackutil_RemoveNullEntries(Array833& listeners)
+static void Hkpentitycallbackutil_RemoveNullEntries(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -232,8 +231,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: entity, event
 void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal(World833* entity, ContactPointEvent* event)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = entity->contactPointListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -406,7 +405,7 @@ struct Timer833
     unsigned int time0, time1;
 };
 // src: GUESS 0x00cff9b0 (confidence: high)
-static __declspec(noinline) void Hkpentitycallbackutil_RemoveNullEntries(Array833& listeners)
+static void Hkpentitycallbackutil_RemoveNullEntries(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -442,8 +441,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: entity, event
 void __cdecl hkpEntityCallbackUtil_fireContactConstraintRemovedCallback(World833* entity, ContactPointEvent* event)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = entity->contactPointListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -1070,8 +1069,8 @@ void __cdecl hkpEntityCallbackUtil_fireContactPointAddedInternal(ListenerOwner* 
     {
         if (kListeners.m_data[i] != 0)
         {
-            volatile unsigned int t1;
-            volatile unsigned int uiTimerEnd;
+            unsigned int t1;
+            unsigned int uiTimerEnd;
             TimerWriteV(DAT_010cca44, t1);
             ((ContactListener*)kListeners.m_data[i])->callback(event);
             TimerWriteV(DAT_010c41f8, uiTimerEnd);
@@ -1106,7 +1105,7 @@ struct CEvent
     void* m_pOwnerObject;
 };
 extern unsigned int g_tcpTlsIndex;
-static void __declspec(noinline) Hkpentitycallbackutil_RemoveNullEntries(CFF9B0SmallArray& a);
+static void Hkpentitycallbackutil_RemoveNullEntries(CFF9B0SmallArray& a);
 struct CManager
 {
     int unk000;

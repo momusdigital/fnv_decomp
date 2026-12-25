@@ -37,12 +37,9 @@ public:
 #include "../../../../include/NiRefObject.h"
 #include "../../../../include/NiStream.h"
 
-// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence_noehsc_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp
 extern const char* const g_011c7d74_arg1;
 const char* const* __cdecl NiControllerSequence_GetRTTI();
 struct BaseH
@@ -905,9 +902,9 @@ class A1400FixedString
         {
             char* pcNew = kOther.m_pcHandle;
             if (pcNew != g_pcA1400NullString)
-                InterlockedIncrement((long volatile*)(pcNew - 8));
+                InterlockedIncrement((long*)(pcNew - 8));
             if (m_pcHandle != g_pcA1400NullString)
-                InterlockedDecrement((long volatile*)(m_pcHandle - 8));
+                InterlockedDecrement((long*)(m_pcHandle - 8));
             m_pcHandle = pcNew;
         }
         return *this;
@@ -1033,7 +1030,7 @@ struct RefObject
 {
     virtual void Virtual0();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -1164,7 +1161,7 @@ struct A33950RefObject
 {
     virtual void Unused();
     virtual void Release();
-    volatile long refCount;
+    long refCount;
 };
 struct A33950Object
 {
@@ -1430,7 +1427,7 @@ struct IDTag
     static void ReleaseStr(char* pc)
     {
         if (pc)
-            InterlockedDecrement((long volatile*)(pc - 8));
+            InterlockedDecrement((long*)(pc - 8));
     }
     IDTag& operator=(const IDTag& kTag);
     static void* operator new[](unsigned int uiSize)

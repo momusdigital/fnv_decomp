@@ -11,8 +11,7 @@
 #include "../../../../include/NiQuatTransform.h"
 #include "../../../../include/StrArr.h"
 
-// src/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp
 
 extern "C" void* g_011f3f68;
 
@@ -626,7 +625,7 @@ extern NiQuaternion DAT_011f4208;
 // @fnv 0x00a3f060
 // pdb: NiPathInterpolator::NiPathInterpolator | NiPathInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkPathData, pkPctData
-__declspec(noinline) NiPathInterpolator::NiPathInterpolator(NiPosData* pkPathData, NiFloatData* pkPctData)
+NiPathInterpolator::NiPathInterpolator(NiPosData* pkPathData, NiFloatData* pkPctData)
     : m_spPathData(pkPathData),
       m_spPctData((IncrementPathPointer(m_spPathData), pkPctData)),
       m_kRotation((IncrementPathPointer((NiFloatData*)m_spPctData), DAT_011f4208)),
@@ -947,7 +946,7 @@ extern FV3 __cdecl FUN_004a3760(float, const FV3&);
 
 extern "C" double __cdecl sqrt(double);
 extern double DAT_01017cf8;
-__declspec(noinline) FV3 PathBasis::FUN_0053d1a0(const FV3& pt) const
+FV3 PathBasis::FUN_0053d1a0(const FV3& pt) const
 {
     FV3 cross(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
     float length = float(sqrt(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z));

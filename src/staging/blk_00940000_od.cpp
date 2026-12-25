@@ -1,6 +1,5 @@
 
-// src/staging/blk_00940000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00940000_od.cpp: functions whose original source file is not known yet
 
 // BaseA_blk_00940000_od: local type (was include/BaseA.h, which had no evidence of one real class); its methods are 0x004f15a0 TESRegionData::SetOverride, 0x00a57780 NiBoolInterpController::RegisterStreamables, 0x00a897c0 NiTriBasedGeom::GetViewerStrings
 #include "../../include/StrArr.h"

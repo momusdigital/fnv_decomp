@@ -61,7 +61,7 @@ inline NiPointer<NiShaderLibrary>::~NiPointer()
     if (m_pObject)
     {
         NiRefObject* object = reinterpret_cast<NiRefObject*>(m_pObject);
-        if (InterlockedDecrement(reinterpret_cast<long volatile*>(&object->m_uiRefCount)) == 0)
+        if (InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
     }
 }
@@ -74,12 +74,12 @@ inline NiPointer<NiShaderLibrary>& NiPointer<NiShaderLibrary>::operator=(const N
         if (m_pObject)
         {
             NiRefObject* object = reinterpret_cast<NiRefObject*>(m_pObject);
-            if (InterlockedDecrement(reinterpret_cast<long volatile*>(&object->m_uiRefCount)) == 0)
+            if (InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
                 object->DeleteThis();
         }
         m_pObject = other.m_pObject;
         if (m_pObject)
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&reinterpret_cast<NiRefObject*>(m_pObject)->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&reinterpret_cast<NiRefObject*>(m_pObject)->m_uiRefCount));
     }
     return *this;
 }
@@ -697,7 +697,7 @@ void ShaderLibraryMapBase::GetNext(void*& pos, const char*& key, NiPointer<NiSha
     {
         if (pOldValue != 0)
         {
-            if (InterlockedDecrement(reinterpret_cast<long volatile*>(&pOldValue->m_uiRefCount)) == 0)
+            if (InterlockedDecrement(reinterpret_cast<long*>(&pOldValue->m_uiRefCount)) == 0)
             {
                 pOldValue->DeleteThis();
             }
@@ -705,7 +705,7 @@ void ShaderLibraryMapBase::GetNext(void*& pos, const char*& key, NiPointer<NiSha
         val.m_pObject = pNode->m_val.m_pObject;
         if (val.m_pObject != 0)
         {
-            InterlockedIncrement(reinterpret_cast<long volatile*>(&reinterpret_cast<NiRefObject*>(val.m_pObject)->m_uiRefCount));
+            InterlockedIncrement(reinterpret_cast<long*>(&reinterpret_cast<NiRefObject*>(val.m_pObject)->m_uiRefCount));
         }
     }
     if (pNode->m_pkNext != 0)
@@ -984,7 +984,7 @@ struct ReferenceObject_92c40
 {
     virtual void Reserved();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct FUN_00e92c40_shell : NiD3DShaderFactory
 {
@@ -1068,7 +1068,7 @@ struct RetainedShaderLibraryArgument
     NiShaderLibrary* pointer;
     RetainedShaderLibraryArgument(NiShaderLibrary* library) : pointer(library)
     {
-        InterlockedIncrement(reinterpret_cast<long volatile*>(&reinterpret_cast<NiRefObject*>(library)->m_uiRefCount));
+        InterlockedIncrement(reinterpret_cast<long*>(&reinterpret_cast<NiRefObject*>(library)->m_uiRefCount));
     }
 };
 
@@ -1127,7 +1127,6 @@ NiTStringTemplateMap<NiTPointerMap<const char*, NiPointer<NiShaderLibrary> >,
     }
 }
 
-extern "C" void _ReadWriteBarrier();
 class ShaderRefObject
 {
   public:
@@ -1172,7 +1171,6 @@ ShaderRefObject* ShaderFactoryView::GetShaderRefObject(const char* pcName) throw
     ShaderRefObject* spRetainedObject = 0;
     bool found = m_pTaskMap->GetAt(pcName, *reinterpret_cast<NiPointer<NiShaderLibrary>*>(&spRetainedObject));
     ShaderRefObject* p = spRetainedObject;
-    _ReadWriteBarrier();
     if (found)
     {
         if (p && InterlockedDecrement(&p->m_uiRefCount) == 0)
@@ -1188,7 +1186,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)
+    if (InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
         DeleteThis();
 }
 
@@ -1351,7 +1349,7 @@ S_00e92be0_Ref* S_00e92be0_Factory::NiD3DShaderFactory_GetNextLibrary()
 
         if (object != 0)
         {
-            if (InterlockedDecrement(reinterpret_cast<long volatile*>(&object->unk04)) == 0)
+            if (InterlockedDecrement(reinterpret_cast<long*>(&object->unk04)) == 0)
             {
                 object->f1();
             }
@@ -1394,7 +1392,7 @@ class ShaderMaterialCache : public NiMemObject
     {
         CopyColorIfChanged(material);
     }
-    __declspec(noinline) bool CopyColorIfChanged(ShaderMaterialSource* material);
+    bool CopyColorIfChanged(ShaderMaterialSource* material);
 };
 
 bool ShaderMaterialCache::CopyColorIfChanged(ShaderMaterialSource* material)

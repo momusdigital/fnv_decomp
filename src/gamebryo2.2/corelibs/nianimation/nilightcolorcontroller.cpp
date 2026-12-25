@@ -12,8 +12,7 @@
 #include "../../../../include/NiPoint3.h"
 #include "../../../../include/StrArr.h"
 
-// src/gamebryo2.2/corelibs/nianimation/nilightcolorcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilightcolorcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilightcolorcontroller.cpp
 
 // The shared declarations keep the stream internals and the light channel flags
 // opaque; these accessors use the original 32-bit offsets in this unit.
@@ -50,7 +49,7 @@ void __cdecl FUN_00a57c70();
 void __cdecl ReadLinkID();
 void __cdecl NiLight_SetAmbientColor();
 extern int DAT_0109ad74;
-__declspec(noinline) NiPoint3InterpController* __fastcall InitializePoint3Controller(NiPoint3InterpController* self);
+NiPoint3InterpController* __fastcall InitializePoint3Controller(NiPoint3InterpController* self);
 
 extern "C" bool __stdcall FUN_00a57780(void*);
 
@@ -172,7 +171,7 @@ void* __fastcall DestroyAndFree(NiLightColorController* self, void*, unsigned in
     void* p = *(void* volatile*)((char*)self + 0x34);
     if (p)
     {
-        if (InterlockedDecrement((long volatile*)((char*)p + 4)) == 0)
+        if (InterlockedDecrement((long*)((char*)p + 4)) == 0)
             ((NiInterpolator*)p)->DeleteThis();
     }
     ((void(__thiscall*)(NiLightColorController*))FUN_00a6d290)(self);
@@ -287,7 +286,7 @@ struct RefObject
     virtual void Unknown45();
     virtual void Unknown46();
     virtual void Activate();
-    volatile long referenceCount;
+    long referenceCount;
     unsigned int unk08;
     unsigned int unk0c;
     unsigned int unk10;

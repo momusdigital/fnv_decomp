@@ -621,7 +621,7 @@ void FUN_0040fbf0_shell::BSSpinLock_Lock(char* apName)
     else
     {
         unsigned int ispincount = 0;
-        while (BSAtomicCompareExchange((long volatile*)&m_uiOwningThreadID, 0, uicurrentThread))
+        while (BSAtomicCompareExchange((long*)&m_uiOwningThreadID, 0, uicurrentThread))
         {
             ispincount = ispincount + 1;
             if (ispincount > 10000)
@@ -7844,7 +7844,7 @@ bool BSSoundHandle::operator==(const BSSoundHandle& other) const
 // @fnv 0x0041a250
 // pdb: atexit | onexit.obj | debug, call graph, medium
 // pdb params: func
-__declspec(noinline) BSSoundHandle::BSSoundHandle()
+BSSoundHandle::BSSoundHandle()
 {
     iSoundID = 0xffffffff;
     bAssumeSuccess = false;

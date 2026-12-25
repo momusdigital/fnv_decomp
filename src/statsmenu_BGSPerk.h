@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue008/01_fallout_shared_magic_effectsetting_cpp/include/BGSPerk.h
-// Source layout: BGSPerk. PC corrections are in generate_headers.py.
+// Source layout: BGSPerk.
 #ifndef FNV_BGSPERK_H
 #define FNV_BGSPERK_H
 

@@ -3,8 +3,7 @@ extern "C" void* const DAT_010ce504[];
 #define FNV64_HKVECTOR4_OWN_ASSIGN   // this unit defines its own hkVector4 assign form
 #define FNV64_HKVECTOR4_OWN_COPY   // this unit defines its own hkVector4 copy form
 
-// src/staging/blk_00d20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d20000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/hkMemoryAllocator.h"
@@ -2903,7 +2902,6 @@ void Holder::UpdateState_00d2f3f0(int a, int b, int c, int aiValue)
     hkpBvTreeAgent_getPenetrations(b, a, c, &s);
 }
 
-extern "C" void _ReadWriteBarrier();
 struct ShapeD2F630 {
     int unk00;
     int unk04;
@@ -3054,7 +3052,6 @@ void __cdecl hkpBvTreeAgent_defaultAgentCreate(const CdBodyD2F630& bodyA, const 
     const unsigned char (*pTypes)[32] = input.m_createPredictive ? pkDispatcher->m_agentTypesPred : pkDispatcher->m_agentTypes;
     int iType = pTypes[iTypeA][iTypeB];
     AgentFuncD2F630 fn = (*(AgentFuncD2F630 volatile*)&pkDispatcher->m_agentFuncs[iType].m_pQueryPenetrationsFunc);
-    _ReadWriteBarrier();
     fn(bodyA, bodyB, input, mgr);
 }
 
@@ -3333,7 +3330,6 @@ void Agent_d34b::UpdateFields_00d34b40(int bodyA, int bodyB, const Input_d34b* i
 }  // namespace fnv_00d34b40
 
 extern "C" __m128 DAT_010c4c00;
-extern "C" void _ReadWriteBarrier(void);
 
 
 // hkpRootCdPoint (0x30): hkContactPoint (position, separating normal with distance in w) then root collidable /
@@ -3466,7 +3462,6 @@ void LinearCastAgent::ProcessEntries_00d34c10(int bodyA, int bodyB, int input, i
     if (saved_dist != collector.m_dist3030) {
         hkVector4* pNormal = &collector.m_normal3020;
         pNormal->m_vComponents = _mm_xor_ps(pNormal->m_vComponents, DAT_010c4c00);
-        _ReadWriteBarrier();
 
         unsigned char p = collector.m_byte304a.m_kPointB;
         unsigned char low = collector.m_byte304a.m_kPointA;
@@ -3731,7 +3726,6 @@ template<> void SymmetricAgentLocal_blk00d20000o2<hkpListAgent>::ProcessSwappedC
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 
 extern unsigned int DAT_0126835c;
 extern char DAT_010ced28[];
@@ -3965,7 +3959,6 @@ void hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
 int process_00d35770(O1T* o1, int a2, int a3, int a4, int a5);
 
 static __forceinline int maxSize(int minimum, int value) {
-    _ReadWriteBarrier();
     return value <= minimum ? minimum : value;
 }
 // @fnv 0x00d365d0
@@ -4018,7 +4011,6 @@ int hkpCollectionAgent3_process(A1Rec* input, int entry, int agentData, int sepa
     int* r18 = &shape->r18_00;
     hkMemoryRouter* q = hkMemoryRouter_getInstance();
     void* mgr = q->m_heap;
-    _ReadWriteBarrier();
     int masked = r18[2] & 0x3fffffff;
     if (masked < 0)
     {

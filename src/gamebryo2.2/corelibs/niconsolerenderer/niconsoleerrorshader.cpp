@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include "../../../../include/NiD3DShader.h"
 #include "../../../../include/NiD3DShaderConstantMap.h"

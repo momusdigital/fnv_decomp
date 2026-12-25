@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nimain/nirenderer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirenderer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirenderer.cpp
 
 #include "../../../../include/StrArr.h"
 #include "../../../../include/NiRenderer.h"
@@ -59,7 +58,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 static __forceinline void ReleaseRendererObject(NiObject* object) throw()
 {
-    if (object && InterlockedDecrement(reinterpret_cast<long volatile*>(&object->m_uiRefCount)) == 0)
+    if (object && InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
         object->DeleteThis();
 }
 

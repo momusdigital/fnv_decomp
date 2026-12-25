@@ -1,4 +1,4 @@
-// Source layout: RepairMenu. PC corrections are in generate_headers.py.
+// Source layout: RepairMenu.
 #ifndef FNV_REPAIRMENU_DECLS_H
 #define FNV_REPAIRMENU_DECLS_H
 

@@ -89,7 +89,7 @@ GlobalObjX* NiBSplineFloatInterpolator_GetRTTI()
     return &g_011f401c_arg1;
 }
 
-__declspec(noinline) void __fastcall DestroyBSplineInterpolator(NiBSplineInterpolator* self, int);
+void __fastcall DestroyBSplineInterpolator(NiBSplineInterpolator* self, int);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00a50b80
 void* __fastcall FUN_00a50b80(void* self, int, unsigned int flags)
@@ -218,7 +218,7 @@ void __fastcall DestroyInterpolator(NiInterpolator* self, int);
 
 // @fnv 0x00a57f80
 // pdb: NiBSplineInterpolator::~NiBSplineInterpolator | NiBSplineInterpolator.obj | retail, call graph (shared callers), medium
-__declspec(noinline) void __fastcall DestroyBSplineInterpolator(NiBSplineInterpolator* self, int)
+void __fastcall DestroyBSplineInterpolator(NiBSplineInterpolator* self, int)
 {
     *(void* volatile*)self = (void*)&DAT_0109ae8c;
     NiBSplineBasisData* second = *(NiBSplineBasisData* volatile*)&self->m_spBasisData.m_pObject;

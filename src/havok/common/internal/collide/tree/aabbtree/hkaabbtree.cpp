@@ -75,8 +75,7 @@ __forceinline hkArray<T, Allocator>::~hkArray()
     this->_clearAndDeallocate(Allocator().get(this));
 }
 
-// src/havok/common/internal/collide/tree/aabbtree/hkaabbtree.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/hkaabbtree.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/hkaabbtree.cpp
 
 struct FUN_00d9be20_class {
     void UpdateFields_00d9be20();

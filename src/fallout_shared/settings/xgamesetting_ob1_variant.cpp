@@ -1,9 +1,7 @@
 #include "../../../include/NiPointer.h"
 template <class T> inline NiPointer<T>::operator T*() const { return m_pObject; }
 
-// src/fallout_shared/settings/xgamesetting_ob1_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/fallout_shared/settings/xgamesetting.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/settings/xgamesetting_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../include/NiObject.h"
 #include "../../../include/NiSourceTexture.h"

@@ -32,8 +32,7 @@ public:
 #include "../../../../include/StartMenu.h"
 #include "../../../../include/Tile.h"
 
-// src/fallout/interface/menus/blackjackmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/blackjackmenu.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/blackjackmenu.cpp
 
 struct FUN_007316f0_shell
 {

@@ -4,8 +4,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 } __m128, LocalM128;
 #define _INCLUDED_MM2
 
-// src/havok/physics/collide/shape/heightfield/storagesampledheightfield/hkpstoragesampledheightfieldshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/storagesampledheightfield/hkpstoragesampledheightfieldshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/storagesampledheightfield/hkpstoragesampledheightfieldshape.cpp
 
 #include "havok/hkpStorageSampledHeightFieldShape.h"
 
@@ -360,14 +359,14 @@ struct HeightFieldSource
 {
     HeightFieldVtable* vtable;
     unsigned short m_usMemSizeAndFlags;
-    volatile short m_sReferenceCount;
-    volatile unsigned int m_ulUserData;
-    volatile unsigned int m_type;
+    short m_sReferenceCount;
+    unsigned int m_ulUserData;
+    unsigned int m_type;
     int m_iXResolution;
     int m_iZResolution;
     float m_fHeightScale;
     unsigned char m_bUseProjectionBasedHeight;
-    volatile unsigned char m_ucHeightFieldType;
+    unsigned char m_ucHeightFieldType;
     unsigned short m_stitchingMode;
     LocalM128 m_kHeightScaleVector;
     LocalM128 m_kInverseScale;
@@ -378,14 +377,14 @@ struct FUN_00d49750
 {
     int* volatile vtable;
     unsigned short m_usMemSizeAndFlags;
-    volatile short m_sReferenceCount;
+    short m_sReferenceCount;
     volatile unsigned int m_ulUserData;
     volatile unsigned int m_type;
     int m_iXResolution;
     int m_iZResolution;
     float m_fHeightScale;
     unsigned char m_bUseProjectionBasedHeight;
-    volatile unsigned char m_ucHeightFieldType;
+    unsigned char m_ucHeightFieldType;
     unsigned short m_stitchingMode;
     LocalM128 m_kHeightScaleVector;
     LocalM128 m_kInverseScale;

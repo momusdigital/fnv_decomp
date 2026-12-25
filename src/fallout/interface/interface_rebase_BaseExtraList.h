@@ -1,4 +1,4 @@
-// Source layout: BaseExtraList. PC corrections are in generate_headers.py.
+// Source layout: BaseExtraList.
 #ifndef FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_BASEEXTRALIST_H
 #define FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_BASEEXTRALIST_H
 #include "interface_rebase_layout_support.h"

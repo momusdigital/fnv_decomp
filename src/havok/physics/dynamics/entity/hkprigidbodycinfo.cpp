@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/entity/hkprigidbodycinfo.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkprigidbodycinfo.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkprigidbodycinfo.cpp
 
 #include <xmmintrin.h>
 extern const __m128 identityRotation;
@@ -8,7 +7,7 @@ struct Owner
 {
     int unk00, unk04, unk08;
     volatile unsigned char active, unk0d;
-    volatile unsigned short mask;
+    unsigned short mask;
     __m128 position, rotation, velocity, angularVelocity;
     __m128 axisX, axisY, axisZ, translation;
     volatile float mass, drag, tolerance, friction, restitution, damping, maxSpeed, maxAngularSpeed, limit;

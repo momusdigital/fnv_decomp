@@ -1,10 +1,7 @@
 
-// src/fallout_shared/tesland_od_variant_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (TESForm). The skeleton of src/fallout_shared/tesland_od_variant.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout_shared/tesland_od_variant_rtti_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/tesland_od_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/tesland.cpp functions whose prologue its flags cannot
-// produce (ebp frame in an /O2 unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/tesland_od_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "tesland_decls.h"
 #include "../../include/TESLandTexture.h"
 #include "../../include/ShadowSceneNode.h"
@@ -47,7 +44,6 @@ inline bool NiPoint3::operator==(const NiPoint3& other) const
 #include "../../include/NiPoint3.h"
 #include "../../include/MagicCaster.h"
 #include "../../include/TESObjectREFR.h"
-#pragma optimize("", off)
 int TruncateFloatToInt(float value);
 void __cdecl Deallocate(void*);
 struct FUN_00533260_holder

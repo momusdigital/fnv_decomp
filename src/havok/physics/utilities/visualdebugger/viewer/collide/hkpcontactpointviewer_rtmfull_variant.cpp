@@ -1,10 +1,8 @@
 #include "../../../../../../../include/hkArrayBase.h"
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer_rtmfull_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer_rtmfull_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer.cpp
 
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkBaseObject.h"
@@ -127,9 +125,8 @@ void S_00de2fa0::postSimulationCallback(hkpWorld* apArg) {
     char* p = stream->m_end.m_storage;
     if (p < stream->m_capacityMinus16.m_storage) {
         *(const char**)p = "TthkpActiveContactPointViewer::postSimulationCallback";
-        _ReadWriteBarrier();
         unsigned uiTimestamp = (unsigned)__rdtsc();
-        *(unsigned*)(p + 4) = *(volatile unsigned*)&uiTimestamp;
+        *(unsigned*)(p + 4) = *(unsigned*)&uiTimestamp;
         stream->m_end.m_storage = p + 12;
     }
 
@@ -142,9 +139,8 @@ void S_00de2fa0::postSimulationCallback(hkpWorld* apArg) {
     char* pCursor2 = stream2->m_end.m_storage;
     if (pCursor2 < stream2->m_capacityMinus16.m_storage) {
         *(const char**)pCursor2 = "Et";
-        _ReadWriteBarrier();
         unsigned uiTimestamp2 = (unsigned)__rdtsc();
-        *(unsigned*)(pCursor2 + 4) = *(volatile unsigned*)&uiTimestamp2;
+        *(unsigned*)(pCursor2 + 4) = *(unsigned*)&uiTimestamp2;
         stream2->m_end.m_storage = pCursor2 + 12;
     }
 }
@@ -215,11 +211,11 @@ HkDisplayConvexObj* FUN_00de4340_cls::GetOrCreateConvex(HkArrayRaw* a1)
         {
             HkArrayPairBlock* p = (HkArrayPairBlock*)pMemory;
             *(void* volatile*)&p->m_arrA.m_pData = (void*)zero;
-            *(volatile int*)&p->m_arrA.m_iArrayLength = zero;
+            *(int*)&p->m_arrA.m_iArrayLength = zero;
             unsigned int uiCapFlag = 0x80000000u;
-            *(volatile unsigned int*)&p->m_arrA.m_uCapFlags = uiCapFlag;
+            *(unsigned int*)&p->m_arrA.m_uCapFlags = uiCapFlag;
             *(void* volatile*)&p->m_arrB.m_pData = (void*)zero;
-            *(volatile int*)&p->m_arrB.m_iArrayLength = zero;
+            *(int*)&p->m_arrB.m_iArrayLength = zero;
             p->m_arrB.m_uCapFlags = uiCapFlag;
             pPairBlock = p;
         }
@@ -281,7 +277,7 @@ extern "C" LocalM128 _mm_add_ps(LocalM128,LocalM128);
 extern "C" LocalM128 _mm_add_ss(LocalM128,LocalM128);
 extern "C" float _mm_cvtss_f32(LocalM128);
 extern "C" void _mm_store_ps(float*,LocalM128);
-__declspec(noinline) void hkContactPointViewer_displayArrow(Target* handler, Contact67* volatile contact, const Vec67* normal, int color, void* body, int tag);
+void hkContactPointViewer_displayArrow(Target* handler, Contact67* volatile contact, const Vec67* normal, int color, void* body, int tag);
 
 struct ContactIdStackArray : hkArrayBase<unsigned short> { // distinct from Arr: 0x00de2da0 uses a contact-viewer scratch array with a stack-save pointer at +0x0c beyond shared hkArrayBase storage; it restores a 0x200-byte scratch allocation.
 
@@ -443,13 +439,13 @@ void hkpContactPointViewer::drawAllContactPointsInIsland_00de2da0(Cont* island)
 
 {
 
-    union { volatile unsigned ticks; char* f; }; float* value;  { ProfList* pl = (ProfList*)TlsGetValue(DAT_0126835c);     
+    union { unsigned ticks; char* f; }; float* value;  { ProfList* pl = (ProfList*)TlsGetValue(DAT_0126835c);     
 
      ProfEntry* eb = pl->cur;
 
     if (eb < pl->end) {
 
-        eb->name = "TthkpContactPointViewer::drawAllContactPointsInIsland"; _ReadWriteBarrier();
+        eb->name = "TthkpContactPointViewer::drawAllContactPointsInIsland"; 
 
         ticks = (unsigned int)__rdtsc();
         eb->tsc = ticks;
@@ -466,9 +462,9 @@ void hkpContactPointViewer::drawAllContactPointsInIsland_00de2da0(Cont* island)
 
         char* e = island->unk5c[cnt];
 
-        cnt += 1; _ReadWriteBarrier();
+        cnt += 1; 
 
-        if (cnt == island->unk60) { f = e + island->unk58; _ReadWriteBarrier(); } else { f = e + 0x200; _ReadWriteBarrier(); }
+        if (cnt == island->unk60) { f = e + island->unk58;  } else { f = e + 0x200;  }
 
         for (; e < f; e += ((Rec*)e)->size) {
 
@@ -520,9 +516,9 @@ void hkpContactPointViewer::drawAllContactPointsInIsland_00de2da0(Cont* island)
 
     if (ea < pl->end) {
 
-        ea->name = "Et"; _ReadWriteBarrier();
+        ea->name = "Et"; 
 
-        volatile unsigned int ticks2 = (unsigned int)__rdtsc();
+        unsigned int ticks2 = (unsigned int)__rdtsc();
         ea->tsc = ticks2;
 
         pl->cur = ea + 1;
@@ -530,7 +526,6 @@ void hkpContactPointViewer::drawAllContactPointsInIsland_00de2da0(Cont* island)
     } }
 
 }
-#pragma optimize("", on)
 
 extern "C" {
 
@@ -623,7 +618,7 @@ static inline float contactArrowAbs67(float r) { return (float)fabs(r); }
 // pdb: hkContactPointViewer_displayArrow | hkpContactPointViewer.obj | retail, upstream name already matches, high
 // pdb params: handler, from, dir, color, id, tag
 // pdb locals: p1, p0, to, ort
-static __declspec(noinline) void hkContactPointViewer_displayArrow(Target* handler, Contact67* contact, const Vec67* direction, int color, void* id, int tag)
+static void hkContactPointViewer_displayArrow(Target* handler, Contact67* contact, const Vec67* direction, int color, void* id, int tag)
 
 {
 

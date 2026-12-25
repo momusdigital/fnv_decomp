@@ -1,12 +1,9 @@
 #define FNV64_HKVECTOR4_OWN_DEFAULT
 #define FNV64_HKVECTOR4_OWN_ASSIGN
 
-// src/bshavok/bhkcollisionobject_h_unit_o2_nood_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/bshavok/bhkcollisionobject_h_unit_o2_nood_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/bshavok/bhkcollisionobject_h_unit_o2_nood_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/bshavok/bhkcollisionobject_h_unit_o2_nood_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /GS /EHsc /Gy /O2 (unit src/bshavok/bhkcollisionobject_h_unit.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/bshavok/bhkcollisionobject_h_unit_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../include/NiAVObject.h"
 #include "../../include/hkVector4.h"
 
@@ -424,7 +421,7 @@ struct CollisionSync
     void bhkCollisionObject_NitohkTransform();
 };
 // src: COMMUNITY 0x00560e10
-__declspec(noinline) hkVector4* Body::bhkRigidBody_GetAngularVelocity()
+hkVector4* Body::bhkRigidBody_GetAngularVelocity()
 {
     hkVector4* p = data ? &data->angularVelocity : &DAT_01267e30;
     __m128 m = _mm_and_ps(p->quad, DAT_01017d10.quad);

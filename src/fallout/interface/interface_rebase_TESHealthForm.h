@@ -1,4 +1,4 @@
-// Source layout: TESHealthForm. PC corrections are in generate_headers.py.
+// Source layout: TESHealthForm.
 #ifndef FNV_INTERFACE_REBASE_FNV_INTERFACE_CREATURE_TESHEALTHFORM_H
 #define FNV_INTERFACE_REBASE_FNV_INTERFACE_CREATURE_TESHEALTHFORM_H
 #include "interface_rebase_layout_support.h"

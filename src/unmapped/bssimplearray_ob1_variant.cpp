@@ -7,11 +7,8 @@
 #include "../../include/PathBuilderDetailedPathInfos.h"
 #include "../../include/PathingGraphNode.h"
 
-// src/unmapped/bssimplearray_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/unmapped/bssimplearray.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/unmapped/bssimplearray_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern int DAT_0106b8a0;
 struct FUN_006cf9d0
 {

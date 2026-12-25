@@ -2,7 +2,6 @@
 #include "../../../../include/NiD3DVertexShader.h"
 
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct ShaderRendererDataReleaser
 {

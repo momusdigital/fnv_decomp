@@ -1,7 +1,6 @@
 #include "../../include/BSThreadCriticalSectionPC.h"
 
-// src/staging/blk_00e80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/MemoryManager.h"
 #include "../../include/_D3DFORMAT.h"
@@ -277,7 +276,7 @@ struct FUN_00e87a70_Class {
 // src: COMMUNITY 0x00e87a70
 void __thiscall FUN_00e87a70_Class::NiD3DRenderState_SaveShaderState()
 {
-    volatile char* p = (volatile char*)this;
+    volatile char* p = (char*)this;
     *(int*)(p + 0x10e4) = *(int*)(p + 0x10e0);
     *(int*)(p + 0x10ec) = *(int*)(p + 0x10e8);
 }
@@ -10156,12 +10155,12 @@ struct StringTable {
     static void IncRefCount(char* pcHandle)
     {
         if (pcHandle != DAT_0109b220)
-            InterlockedIncrement((long volatile*)(pcHandle - 8));
+            InterlockedIncrement((long*)(pcHandle - 8));
     }
     static void DecRefCount(char* pcHandle)
     {
         if (pcHandle != DAT_0109b220)
-            InterlockedDecrement((long volatile*)(pcHandle - 8));
+            InterlockedDecrement((long*)(pcHandle - 8));
     }
 };
 
@@ -11002,7 +11001,7 @@ struct S00e81b00_Mat {
 
 // Copies all 16 float elements of a 4x4 matrix from src to dst.
 // @fnv 0x00e81b00
-static __declspec(noinline) void CopyMatrix(S00e81b00_Mat* dst, const S00e81b00_Mat* src) {
+static void CopyMatrix(S00e81b00_Mat* dst, const S00e81b00_Mat* src) {
     dst->m00 = src->m00; dst->m04 = src->m04; dst->m08 = src->m08; dst->m0c = src->m0c;
     dst->m10 = src->m10; dst->m14 = src->m14; dst->m18 = src->m18; dst->m1c = src->m1c;
     dst->m20 = src->m20; dst->m24 = src->m24; dst->m28 = src->m28; dst->m2c = src->m2c;
@@ -13472,7 +13471,7 @@ struct DirectResource {
 struct TextureSurface {
     virtual void v0();
     virtual unsigned long Release();
-    volatile long references;
+    long references;
     void IncRefCount() { InterlockedIncrement(&references); }
     void DecRefCount() { if (!InterlockedDecrement(&references)) Release(); }
     TextureDescription description;
@@ -14208,7 +14207,7 @@ struct PixelComponentReader093 {
     char GetEntryData(int, int*, int*, char*, char*);
 };
 
-__declspec(noinline) char PixelComponentReader093::GetEntryData(int index, int* type, int* format, char* width, char* flag) {
+char PixelComponentReader093::GetEntryData(int index, int* type, int* format, char* width, char* flag) {
     ShaderRequest093* request = (ShaderRequest093*)this;
     *flag = request->components[index].flag;
     *width = request->components[index].width;
@@ -14495,8 +14494,8 @@ void FUN_00e8b0c0_Class::UpdateChangedEntries()
         }
     }
     if (pResult != 0) {
-        InterlockedIncrement((long volatile*)((char*)pResult + 4));
-        if (InterlockedDecrement((long volatile*)((char*)pResult + 4)) == 0) {
+        InterlockedIncrement((long*)((char*)pResult + 4));
+        if (InterlockedDecrement((long*)((char*)pResult + 4)) == 0) {
             return pResult->v1();
         }
     }

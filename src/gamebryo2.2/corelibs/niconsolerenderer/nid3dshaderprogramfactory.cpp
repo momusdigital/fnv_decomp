@@ -648,7 +648,7 @@ extern "C" void* __cdecl MemSet_00e93ad0(void* dst, int value, unsigned int size
 inline NiRefObject::NiRefObject()
 {
     m_uiRefCount = 0;
-    InterlockedIncrement((long volatile*)&DAT_011f4400);
+    InterlockedIncrement((long*)&DAT_011f4400);
 }
 
 inline void* NiMemObject::operator new(size_t uiSize)

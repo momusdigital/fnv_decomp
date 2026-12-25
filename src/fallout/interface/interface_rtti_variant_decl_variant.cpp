@@ -1,11 +1,7 @@
 
-// src/fallout/interface/interface_rtti_variant_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x007054f0: the skeleton of src/fallout/interface/interface_rtti_variant.cpp
-// with declarations corrected to what the original code does (interface_rebase_packet.h: InterfaceManager += bool FUN_009373f0();). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout/interface/interface_rtti_variant_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/interface/interface_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (Menu). The skeleton of src/fallout/interface/interface.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout/interface/interface_rtti_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../../include/BSSystemUtility.h"
 #include "../../../include/EffectSetting.h"
 #include "interface_rebase_packet_decl_interface_rtti_variant.h"

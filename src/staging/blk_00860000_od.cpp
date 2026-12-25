@@ -7,8 +7,7 @@
 #include "../../include/ImageSpaceTexture.h"
 #include "../../include/NiTArray.h"
 
-// src/staging/blk_00860000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00860000_od.cpp: functions whose original source file is not known yet
 
 #include <string.h>
 #pragma intrinsic(memcpy)
@@ -3648,7 +3647,6 @@ void Owner_008783a0::CallSubCallee()
     m_sub.Callee();
 }
 
-// Claim: clm_7b4ec1e887d84607aabf  FUN_0087a730
 // 51 bytes, thiscall, /Od. Prologue stores `this` in the local slot, then the
 // member pointer at +0 is used as the `this` of two byte-returning helpers.
 

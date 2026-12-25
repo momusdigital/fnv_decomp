@@ -66,7 +66,7 @@ void NiSingleShaderMaterial::ReleaseShader()
         NiShader* pShader = m_spCachedShader;
         if (pShader)
         {
-            if (InterlockedDecrement(reinterpret_cast<long volatile*>(&pShader->m_uiRefCount)) == 0)
+            if (InterlockedDecrement(reinterpret_cast<long*>(&pShader->m_uiRefCount)) == 0)
                 pShader->DeleteThis();
             m_spCachedShader = 0;
         }
@@ -105,7 +105,7 @@ NiSingleShaderMaterial* NiSingleShaderMaterial::NiSingleShaderMaterial_00aa06f0(
         NiShader* shader = reinterpret_cast<NiShader*>(factory->Create(apcString, -1, 0));
         if (shader)
         {
-            long volatile* refs = reinterpret_cast<long volatile*>(&shader->m_uiRefCount);
+            long volatile* refs = reinterpret_cast<long*>(&shader->m_uiRefCount);
             InterlockedIncrement(refs);
             if (!InterlockedDecrement(refs))
             {
@@ -169,14 +169,14 @@ NiSingleShaderMaterial* NiSingleShaderMaterial::Destroy(unsigned char acFlags)
     NiShader* sp = *(NiShader* volatile*)&m_spCachedShader;
     if (sp != 0)
     {
-        if (pfnRelease(reinterpret_cast<long volatile*>(&sp->m_uiRefCount)) == 0)
+        if (pfnRelease(reinterpret_cast<long*>(&sp->m_uiRefCount)) == 0)
         {
             sp->DeleteThis();
         }
     }
     if (m_kShaderName.m_kHandle != NiGlobalStringTable::ms_pcEmptyString)
     {
-        pfnRelease((long volatile*)((char*)m_kShaderName.m_kHandle - 8));
+        pfnRelease((long*)((char*)m_kShaderName.m_kHandle - 8));
     }
     BaseCleanup();
     if (acFlags & 1)

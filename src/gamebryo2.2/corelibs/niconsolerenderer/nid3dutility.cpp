@@ -1,4 +1,3 @@
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern unsigned int __cdecl __splitpath_s(const char* filename, char* drive, unsigned int driveMax, char* dir,
                                           unsigned int dirMax, char* fname, unsigned int fnameMax, char* ext,

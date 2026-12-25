@@ -1,6 +1,5 @@
 
-// src/speedtree/frondengine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/frondengine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/speedtree/frondengine.cpp
 
 struct FUN_00b1ada0_class
 {
@@ -411,7 +410,7 @@ void __cdecl Object_UpdateFields_00b26160(char* pBegin, char* pMiddle, char* pEn
 {
     int i;
     int j;
-    volatile float afUnused[168];
+    float afUnused[168];
 
     if ((pEnd - pBegin) / 56 > 40)
     {

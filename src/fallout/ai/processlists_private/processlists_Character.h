@@ -1,4 +1,4 @@
-// Source layout: Character. PC corrections are in generate_headers.py.
+// Source layout: Character.
 #ifndef FNV_CHARACTER_H
 #define FNV_CHARACTER_H
 

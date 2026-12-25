@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/StatsMenu__NamedEffectsList.h
-// Source layout: StatsMenu::NamedEffectsList. PC corrections are in generate_headers.py.
+// Source layout: StatsMenu::NamedEffectsList.
 #ifndef FNV_STATSMENU__NAMEDEFFECTSLIST_H
 #define FNV_STATSMENU__NAMEDEFFECTSLIST_H
 

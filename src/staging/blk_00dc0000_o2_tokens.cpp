@@ -1,5 +1,5 @@
 
-// src/staging/blk_00dc0000_o2_tokens.cpp - staging unit created 2026-10-30 for 0x00dcc240 (flag review): blk_00dc0000_o2.cpp holds SSE helper
+// src/staging/blk_00dc0000_o2_tokens.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // classes (inline functions passing __m128 by value) that make VC9 drop the private register convention of every static
 // function compiled after them; this function takes an argument in eax, so it gets a file without them.
 
@@ -15,7 +15,7 @@ struct S00dcc240_Stream
     virtual void Mark(int n);
     virtual void Restore();
 };
-static __declspec(noinline) void SkipWhitespace(S00dcc240_Stream* stream)
+static void SkipWhitespace(S00dcc240_Stream* stream)
 {
     int storage[16];
     char* buffer = (char*)storage;
@@ -50,7 +50,7 @@ static __declspec(noinline) void SkipWhitespace(S00dcc240_Stream* stream)
 // pdb: readInteger64 | hkIStream.obj | retail, upstream name already matches, high
 // pdb params: reader, negOut
 // pdb locals: storage
-static __declspec(noinline) unsigned __int64 readInteger64(S00dcc240_Stream* stream, bool* negative)
+static unsigned __int64 readInteger64(S00dcc240_Stream* stream, bool* negative)
 {
     int storage[64];
 

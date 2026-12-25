@@ -3,9 +3,7 @@ typedef ::__m128 LocalM128;
 #define FNV64_HKENUM_INLINE_BODIES
 #define FNV64_HKENUM_FORCEINLINE
 #define FNV64_HKENUM_COMPARISONS
-// src/havok/physics/constraintsolver/solve/hkpsolver_gs_nogs_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/constraintsolver/solve/hkpsolver.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/constraintsolver/solve/hkpsolver_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 #include "fnv_asm_helpers.h"
@@ -17,8 +15,7 @@ typedef ::__m128 LocalM128;
 #include "../../../../../include/hkpVelocityAccumulator.h"
 
 __forceinline const hkVector4& hkMatrix3::getColumn(int i) const { return (&m_kColumn0)[i]; }
-// src/havok/physics/constraintsolver/solve/hkpsolver.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolver.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolver.cpp
 extern unsigned char DAT_011b9434[128];
 int __cdecl Hkpsolver_GetIndexedValue_00d921d0(const signed char* index);
 using ::_mm_add_ss;
@@ -82,7 +79,7 @@ __forceinline hkSimdReal operator+(hkSimdRealParameter r, hkSimdRealParameter s)
 __forceinline hkSimdReal operator-(hkSimdRealParameter r) { return _mm_sub_ss(DAT_010c7160, r.getQuad()); }
 hkSimdReal __cdecl SubtractScalarFloat(hkSimdRealParameter r, hkSimdRealParameter s);
 hkSimdReal __cdecl Object_ProcessAndReturnValue_00891060(hkSimdRealParameter r, hkSimdRealParameter s);
-__declspec(noinline) hkSimdReal __cdecl AddScalarFloat(hkSimdRealParameter r, hkSimdRealParameter s) { return _mm_add_ss(r.getQuad(),s.getQuad()); }
+hkSimdReal __cdecl AddScalarFloat(hkSimdRealParameter r, hkSimdRealParameter s) { return _mm_add_ss(r.getQuad(),s.getQuad()); }
 // Solver adapter: getSimdAtE(2) supplies zero rather than the vector's third lane.
 class SolverVector4
 {
@@ -2094,7 +2091,7 @@ __forceinline ConstraintStepScalar operator+(ConstraintStepScalarParameter r, Co
 __forceinline ConstraintStepScalar operator-(ConstraintStepScalarParameter r) { return _mm_sub_ss(DAT_010c7160, r.getQuad()); }
 ConstraintStepScalar __cdecl SubtractScalarFloat(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s);
 ConstraintStepScalar __cdecl Object_ProcessAndReturnValue_00891060(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s);
-__declspec(noinline) ConstraintStepScalar __cdecl AddScalarFloat(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s) { return _mm_add_ss(r.getQuad(),s.getQuad()); }
+ConstraintStepScalar __cdecl AddScalarFloat(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s) { return _mm_add_ss(r.getQuad(),s.getQuad()); }
 class ConstraintStepVector
 {
 public:
