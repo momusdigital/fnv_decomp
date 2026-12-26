@@ -1409,7 +1409,7 @@ void ReferenceNavMeshAccess::TESObjectREFR_RemoveTeleport()
     (*(void(__thiscall**)(void*, unsigned int))(*(void***)this + 0x13))(this, 0x20000);
 }
 
-int DAT_0101fc8c;
+extern int DAT_0101fc8c;
 struct ActorCombatGroup;
 struct NiTMallocInterface_CombatGroup
 {

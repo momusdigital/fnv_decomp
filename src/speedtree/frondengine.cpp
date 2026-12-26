@@ -537,7 +537,7 @@ C00b1d5d0& C00b1d5d0::AssignVectorContents(const C00b1d5d0& rhs)
     return *this;
 }
 
-unsigned int g_010173f0;
+extern unsigned int g_010173f0;
 struct StringLike
 {
     void __thiscall Clear(bool, unsigned int);

@@ -1559,7 +1559,7 @@ FUN_00470550_t::FUN_00470550_t(unsigned short ausCapacity, unsigned short y)
 }  // namespace fnv_00470550
 
 namespace fnv_00474880 {
-void* $SG6264;
+extern void* $SG6264;
 struct FUN_00474880
 {
     void* vtbl;

@@ -1356,7 +1356,7 @@ void* Runtime_EvaluateValue_00dfd630()
     return *(void**)&holder.unk00;
 }
 
-unsigned int DAT_010e33dc;
+extern unsigned int DAT_010e33dc;
 
 struct FUN_00dfd9b0_sub
 {
@@ -1468,7 +1468,7 @@ const void* __cdecl Object_GetConstructedVirtualTable_00dfe280()
     return kObject.m_ppVirtualMethodTable;
 }
 
-int DAT_010cb864;
+extern int DAT_010cb864;
 
 struct ZSubDFE2F0
 {

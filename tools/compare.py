@@ -77,10 +77,12 @@ class Pe:
         self.base, = struct.unpack_from('<I', self.data, optional+28)
         self.sections = []
         self.names = []
+        self.flags = []
         for i in range(count):
-            name, virtual_size, rva, raw_size, raw, _, _, _, _, _ = struct.unpack_from('<8sIIIIIIHHI', self.data, optional+opts+i*40)
+            name, virtual_size, rva, raw_size, raw, _, _, _, _, flags = struct.unpack_from('<8sIIIIIIHHI', self.data, optional+opts+i*40)
             self.sections.append((rva, virtual_size, raw_size, raw))
             self.names.append(name.rstrip(b'\0').decode(errors='replace'))
+            self.flags.append(flags)
 
     def tls_start(self):
         """Virtual address of the .tls section (the TLS template), or None."""
@@ -107,28 +109,142 @@ class Pe:
                 return self.data[offset+rva-start:offset+rva-start+size]
         raise ValueError('original range not backed by PE file bytes')
 
+    def read_data(self, address, size):
+        """As read(), and zeros for the part of a section the file does not hold (uninitialized data)."""
+        rva = address - self.base
+        for start, virtual_size, rawsize, offset in self.sections:
+            if start <= rva and rva + size <= start + max(virtual_size, rawsize):
+                held = max(0, min(size, start + rawsize - rva))
+                return self.data[offset+rva-start:offset+rva-start+held] + bytes(size - held)
+        raise ValueError('original range outside the image')
 
+    def writable(self, address):
+        """Whether the section at an address is writable (IMAGE_SCN_MEM_WRITE)."""
+        return any(start <= address - self.base < start + max(virtual_size, rawsize) and flags & 0x80000000
+                   for (start, virtual_size, rawsize, _), flags in zip(self.sections, self.flags))
+
+
+# Literals: floating-point constants (__real@, __xmm@: the name spells the bytes) and string literals (??_C@, $SG).
 LITERAL = re.compile(r'^(\$SG\d+$|\?\?_C@|__real@[0-9a-f]+$|__xmm@[0-9a-f]+$)')
-def same_literal(coff, pe, symbol, expected, observed):
-    """A string or floating-point literal whose exact bytes the original holds at the address it uses: the same
-    literal in another pooled copy (which copy the linker keeps is not decided by the source)."""
+# RTTI type descriptors: a class written as a struct (or in another namespace) changes only their name
+RTTI_NAME = re.compile(r'^\?\?_R0')
+
+
+# Tables the compiler writes: vtables, RTTI, throw information. Their pointers name members of the unit's own view of a
+# class, often without an address or folded by the linker, so only their other bytes are compared
+COMPILER_TABLE = re.compile(r'^(\?\?_[78R]|__TI|__CT)')
+# The size a decorated name gives a plain variable (?name@@3HA: an int)
+SCALAR = re.compile(r'@[0-5](_[A-Z]|[A-Z])[AB]$')
+SCALAR_SIZE = dict(C=1, D=1, E=1, _N=1, F=2, G=2, _W=2, H=4, I=4, J=4, K=4, M=4, N=8, O=8, _J=8, _K=8)
+
+
+def own_data(coff, symbol):
+    """(bytes, pointers) that the object gives a data symbol, or None when it gives none (code, an external). pointers:
+    (offset, relocation kind, target symbol, addend); their fields are zero in the bytes, as they hold link-time
+    addresses. A floating-point literal is the bytes its name spells; a string literal runs through its terminator; an
+    uninitialized variable is zeros. The object does not say how long any other variable is, only where the next symbol
+    starts, so alignment padding is left out: what its decorated type does not cover or, for one of unknown type longer
+    than 8 bytes, up to 7 zero bytes at its end. A shorter one of unknown type is taken whole."""
     name = symbol['name']
-    if not LITERAL.match(name):
-        return False
     if name.startswith(('__real@', '__xmm@')):
-        data = bytes.fromhex(name.split('@', 1)[1])[::-1]
-    elif symbol['section'] > 0:
-        sec = coff.sections[symbol['section']]['data']; start = symbol['value']; end = sec.find(b'\0', start)
-        data = sec[start:end + 1 if end >= 0 else len(sec)]
+        return bytes.fromhex(name.split('@', 1)[1])[::-1], []
+    if symbol['section'] <= 0:
+        return None
+    sec = coff.sections[symbol['section']]
+    if sec['flags'] & 0x20000020:   # code
+        return None
+    start = symbol['value']
+    starts = coff.__dict__.setdefault('_starts', {})
+    if symbol['section'] not in starts:
+        starts[symbol['section']] = sorted({s['value'] for s in coff.symbols.values() if s['section'] == symbol['section']})
+    later = [v for v in starts[symbol['section']] if v > start]
+    end = min(later[0] if later else len(sec['data']), len(sec['data']))
+    data, pointers = bytearray(sec['data'][start:end]), []
+    for o, index, kind in sec['relocs']:
+        if start <= o and o + 4 <= end:
+            pointers.append((o - start, kind, coff.symbols[index], struct.unpack_from('<I', sec['data'], o)[0]))
+            data[o - start:o - start + 4] = bytes(4)
+    if LITERAL.match(name):   # a string: its characters and one terminator (two bytes for a wide literal)
+        core = bytes(data).rstrip(b'\0')
+        # ??_C@_1 says that a literal is wide; $SG does not, so there it is one when every second byte is zero
+        wide = name.startswith('??_C@_1') or name.startswith('$SG') and len(core) > 1 and not any(core[1::2])
+        width = 2 if wide else 1
+        core += b'\0' * (len(core) % width)
+        return core + b'\0' * width, []
+    used = max([len(data.rstrip(b'\0'))] + [o + 4 for o, _, _, _ in pointers])
+    scalar = SCALAR.search(name) if name.startswith('?') and not name.startswith('??') else None
+    if COMPILER_TABLE.match(name):
+        size = used
+    elif scalar and scalar[1] in SCALAR_SIZE:
+        size = max(used, SCALAR_SIZE[scalar[1]])
     else:
-        return False
+        size = max(used, len(data) - 7) if len(data) > 8 else len(data)
+    return bytes(data[:size]), pointers
+
+
+def data_differs(pe, own, at):
+    """Offsets of the bytes of `own` (from own_data) that the game does not hold at `at`; None when the range is not in
+    the image."""
+    data, pointers = own
+    mask = {o + i for o, _, _, _ in pointers for i in range(4)}
     try:
-        return len(data) > 0 and pe.read(observed, len(data)) == data and pe.read(expected, len(data)) == data
-    except Exception:
-        return False
+        original = pe.read_data(at, len(data))
+    except ValueError:
+        return None
+    return [i for i in range(len(data)) if i not in mask and data[i] != original[i]]
 
 
-def compare(coff, pe, manifest, spans=None):
+def check_data(coff, pe, symbol, at, resolve):
+    """The data the object gives `symbol`, compared with what the game holds at `at`, and everything it points to:
+    (errors, notes), notes being (kind, text) for what this comparison cannot decide:
+      rtti      the name in an RTTI type descriptor (a class written as a struct, or in another namespace) differs;
+      unplaced  a pointer to something without a known address: what the unit defines there is still compared, at the
+                address the game's pointer holds;
+      zeroed    a variable the unit starts at zero, in writable memory where the image holds something else: the image
+                may have been taken from a running game, which has changed it since. In read-only memory it is an error."""
+    errors, notes, seen, todo = [], [], set(), [(symbol, at)]
+    while todo:
+        symbol, at = todo.pop()
+        name, own = symbol['name'], own_data(coff, symbol)
+        if own is None or (symbol['section'], symbol['value'], name, at) in seen:
+            continue
+        seen.add((symbol['section'], symbol['value'], name, at))
+        bad = data_differs(pe, own, at)
+        if bad is None or bad:
+            what = '%s %s at 0x%08x: the game holds other bytes there%s' % (
+                'literal' if LITERAL.match(name) else 'data', name, at,
+                '' if bad is None else ' (%d of %d bytes differ)' % (len(bad), len(own[0])))
+            if RTTI_NAME.match(name):
+                notes.append(('rtti', what))
+            elif bad and not own[1] and not any(own[0]) and pe.writable(at):
+                notes.append(('zeroed', what))
+            else:
+                errors.append(what)
+            continue
+        if COMPILER_TABLE.match(name):
+            continue
+        for offset, kind, target, addend in own[1]:
+            if kind != 0x06:   # IMAGE_REL_I386_DIR32, an address: the only kind a variable's initializer has
+                errors.append('data %s: unsupported relocation kind %d at +0x%x' % (name, kind, offset)); continue
+            observed, = struct.unpack('<I', pe.read_data(at + offset, 4))
+            there = (observed - addend) & 0xffffffff
+            if not LITERAL.match(target['name']) or own_data(coff, target) is None:   # a literal is placed by its bytes
+                try:
+                    expected = resolve(target, addend) & 0xffffffff
+                    if expected != observed:
+                        errors.append('data %s at 0x%08x: its pointer at +0x%x to %s resolves to 0x%08x, original 0x%08x'
+                                      % (name, at, offset, target['name'], expected, observed))
+                        continue
+                except ValueError:
+                    notes.append(('unplaced', 'data %s at 0x%08x: its pointer at +0x%x to %s has no known address'
+                                  % (name, at, offset, target['name'])))
+            todo.append((target, there))
+    return errors, notes
+
+
+def compare(coff, pe, manifest, spans=None, names=None):
+    """names: {symbol name: address} for the pointers inside data the unit defines, when the unit itself does not bind
+    them (build_and_match.py passes the names the whole recipe binds to one address)."""
     if spans is not None:
         for spec in manifest['functions']:
             canonical = spans.size(number(spec['address']))
@@ -166,7 +282,15 @@ def compare(coff, pe, manifest, spans=None):
             return symbol['value'] + addend
         raise ValueError('unresolved original symbol: ' + symbol['name'])
 
-    reports = []
+    def resolve_data(symbol, addend):
+        try:
+            return resolve(symbol, addend)
+        except ValueError:
+            if names and symbol['name'] in names:
+                return names[symbol['name']] + addend
+            raise
+
+    reports, checked = [], {}
     for spec in functions:
         address, size = number(spec['address']), number(spec['size'])
         symbol = coff.named(spec['symbol'])
@@ -174,7 +298,7 @@ def compare(coff, pe, manifest, spans=None):
         start = symbol['value']
         compiled = section['data'][start:start+size]
         original = pe.read(address, size)
-        errors, relocation_reports, mask = [], [], set()
+        errors, relocation_reports, mask, warnings = [], [], set(), []
         # /Gy gives each function its own code COMDAT. For other objects, bound
         # it by the next function or section end, so trailing bytes cannot pass.
         # Catch funclets (__catch$...) sit inside the original function's span: they do not end the function.
@@ -197,31 +321,50 @@ def compare(coff, pe, manifest, spans=None):
                 if relative+4 > size:
                     raise ValueError('relocation crosses function end')
                 target_symbol = coff.symbols[index]
-                record['symbol'] = target_symbol['name']
+                name = target_symbol['name']
+                record['symbol'] = name
+                own = own_data(coff, target_symbol)
+                # A literal is placed by its bytes, never by a binding: the game keeps a copy of each value somewhere,
+                # and which copy is the linker's choice. Its bytes must be what the game holds where the original
+                # refers, so a literal written with another value never matches, whatever build/units.json says.
+                by_content = own is not None and LITERAL.match(name) is not None
                 addend, = struct.unpack_from('<I', compiled, relative)
                 if kind == 0x14: # IMAGE_REL_I386_REL32
-                    signed_addend, = struct.unpack_from('<i', compiled, relative)
+                    used, = struct.unpack_from('<i', compiled, relative)
                     displacement, = struct.unpack_from('<i', original, relative)
-                    expected = resolve(target_symbol, signed_addend) & 0xffffffff
                     observed = (address + relative + 4 + displacement) & 0xffffffff
                 elif kind == 0x06: # IMAGE_REL_I386_DIR32
-                    expected = resolve(target_symbol, addend) & 0xffffffff
+                    used = addend
                     observed, = struct.unpack_from('<I', original, relative)
                 elif kind == 0x07: # IMAGE_REL_I386_DIR32NB
-                    expected = resolve(target_symbol, addend) & 0xffffffff
+                    used = addend
                     observed = (struct.unpack_from('<I', original, relative)[0] + pe.base) & 0xffffffff
                 elif kind == 0x0B: # IMAGE_REL_I386_SECREL: thread-local variable offset inside .tls
-                    expected = pe.secrel(resolve(target_symbol, addend)) & 0xffffffff
+                    used = addend
                     observed, = struct.unpack_from('<I', original, relative)
                 else:
                     raise ValueError('unsupported relocation kind %d' % kind)
+                if kind == 0x0B:
+                    expected = pe.secrel(resolve(target_symbol, addend)) & 0xffffffff
+                elif by_content:
+                    expected = observed
+                    record['by_content'] = True
+                else:
+                    expected = resolve(target_symbol, used) & 0xffffffff
                 record.update(expected='0x%08x' % expected, observed='0x%08x' % observed)
-                if expected != observed and same_literal(coff, pe, target_symbol, expected, observed):
-                    expected = observed   # the same literal bytes in another pooled copy: the linker picks the copy, not the source
-                    record['duplicate_literal'] = True
                 if expected != observed:
                     raise ValueError('original relocation target differs at +0x%x (%s): yours resolves to 0x%08x, original 0x%08x'
                                      % (relative, target_symbol['name'], expected, observed))
+                if own is not None and kind != 0x0B:
+                    # data the unit defines itself (a literal, a global's initializer, an RTTI descriptor): the game
+                    # must hold the same there, and wherever its pointers lead
+                    key = (index, (observed - used) & 0xffffffff)
+                    if key not in checked:
+                        checked[key] = check_data(coff, pe, target_symbol, key[1], resolve_data)
+                    bad, notes = checked[key]
+                    warnings.extend(notes)
+                    if bad:
+                        raise ValueError('; '.join(bad[:3]))
                 mask.update(range(relative, relative+4))
                 record['match'] = True
             except (ValueError, KeyError, struct.error) as error:
@@ -236,7 +379,7 @@ def compare(coff, pe, manifest, spans=None):
         reports.append(dict(address='0x%08x' % address, symbol=spec['symbol'],
             size=size, compiled_extent=actual_size, verdict='match' if not errors and not diffs else 'wip',
             errors=errors, byte_differences=diffs, relocations=relocation_reports,
-            fold_aliases=spec.get('fold_aliases', [])))
+            fold_aliases=spec.get('fold_aliases', []), warnings=warnings))
     return reports
 
 

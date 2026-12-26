@@ -2275,7 +2275,7 @@ void __cdecl NiSinCosQ(float scale, float* apfOutA, float* apfOutB)
 }
 
 int __cdecl _FUN_006397b0();
-double DAT_01029790;
+extern double DAT_01029790;
 // Calls _FUN_006397b0, scales the result by 2.0/DAT_01029790 and subtracts 1.0, returning the float.
 // @fnv 0x006397c0
 // src: COMMUNITY 0x006397c0

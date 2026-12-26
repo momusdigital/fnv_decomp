@@ -8,7 +8,7 @@ struct DoorH
 {
     void* GetParentWorldSpace();
 };
-float DAT_01015f5c;
+extern float DAT_01015f5c;
 double _DAT_010231b0;
 
 struct FUN_005471e0_shell

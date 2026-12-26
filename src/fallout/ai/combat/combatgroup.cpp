@@ -1997,7 +1997,7 @@ void FUN_00985800_shell::CombatTarget_LoadGame(BGSLoadFormBuffer* apLoadGameBuff
         reinterpret_cast<CombatTargetTimestamp*>(&m60)->LoadGame(apLoadGameBuffer);
 }
 
-double DAT_0101db88;
+extern double DAT_0101db88;
 
 
 struct FUN_00985be0_shell : public FUN_00985bb0_Class

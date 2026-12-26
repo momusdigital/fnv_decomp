@@ -128,7 +128,7 @@ struct FUN_00d2b8c0_Class
     void* vptr14;
     FUN_00d2b8c0_Class* FUN_00d2b8c0(unsigned int flags);
 };
-void* DAT_0102e388;
+extern void* DAT_0102e388;
 UnkRet* hkMemoryRouter_getInstance();
 // @fnv 0x00d2b8c0
 // pdb: hkSocket::`scalar deleting destructor' | hkSocket.obj | retail, vtable slot, high

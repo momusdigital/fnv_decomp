@@ -7145,6 +7145,7 @@ struct TESFile_GetTESForm
 bool TESObjectCELL_IsFormCellChild(FormRecordHeader*);
 bool _FUN_005548a0(unsigned int);
 unsigned int kGroupFormType;
+extern unsigned int DAT_011872b4; // the "CELL" code in the table of form types
 
 // Checks that apFile's record header is a CELL record, walks its groups, and returns true if a form with type 0x42 is found.
 // @fnv 0x00550f60
@@ -7161,7 +7162,7 @@ bool TESObjectCELL_FindLandDataInFile(TESFile* apFile)
         return false;
 
     pRecordHeader = reinterpret_cast<FormRecordHeader*>(apFile->GetRecordHeader());
-    if (pRecordHeader->form != *reinterpret_cast<const unsigned int*>("CELL:"))
+    if (pRecordHeader->form != DAT_011872b4)
         return false;
 
     if (!reinterpret_cast<TESFile_Helper*>(apFile)->NextForm_00472150(true))

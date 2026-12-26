@@ -47,7 +47,7 @@ ActiveEffect* DarknessEffect::Copy()
 }
 
 double _DAT_01012060;
-double g_d100;
+extern double g_d100;
 
 // @fnv 0x0080c570
 // pdb: DarknessEffect::Start | DarknessEffect.obj | retail, upstream name already matches, high

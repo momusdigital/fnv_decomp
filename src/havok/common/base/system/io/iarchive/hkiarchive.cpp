@@ -20,7 +20,7 @@ void FUN_00dd9110_class::SetReferencedObject(hkReferencedObject* apObject)
     m_cByteAtOffset2 = apObject;
 }
 
-int DAT_010d7c80;
+extern int DAT_010d7c80;
 
 struct FUN_00dd9130_class
 {

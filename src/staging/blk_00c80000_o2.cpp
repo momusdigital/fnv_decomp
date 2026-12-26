@@ -831,7 +831,7 @@ void FUN_00c87650_t::LoadBinary(NiStream& arStream)
 }
 
 extern "C" void __stdcall LeaveCriticalSection(void*);
-void(__stdcall* DAT_0126813c_leave)(void*);
+extern void(__stdcall* DAT_0126813c_leave)(void*);
 // @fnv 0x00c87700
 // src: XBOX_PDB 0x00c87700
 // pdb: bhkSerializable::CloneCritUnlock | bhkSerializable.obj | debug, upstream name already matches, high
